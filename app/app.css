@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+@custom-variant reduced-transparency (@media (prefers-reduced-transparency: reduce));
+
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --blur-*: initial;
+  --text-*: initial;
+  --font-*: initial;
+
+  /* colour — dark theme */
+  --color-bg: #070c17;
+  --color-surface: #0f1726;
+  --color-surface-raised: #172133;
+  --color-separator: rgba(160, 180, 215, 0.16);
+  --color-ink: #f2f5fa; /* primary text, 14:1+ */
+  --color-ink-secondary: #a6b2c6; /* secondary text, 6.2:1+ */
+  --color-ink-tertiary: #77849a; /* non-essential text, control borders, bullets; 3.2:1 — never body copy */
+  --color-fill: rgba(130, 155, 200, 0.16);
+  --color-navy: #1c3768;
+  --color-on-navy: #f2f5fa;
+  --color-accent: #86b0f5; /* the one interactive colour */
+  --color-on-accent: #070c17;
+  --color-highlight: #c9dafb; /* hero typewriter emphasis only, non-interactive */
+  --color-material-thin: rgba(7, 12, 23, 0.68);
+  --color-material-thick: rgba(15, 23, 38, 0.86);
+  --color-material-edge: rgba(255, 255, 255, 0.08);
+  --color-scrim: rgba(2, 5, 10, 0.55);
+
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --text-display: 3.5rem;
+  --text-display--line-height: 1.07;
+  --text-display--letter-spacing: -0.025em;
+  --text-display--font-weight: 700;
+  --text-title-1: 2.5rem;
+  --text-title-1--line-height: 1.1;
+  --text-title-1--letter-spacing: -0.02em;
+  --text-title-1--font-weight: 700;
+  --text-title-2: 1.75rem;
+  --text-title-2--line-height: 1.18;
+  --text-title-2--letter-spacing: -0.015em;
+  --text-title-2--font-weight: 600;
+  --text-title-3: 1.3125rem;
+  --text-title-3--line-height: 1.3;
+  --text-title-3--letter-spacing: -0.01em;
+  --text-title-3--font-weight: 600;
+  --text-headline: 1.0625rem;
+  --text-headline--line-height: 1.4;
+  --text-headline--letter-spacing: -0.005em;
+  --text-headline--font-weight: 600;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.55;
+  --text-body--letter-spacing: 0;
+  --text-body--font-weight: 400;
+  --text-callout: 0.9375rem;
+  --text-callout--line-height: 1.5;
+  --text-callout--letter-spacing: 0;
+  --text-callout--font-weight: 400;
+  --text-footnote: 0.8125rem;
+  --text-footnote--line-height: 1.4;
+  --text-footnote--letter-spacing: 0.005em;
+  --text-footnote--font-weight: 400;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.33;
+  --text-label--letter-spacing: 0.06em;
+  --text-label--font-weight: 500; /* mono, uppercase */
+  --text-code: 0.875rem;
+  --text-code--line-height: 1.55;
+  --text-code--letter-spacing: 0;
+  --text-code--font-weight: 400; /* mono */
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.5);
+
+  --blur-thin: 20px;
+  --blur-thick: 40px;
+
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* The two mono styles of the system, used across every page. */
+@utility type-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  font-weight: var(--text-label--font-weight);
+  text-transform: uppercase;
+}
+
+@utility type-code {
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  line-height: var(--text-code--line-height);
+  font-weight: var(--text-code--font-weight);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    scrollbar-color: var(--color-ink-tertiary) var(--color-bg);
+    scrollbar-gutter: stable;
+    accent-color: var(--color-accent);
+    caret-color: var(--color-accent);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+}
+
+/* ---------- Page transitions (React Router viewTransition) ---------- */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: ease-out;
+}
+
+::view-transition-group(site-nav) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-property: opacity !important;
+    transition-duration: 200ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Hero globe: scroll-linked rotation, no JavaScript ---------- */
+
+@property --spin {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.globe {
+  --spin: 30deg;
+  opacity: 0.5;
+}
+
+.globe-meridian {
+  transform: scaleX(cos(calc(var(--spin) + var(--i) * 22.5deg)));
+}
+
+/* The one hard-coded colour outside the theme: the globe's hairlines. */
+.globe-line {
+  fill: none;
+  stroke: rgba(160, 180, 215, 0.22);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.hero-timeline {
+  view-timeline: --hero block;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (prefers-reduced-transparency: no-preference) {
+    .globe {
+      animation: globe-turn linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes globe-turn {
+  from {
+    --spin: 0deg;
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+  to {
+    --spin: 180deg;
+    transform: translateY(-12%) scale(1.08);
+    opacity: 0.15;
+  }
+}
+
+/* ---------- Mobile menu sheet ---------- */
+
+/* Visibility flips at once when opening (so the first link can take focus)
+   and only after the slide when closing. */
+.sheet {
+  transition:
+    transform 300ms var(--ease-sheet),
+    opacity 300ms var(--ease-sheet),
+    visibility 0s linear 300ms;
+}
+
+.sheet[data-open="true"] {
+  transition-delay: 0s;
+}
+
+/* ---------- Typewriter caret ---------- */
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-inline-start: 0.06em;
+  vertical-align: -0.12em;
+  background-color: var(--color-highlight);
+}
+
+.caret[data-blink="true"] {
+  animation: caret-blink 1s steps(1, end) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}

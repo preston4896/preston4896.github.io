@@ -1,0 +1,14 @@
+{
+  "printWidth": 100,
+  "ignorePatterns": [
+    "build/**",
+    ".react-router/**",
+    ".claude/**",
+    ".impeccable/**",
+    "resume/**",
+    "*.md",
+    "ipfs/**",
+    "public/**",
+    "assets/**"
+  ]
+}

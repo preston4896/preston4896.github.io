@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "title": "Design System: Preston Ong",
+  "extensions": {
+    "colorMeta": {
+      "bg": { "role": "neutral", "displayName": "Night Field", "canonical": "#070c17", "tonalRamp": ["#090b10", "#21252d", "#3d424c", "#5b616e", "#7b8392", "#9ea5b3", "#c3c9d5", "#e9eff9"] },
+      "surface": { "role": "neutral", "displayName": "Raised Night", "canonical": "#0f1726", "tonalRamp": ["#080b12", "#20252f", "#3b424f", "#596272", "#788396", "#9ca5b7", "#c1cad9", "#e8effc"] },
+      "surface-raised": { "role": "neutral", "displayName": "Lifted Night", "canonical": "#172133", "tonalRamp": ["#070b13", "#1f2530", "#3a4251", "#576274", "#768399", "#9aa6ba", "#c0cadb", "#e6effe"] },
+      "separator": { "role": "neutral", "displayName": "Hairline", "canonical": "rgba(160, 180, 215, 0.16)" },
+      "ink": { "role": "neutral", "displayName": "Primary Ink", "canonical": "#f2f5fa", "tonalRamp": ["#0a0b0d", "#242527", "#404245", "#5f6165", "#808287", "#a3a5a9", "#c7c9cd", "#edeef1"] },
+      "ink-secondary": { "role": "neutral", "displayName": "Secondary Ink", "canonical": "#a6b2c6", "tonalRamp": ["#080b12", "#20252f", "#3b424f", "#586271", "#788396", "#9ba6b7", "#c1cad9", "#e7effc"] },
+      "ink-tertiary": { "role": "neutral", "displayName": "Tertiary Ink", "canonical": "#77849a", "tonalRamp": ["#070b13", "#1f2530", "#3a4251", "#576274", "#768399", "#9aa6b9", "#c0cadb", "#e6effe"] },
+      "fill": { "role": "neutral", "displayName": "Quiet Fill", "canonical": "rgba(130, 155, 200, 0.16)" },
+      "navy": { "role": "secondary", "displayName": "Deep Field Navy", "canonical": "#1c3768", "tonalRamp": ["#030a1d", "#152440", "#2d4266", "#47618f", "#6382b9", "#89a6d7", "#b1caf5", "#daf0ff"] },
+      "on-navy": { "role": "secondary", "displayName": "Ink on Navy", "canonical": "#f2f5fa" },
+      "accent": { "role": "primary", "displayName": "Periwinkle Signal", "canonical": "#86b0f5", "tonalRamp": ["#010a21", "#102445", "#27416d", "#406198", "#5b82c3", "#82a6e0", "#abcbfe", "#d6f0ff"] },
+      "on-accent": { "role": "primary", "displayName": "Night Ink on Signal", "canonical": "#070c17" },
+      "highlight": { "role": "secondary", "displayName": "Pale Starlight", "canonical": "#c9dafb", "tonalRamp": ["#060b15", "#1e2534", "#384256", "#55617a", "#7383a0", "#98a5c0", "#bdcae1", "#e5efff"] },
+      "material-thin": { "role": "neutral", "displayName": "Thin Material", "canonical": "rgba(7, 12, 23, 0.68)" },
+      "material-thick": { "role": "neutral", "displayName": "Thick Material", "canonical": "rgba(15, 23, 38, 0.86)" },
+      "material-edge": { "role": "neutral", "displayName": "Material Edge", "canonical": "rgba(255, 255, 255, 0.08)" },
+      "scrim": { "role": "neutral", "displayName": "Scrim", "canonical": "rgba(2, 5, 10, 0.55)" },
+      "globe-hairline": { "role": "neutral", "displayName": "Globe Hairline", "canonical": "rgba(160, 180, 215, 0.22)" }
+    },
+    "typographyMeta": {
+      "title-1": { "displayName": "Title 1", "purpose": "Page titles and the hero typewriter at md and up." },
+      "title-2": { "displayName": "Title 2", "purpose": "Section headings; the typewriter below 768px." },
+      "title-3": { "displayName": "Title 3", "purpose": "Group headings; two-letter mono monograms in stack tiles." },
+      "headline": { "displayName": "Headline", "purpose": "Emphasis at body size: text links, tile titles, wordmark, mobile menu links." },
+      "body": { "displayName": "Body", "purpose": "Reading text, measure capped at 54ch." },
+      "callout": { "displayName": "Callout", "purpose": "Button labels (600) and stack tile labels." },
+      "footnote": { "displayName": "Footnote", "purpose": "Metadata, footer, monogram letters." },
+      "label": { "displayName": "Label", "purpose": "Uppercase mono: nav links, hero greeting, scroll cue." },
+      "code": { "displayName": "Code", "purpose": "Error detail." }
+    },
+    "shadows": [
+      { "name": "sm", "value": "0 1px 2px rgba(0, 0, 0, 0.4)", "purpose": "Hairline lift; defined, reserved for small lifts." },
+      { "name": "md", "value": "0 8px 24px rgba(0, 0, 0, 0.35)", "purpose": "Hovered contact link buttons; the nav after 8px of scroll." },
+      { "name": "lg", "value": "0 24px 64px rgba(0, 0, 0, 0.5)", "purpose": "The mobile menu sheet." }
+    ],
+    "motion": [
+      { "name": "press", "value": "scale(0.97) over 100ms", "purpose": "Active state of contact link buttons and the resume preview." },
+      { "name": "page-transition", "value": "200ms ease-out cross-fade", "purpose": "React Router view transitions; the nav is excluded." },
+      { "name": "ease-sheet", "value": "cubic-bezier(0.32, 0.72, 0, 1)", "purpose": "300ms mobile sheet slide and scrim fade; visibility flips at once on open, after 300ms on close." },
+      { "name": "link-hover", "value": "200ms ease-out background-color, color, box-shadow; label 200ms opacity and 4px rise", "purpose": "Contact link button lift to surface-raised plus md shadow, with its name fading in below." },
+      { "name": "globe-turn", "value": "view() timeline, exit 0% to exit 100%, --spin 0deg to 180deg", "purpose": "Scroll-linked globe rotation, rise and fade; still under reduced motion or transparency." },
+      { "name": "typewriter", "value": "type 45ms, hold 2200ms, delete 25ms, gap 300ms; caret blink 1s steps(1)", "purpose": "Hero typewriter cadence; static phrase under reduced motion." },
+      { "name": "backdrop-blur", "value": "thin 20px (saturate 180%), thick 40px", "purpose": "Nav bar and mobile sheet materials; opaque fallback under reduced transparency." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Nav Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Sticky translucent bar: navy PO monogram plus wordmark, four uppercase mono links, current page in accent.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-home\" href=\"#\"><span class=\"ds-mono-tile\">PO</span><span class=\"ds-wordmark\">Preston Ong</span></a><nav><a class=\"ds-nav-link\" href=\"#\">Home</a><a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\">Tech</a><a class=\"ds-nav-link\" href=\"#\">Archives</a><a class=\"ds-nav-link\" href=\"#\">Contact</a></nav></header>",
+      "css": ".ds-nav { display: flex; height: 64px; align-items: center; justify-content: space-between; padding: 0 24px; background: rgba(7, 12, 23, 0.68); backdrop-filter: blur(20px) saturate(1.8); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; } .ds-nav nav { display: flex; gap: 8px; } .ds-nav-home { display: flex; min-height: 44px; align-items: center; gap: 12px; color: #f2f5fa; text-decoration: none; } .ds-mono-tile { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 10px; background: #1c3768; color: #f2f5fa; font-size: 0.8125rem; font-weight: 600; } .ds-wordmark { font-size: 1.0625rem; line-height: 1.4; font-weight: 600; } .ds-nav-link { display: flex; min-height: 44px; align-items: center; padding: 0 12px; border-radius: 10px; color: #a6b2c6; text-decoration: none; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; transition: color 150ms; } .ds-nav-link:hover { color: #f2f5fa; } .ds-nav-link[aria-current=page] { color: #86b0f5; } .ds-nav-link:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; }"
+    },
+    {
+      "name": "Contact Link",
+      "kind": "button",
+      "refersTo": "contact-link",
+      "description": "Row of 48px circular icon links on Contact: filled brand mark, name shown below on hover or keyboard focus; external links open in a new tab, email is mailto:.",
+      "html": "<ul class=\"ds-links\"><li><a class=\"ds-link-btn\" href=\"#\" aria-label=\"GitHub\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/></svg></a><span class=\"ds-link-name\">GitHub</span></li></ul>",
+      "css": ".ds-links { display: flex; flex-wrap: wrap; gap: 16px; list-style: none; margin: 0; padding: 0 0 32px; } .ds-links li { position: relative; } .ds-link-btn { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 9999px; background: #0f1726; color: #a6b2c6; transition: background-color 200ms ease-out, color 200ms ease-out, box-shadow 200ms ease-out, transform 100ms; } .ds-link-btn:hover { background: #172133; color: #f2f5fa; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); } .ds-link-btn:active { transform: scale(0.97); } .ds-link-btn:focus-visible { background: #172133; color: #f2f5fa; outline: 2px solid #86b0f5; outline-offset: 2px; } .ds-link-name { position: absolute; top: 100%; left: 50%; margin-top: 8px; transform: translate(-50%, 4px); opacity: 0; white-space: nowrap; color: #a6b2c6; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; transition: opacity 200ms ease-out, transform 200ms ease-out; pointer-events: none; } .ds-links li:hover .ds-link-name, .ds-links li:has(a:focus-visible) .ds-link-name { opacity: 1; transform: translate(-50%, 0); }"
+    },
+    {
+      "name": "Stack Tile",
+      "kind": "card",
+      "refersTo": "stack-tile",
+      "description": "Square tech tile: logo (or bare two-letter mono monogram) over a callout label; logo brightens on hover.",
+      "html": "<div class=\"ds-stack\"><span class=\"ds-stack-logo\">Fo</span><span class=\"ds-stack-label\">Foundry</span></div>",
+      "css": ".ds-stack { display: flex; width: 140px; aspect-ratio: 1; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; border-radius: 16px; background: #0f1726; color: #f2f5fa; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; transition: background-color 150ms; } .ds-stack:hover { background: #172133; } .ds-stack-logo { display: grid; width: 32px; height: 32px; place-items: center; color: #a6b2c6; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 1.3125rem; line-height: 1; font-weight: 600; letter-spacing: -0.04em; transition: color 150ms; } .ds-stack:hover .ds-stack-logo { color: #f2f5fa; } .ds-stack-label { font-size: 0.9375rem; line-height: 1.5; }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "refersTo": "text-link",
+      "description": "External link in a bulleted list: accent headline with outbound arrow, footnote metadata beneath, ink-tertiary disc.",
+      "html": "<ul class=\"ds-list\"><li><a class=\"ds-link\" href=\"#\">Using zkDCAP for TEE attestation<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17L17 7M9 7h8v8\"/></svg></a><p class=\"ds-meta\">ETHKL 2024 · Talk</p></li></ul>",
+      "css": ".ds-list { list-style: disc; padding-left: 20px; margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; } .ds-list li::marker { color: #77849a; } .ds-link { color: #86b0f5; font-size: 1.0625rem; line-height: 1.4; font-weight: 600; text-decoration: none; text-underline-offset: 0.2em; text-decoration-thickness: 1px; } .ds-link svg { margin-left: 4px; vertical-align: -0.15em; } .ds-link:hover, .ds-link:focus-visible { text-decoration: underline; } .ds-link:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; } .ds-meta { margin: 4px 0 0; color: #a6b2c6; font-size: 0.8125rem; line-height: 1.4; letter-spacing: 0.005em; }"
+    },
+    {
+      "name": "Hero Typewriter",
+      "kind": "custom",
+      "refersTo": "title-1",
+      "description": "Signature h1: ink-secondary subject, ink phrase with bold highlight emphasis, 2px blinking highlight caret.",
+      "html": "<h1 class=\"ds-type\"><span class=\"ds-type-subject\">Preston</span> is bullish on <b class=\"ds-type-hl\">Web3</b><span class=\"ds-caret\"></span></h1>",
+      "css": ".ds-type { margin: 0; max-width: 20ch; color: #f2f5fa; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; font-size: 2.5rem; line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; text-wrap: balance; } .ds-type-subject { color: #a6b2c6; } .ds-type-hl { color: #c9dafb; font-weight: 700; } .ds-caret { display: inline-block; width: 2px; height: 1em; margin-inline-start: 0.06em; vertical-align: -0.12em; background: #c9dafb; animation: ds-blink 1s steps(1, end) infinite; } @keyframes ds-blink { 50% { opacity: 0; } } @media (prefers-reduced-motion: reduce) { .ds-caret { animation: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Calm Orbit",
+    "overview": "One quiet sphere on a deep night field, and a sentence typing over it. The system is Apple-precise and dark only: clarity, deference, depth. Chrome steps back so the content leads; space and hierarchy do the work that decoration would do elsewhere. The one moment of spectacle, the wireframe globe, moves only when the visitor scrolls, and stands still for anyone who asks for less motion.\n\nDensity is low and the measure is short. Pages are a single column of sections separated by space rather than rules, with content grouped onto slightly lighter surfaces. Depth is tonal first: a higher layer is a lighter layer, and shadow arrives only when something lifts or floats. Translucent, blurred material is reserved for the floating chrome (nav bar, mobile sheet) and never used on content.\n\nThe world deliberately refuses the Web3 portfolio defaults: no neon, no purple or blue gradients, no gradient text, no glassmorphism cards, no blobs, starfields, particles or 3D coins, no emoji.",
+    "keyCharacteristics": [
+      "Dark only; `color-scheme: dark`, no theme toggle.",
+      "Three tonal layers (bg, surface, surface-raised); lighter is higher.",
+      "One interactive colour (accent); one non-interactive emphasis colour (highlight), hero only.",
+      "System sans for everything people read; uppercase mono for small labels and nav; mono for code.",
+      "Hairline globe drawn in SVG, rotated by a CSS scroll timeline, no JavaScript and no 3D engine.",
+      "Motion is short and physical: 100ms press to 0.97, 200ms cross-fade page transitions, 300ms sheet on a decelerating curve."
+    ],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "If it is periwinkle, it is interactive. If it is interactive, it is periwinkle or sits on a fill that becomes lighter on hover.", "section": "colors" },
+      { "name": "The Lighter Is Higher Rule", "body": "Elevation is expressed by moving one step up the bg, surface, surface-raised ladder before any shadow is added.", "section": "colors" },
+      { "name": "The Calm Field Rule", "body": "Navy is a field, never a line or a letter: no navy text and no thin navy strokes on the dark page.", "section": "colors" },
+      { "name": "The Material Weight Rule", "body": "Text sitting on translucent material is raised one weight step (nav labels 500 to 600, sheet links to 700).", "section": "typography" },
+      { "name": "The Balanced Heading Rule", "body": "Headings use `text-wrap: balance`; paragraphs and list items use `text-wrap: pretty`.", "section": "typography" },
+      { "name": "The Real Casing Rule", "body": "Sentence case for headings and buttons; uppercase appears only in the label style; technology names keep their own casing.", "section": "typography" },
+      { "name": "The Chrome-Only Material Rule", "body": "Translucent blurred material belongs to the nav bar and the mobile sheet. Never on content, and never one material stacked on another.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** keep accent for things that can be clicked or focused, plus the focus ring (2px solid, 2px offset).",
+      "**Do** express elevation by tone first: bg, then surface, then surface-raised on hover.",
+      "**Do** give every interactive target at least 44 by 44px.",
+      "**Do** press interactive surfaces to 0.97 within 100ms.",
+      "**Do** divide menu rows with a 1px separator and separate sections with space (64px, 96px at md), never rules.",
+      "**Do** provide a still, opaque and higher-contrast fallback for every motion, material and quiet border (`prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast: more`).",
+      "**Do** reserve space for anything that animates in place, as the typewriter does with its ghost lines."
+    ],
+    "donts": [
+      "**Don't** use accent for paragraph text, or highlight anywhere outside the hero typewriter.",
+      "**Don't** use navy for text or thin lines.",
+      "**Don't** put translucent material on content or stack one material on another.",
+      "**Don't** use ink-tertiary for body copy.",
+      "**Don't** add a light theme.",
+      "**Don't** use neon, purple or blue gradients, gradient text, glassmorphism cards, blobs, starfields, particles, 3D coins or emoji."
+    ]
+  }
+}
