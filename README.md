@@ -71,9 +71,10 @@ export const postSource: PostSource = staticPostSource;
 
 | File | Status |
 |---|---|
-| `public/headshot.webp`, `public/headshot.avif` | Placeholder (PO monogram). Replace with a 560×560 portrait in both formats. |
+| `public/headshot.webp`, `public/headshot.avif` | Real portrait: 560×560 head-and-shoulders crop of `assets/images/headshot.png` from the master branch, transparent background. |
 | `public/og.png` | Generated 1200×630 card (name, role, globe). Replace if you want a designed one. |
-| `public/apple-touch-icon.png` | Generated 180×180 PO monogram. |
+| `public/favicon.png` | Real favicon: `assets/images/favicon.png` from the master branch (398×398). |
+| `public/apple-touch-icon.png` | `favicon.png` resized to 180×180. |
 | `public/resume-preview.webp` | Rendered from the current PDF; regenerate when the PDF changes. |
 | `public/Preston-Ong-Resume.pdf` | Real resume (copy of `resume/resume.pdf`). |
 

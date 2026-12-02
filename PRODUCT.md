@@ -50,7 +50,7 @@ Five years (2021–2026) as the primary contributor to Automata Network's onchai
 - Talk: "Using zkDCAP for TEE attestation with SGX and TDX", ETHKL 2024 (YouTube).
 - Writing: "Blockchain 101" series on Medium (2021).
 - Open-source work at Automata Network listed in the resume (DCAP Attestation, On Chain PCCS, SLSA Sigstore Verifier, TPM Attestation, Proof of Machinehood).
-- Absent: a headshot photo (placeholder until supplied), an OG image, testimonials. Do not invent metrics, employers, clients or claims beyond the resume and `app/content/site.ts`.
+- Absent: an OG image, testimonials. Do not invent metrics, employers, clients or claims beyond the resume and `app/content/site.ts`.
 
 ## Product Principles
 
