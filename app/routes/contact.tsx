@@ -26,9 +26,7 @@ function Resume() {
   return (
     <section aria-labelledby="resume-heading" className="max-w-[860px]">
       <SectionHeading id="resume-heading" title={resume.heading} />
-      <p className="mt-2 text-footnote text-ink-secondary">
-        One page · PDF · updated {resume.updated}
-      </p>
+      <p className="mt-2 text-footnote text-ink-secondary">Last updated: {resume.updated}</p>
       {/* oxlint-disable-next-line react/iframe-missing-sandbox -- same-origin PDF; sandboxing disables the browser's PDF viewer */}
       <iframe
         src={`${resume.href}#view=FitH&navpanes=0`}

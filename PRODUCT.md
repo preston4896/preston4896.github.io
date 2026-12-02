@@ -35,13 +35,12 @@ Five years (2021–2026) as the primary contributor to Automata Network's onchai
 - All user-facing copy lives in one typed data file, `app/content/site.ts`; its content is final and must not be embellished.
 - Blog posts come from a swappable `PostSource` (static now, Medium RSS later) behind a one-line switch.
 - No contact form, analytics, cookie banner, theme toggle, UI kit, icon library or animation library.
-- Open items the user marked TODO: the direct Medium post URL, the X handle (`@pres_to0no`, to confirm), the About copy (draft, to be replaced by an elevator pitch).
 
 ## Brand Commitments
 
 - Name: Preston Ong.
-- Voice: first person in About, third person in the hero typewriter ("Preston is bullish on Web3"). Sentence case for headings and buttons. Tech names keep their real casing (Solidity, Foundry, RISC Zero, TypeScript).
-- Hero greeting "Gmgm friends!" and the closing typewriter phrase "and so much more... :)" are deliberate. No emoji anywhere.
+- Voice: first person in About, third person in the hero typewriter ("Preston #BUIDLs on Web3"). Sentence case for headings and buttons. Tech names keep their real casing (Solidity, Foundry, RISC Zero, TypeScript).
+- Hero greeting "Gmgm friends!" and the closing typewriter phrase "and so much more... :)" are deliberate, as are the emoji in the contact intro (😎) and the footer credit (❤️). No other emoji.
 - Avoid Web3 visual clichés: no neon, no purple/blue gradients, no gradient text, no glassmorphism cards, no blobs, no starfields or particles, no 3D coins.
 
 ## Evidence on Hand

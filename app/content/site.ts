@@ -10,7 +10,7 @@ export const site = {
       path: "/",
       title: "Preston Ong",
       description:
-        "Smart contract developer in Kuala Lumpur, open to remote roles. Five years building Automata Network's onchain TEE attestation stack.",
+        "Preston Ong's personal website, portfolio and blog. Web3 developer based in Kuala Lumpur.",
     },
     tech: {
       path: "/tech",
@@ -21,12 +21,12 @@ export const site = {
     archives: {
       path: "/archives",
       title: "Archives — Preston Ong",
-      description: "Writing and talks by Preston Ong.",
+      description: "Blog posts, talks at conferences and other achievements by Preston Ong.",
     },
     contact: {
       path: "/contact",
       title: "Contact — Preston Ong",
-      description: "Preston Ong's resume and links.",
+      description: "Preston Ong's resume and contact information.",
     },
   },
 
@@ -42,31 +42,36 @@ export const site = {
     subject: "Preston",
     // Typed after "Preston ". Segments with hl: true use the highlight colour.
     phrases: [
-      [{ t: "is bullish on " }, { t: "Web3", hl: true }, { t: "." }],
-      [{ t: "is a " }, { t: "smart contract", hl: true }, { t: " developer." }],
+      [{ t: "#BUIDLs on " }, { t: "Web3", hl: true }, { t: "." }],
+      [{ t: "is also a " }, { t: "#BODYBUIDLER", hl: true }, { t: "." }],
+      [
+        { t: "is open to new " },
+        { t: "roles ", hl: true },
+        { t: "and " },
+        { t: "opportunities", hl: true },
+        { t: "." },
+      ],
+      [{ t: "has worked as a " }, { t: "Solidity", hl: true }, { t: " developer." }],
       [{ t: "is based in " }, { t: "Kuala Lumpur", hl: true }, { t: "." }],
       [{ t: "is a " }, { t: "UC Davis", hl: true }, { t: " alum. #GoAggies" }],
       [{ t: "advocates for " }, { t: "tech user-friendliness", hl: true }, { t: "." }],
-      [
-        { t: "runs " },
-        { t: "marathons", hl: true },
-        { t: " and lifts " },
-        { t: "weights.", hl: true },
-        { t: "." },
-      ],
       [{ t: "is " }, { t: "so much more", hl: true }, { t: "... :)" }],
     ],
-    reducedMotionPhrase: 1, // "is a smart contract developer", shown statically under reduced motion
+    reducedMotionPhrase: 2, // if reduce-motion is enabled, use this phrase index instead of cycling through all phrases
     srText: "Preston Ong is a smart contract developer based in Kuala Lumpur.",
     scrollCue: "About me",
   },
 
   about: {
-    // DRAFT — will be replaced by my elevator pitch
     heading: "About",
     paragraphs: [
-      "I'm a Web3 developer focused on Solidity smart contracts and the EVM. From 2021 to 2026 I worked remotely at Automata Network as the primary contributor to its onchain attestation stack: Solidity verifiers that let contracts check Intel SGX and TDX, TPM and confidential-VM attestations.",
-      "I care about transparent, secure, easy and universal access to technology in the AI era, for everyone regardless of background.",
+      "I'm a software engineer with experience in building Solidity smart contracts and familiarity with the EVM ecosystem.",
+      "From 2021 to 2026, I worked remotely at Automata Network as the primary contributor to its onchain attestation stack: Solidity verifiers that let contracts check Intel SGX and TDX, TPM and confidential-VM attestations.",
+      "During this period working as a developer in Web3, I have learned about numerous instances of Web3-related attacks, resulting in significant loss of funds.",
+      "Such attacks affect a wide range of users: from everyday users to sophisticated developers. No matter how technically savvy a user is, we cannot fully eliminate the human part of the vulnerability that is exploitable with social engineering.",
+      "This has led me to believe that we should shift our focus from building to educating users about safe use of technology.",
+      "I care about transparent, secure, easy and universal access to technology, for everyone regardless of background.",
+      "As someone with a background in this field, I believe I would be a great fit at the intersection of technology and education, and I am open to opportunities in this space.",
     ],
     photo: {
       src: "/headshot.webp",
@@ -79,7 +84,7 @@ export const site = {
 
   techPage: {
     heading: "Tech",
-    stack: { heading: "Stack" },
+    stack: { heading: "Programming languages and toolings" },
     skills: { heading: "Skills" },
   },
 
@@ -95,31 +100,30 @@ export const site = {
     { label: "GitHub Actions", icon: "githubactions" },
   ],
 
-  // Subject to change
   skills: [
     {
       group: "Smart contracts",
       items: [
-        "Solidity and the EVM",
+        "Solidity",
         "Foundry (fuzz and invariant testing)",
         "Hardhat",
-        "Solady",
-        "OpenZeppelin",
         "Upgradeable proxies (UUPS, Transparent)",
         "Token standards: ERC-20, ERC-721, ERC-1155",
+        "Account Abstraction: ERC-4337, EIP-7702",
         "Gas optimization",
-        "Solana/Anchor",
+        "Solana and Anchor",
+        "General Purpose zkVM (RISC Zero, SP1, Pico)",
       ],
     },
     {
       group: "Security and cryptography",
       items: [
+        "Slither: Solidity Static Analyzer",
         "TEE attestation (SGX, TDX, SEV-SNP, TPM, AWS Nitro)",
         "X.509/PKI",
-        "secp256r1 ECDSA",
-        "ZK proofs (RISC Zero, SP1, Pico)",
+        "ECDSA",
+        "Groth16 zkSNARKs",
         "WebAuthn",
-        "Slither: Solidity Static Analyzer",
       ],
     },
   ],
@@ -140,9 +144,17 @@ export const site = {
     {
       title:
         "Blockchain 101: Beyond Crypto, Introduction to the World of Decentralization (Part I)",
-      url: "https://prestonong.medium.com", // TODO: direct post URL
+      url: "https://prestonong.medium.com/blockchain-101-part-i-1cdef73c4bfd",
       year: "2021",
       readingMinutes: 20,
+      source: "medium",
+    },
+    {
+      title:
+        "Blockchain 101: Beyond Crypto, Introduction to the World of Decentralization (Part II)",
+      url: "https://prestonong.medium.com/blockchain-101-part-ii-f557c4bcbde8",
+      year: "2021",
+      readingMinutes: 10,
       source: "medium",
     },
   ],
@@ -169,9 +181,9 @@ export const site = {
 
   contact: {
     pageHeading: "Contact",
-    heading: "Links",
+    heading: "Social links",
     intro:
-      "Open to remote roles in smart contract development, security and developer relations. Email is the fastest way to reach me.",
+      "Open to roles in smart contract development, auditing or developer relations. Please do not hesitate to reach out via email or follow me on my socials! 😎",
     links: [
       {
         kind: "email",
@@ -188,7 +200,7 @@ export const site = {
         label: "LinkedIn",
         href: "https://linkedin.com/in/prestonong",
       },
-      { kind: "x", label: "X", href: "https://x.com/0xPrestonOng" }, // TODO: confirm handle
+      { kind: "x", label: "X", href: "https://x.com/0xPrestonOng" },
     ],
   },
 
@@ -203,7 +215,7 @@ export const site = {
     ],
   },
 
-  ogImage: { src: "/og.png", alt: "Preston Ong, smart contract developer in Kuala Lumpur" },
+  ogImage: { src: "/og.png", alt: "Preston Ong, smart contract developer, with his portrait" },
 
   footer: { credit: "Built with ❤️ by Preston Ong and Claude Code" },
 

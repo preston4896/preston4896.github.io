@@ -92,13 +92,13 @@
       "kind": "custom",
       "refersTo": "title-1",
       "description": "Signature h1: ink-secondary subject, ink phrase with bold highlight emphasis, 2px blinking highlight caret.",
-      "html": "<h1 class=\"ds-type\"><span class=\"ds-type-subject\">Preston</span> is bullish on <b class=\"ds-type-hl\">Web3</b><span class=\"ds-caret\"></span></h1>",
+      "html": "<h1 class=\"ds-type\"><span class=\"ds-type-subject\">Preston</span> #BUIDLs on <b class=\"ds-type-hl\">Web3</b><span class=\"ds-caret\"></span></h1>",
       "css": ".ds-type { margin: 0; max-width: 20ch; color: #f2f5fa; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; font-size: 2.5rem; line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; text-wrap: balance; } .ds-type-subject { color: #a6b2c6; } .ds-type-hl { color: #c9dafb; font-weight: 700; } .ds-caret { display: inline-block; width: 2px; height: 1em; margin-inline-start: 0.06em; vertical-align: -0.12em; background: #c9dafb; animation: ds-blink 1s steps(1, end) infinite; } @keyframes ds-blink { 50% { opacity: 0; } } @media (prefers-reduced-motion: reduce) { .ds-caret { animation: none; } }"
     }
   ],
   "narrative": {
     "northStar": "The Calm Orbit",
-    "overview": "One quiet sphere on a deep night field, and a sentence typing over it. The system is Apple-precise and dark only: clarity, deference, depth. Chrome steps back so the content leads; space and hierarchy do the work that decoration would do elsewhere. The one moment of spectacle, the wireframe globe, moves only when the visitor scrolls, and stands still for anyone who asks for less motion.\n\nDensity is low and the measure is short. Pages are a single column of sections separated by space rather than rules, with content grouped onto slightly lighter surfaces. Depth is tonal first: a higher layer is a lighter layer, and shadow arrives only when something lifts or floats. Translucent, blurred material is reserved for the floating chrome (nav bar, mobile sheet) and never used on content.\n\nThe world deliberately refuses the Web3 portfolio defaults: no neon, no purple or blue gradients, no gradient text, no glassmorphism cards, no blobs, starfields, particles or 3D coins, no emoji.",
+    "overview": "One quiet sphere on a deep night field, and a sentence typing over it. The system is Apple-precise and dark only: clarity, deference, depth. Chrome steps back so the content leads; space and hierarchy do the work that decoration would do elsewhere. The one moment of spectacle, the wireframe globe, moves only when the visitor scrolls, and stands still for anyone who asks for less motion.\n\nDensity is low and the measure is short. Pages are a single column of sections separated by space rather than rules, with content grouped onto slightly lighter surfaces. Depth is tonal first: a higher layer is a lighter layer, and shadow arrives only when something lifts or floats. Translucent, blurred material is reserved for the floating chrome (nav bar, mobile sheet) and never used on content.\n\nThe world deliberately refuses the Web3 portfolio defaults: no neon, no purple or blue gradients, no gradient text, no glassmorphism cards, no blobs, starfields, particles or 3D coins, no decorative emoji (the only emoji live in the copy itself: the contact intro and the footer credit).",
     "keyCharacteristics": [
       "Dark only; `color-scheme: dark`, no theme toggle.",
       "Three tonal layers (bg, surface, surface-raised); lighter is higher.",
@@ -131,7 +131,7 @@
       "**Don't** put translucent material on content or stack one material on another.",
       "**Don't** use ink-tertiary for body copy.",
       "**Don't** add a light theme.",
-      "**Don't** use neon, purple or blue gradients, gradient text, glassmorphism cards, blobs, starfields, particles, 3D coins or emoji."
+      "**Don't** use neon, purple or blue gradients, gradient text, glassmorphism cards, blobs, starfields, particles or 3D coins, or emoji outside the contact intro and footer credit."
     ]
   }
 }

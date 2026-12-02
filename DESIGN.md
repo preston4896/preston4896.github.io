@@ -138,7 +138,7 @@ One quiet sphere on a deep night field, and a sentence typing over it. The syste
 
 Density is low and the measure is short. Pages are a single column of sections separated by space rather than rules, with content grouped onto slightly lighter surfaces. Depth is tonal first: a higher layer is a lighter layer, and shadow arrives only when something lifts or floats. Translucent, blurred material is reserved for the floating chrome (nav bar, mobile sheet) and never used on content.
 
-The world deliberately refuses the Web3 portfolio defaults: no neon, no purple or blue gradients, no gradient text, no glassmorphism cards, no blobs, starfields, particles or 3D coins, no emoji.
+The world deliberately refuses the Web3 portfolio defaults: no neon, no purple or blue gradients, no gradient text, no glassmorphism cards, no blobs, starfields, particles or 3D coins, no decorative emoji (the only emoji live in the copy itself: the contact intro and the footer credit).
 
 **Key Characteristics:**
 - Dark only; `color-scheme: dark`, no theme toggle.
@@ -281,4 +281,4 @@ A bare title: title-1 for a page `h1`, title-2 for a section `h2`. No eyebrow la
 - **Don't** put translucent material on content or stack one material on another.
 - **Don't** use ink-tertiary for body copy.
 - **Don't** add a light theme.
-- **Don't** use neon, purple or blue gradients, gradient text, glassmorphism cards, blobs, starfields, particles, 3D coins or emoji.
+- **Don't** use neon, purple or blue gradients, gradient text, glassmorphism cards, blobs, starfields, particles or 3D coins, or emoji outside the contact intro and footer credit.

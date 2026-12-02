@@ -67,18 +67,16 @@ export const postSource: PostSource = staticPostSource;
 - **Build time:** a source that fetches and parses `https://prestonong.medium.com/feed` inside the loader; rebuild on a deploy hook to pick up new posts.
 - **Runtime:** a `clientLoader` in `archives.tsx` that calls `httpPostSource("/api/posts").getPosts()` (already implemented, with timeout and response-shape validation).
 
-## Placeholder assets to replace
+## Assets
 
 | File | Status |
 |---|---|
 | `public/headshot.webp`, `public/headshot.avif` | Real portrait: 560×560 head-and-shoulders crop of `assets/images/headshot.png` from the master branch, transparent background. |
-| `public/og.png` | Generated 1200×630 card (name, role, globe). Replace if you want a designed one. |
+| `public/og.png` | 1200×630 card: name, role and the master-branch headshot in a navy disc. |
 | `public/favicon.png` | Real favicon: `assets/images/favicon.png` from the master branch (398×398). |
 | `public/apple-touch-icon.png` | `favicon.png` resized to 180×180. |
 | `public/resume-preview.webp` | Rendered from the current PDF; regenerate when the PDF changes. |
 | `public/Preston-Ong-Resume.pdf` | Real resume (copy of `resume/resume.pdf`). |
-
-Content still marked TODO in `site.ts`: the direct Medium post URL, the X handle, and the About copy (draft).
 
 ## How it works
 
@@ -97,7 +95,7 @@ Focus moves to `<main>` after each client-side navigation (`useFocusMainOnNaviga
 - Each phrase is a list of segments. The hook tracks `{ index, typed, phase }` and the component slices segments to `typed` characters, so colour applies as characters appear.
 - Phases: typing (45 ms/char), holding (2.2 s), deleting (25 ms/char), gap (300 ms), next phrase. One `setTimeout` per step, cleared on every change and on unmount.
 - It runs only when motion is allowed, the hero is on screen (`IntersectionObserver`), the tab is visible (`visibilitychange`) and the visitor hasn't pressed pause.
-- Hydration: the first render (prerendered HTML and hydration) shows the first phrase ("Preston is bullish on Web3") in full with no timers. After mount the cycle starts from that phrase's hold, so the first visible change is it being deleted, with no flash of empty text.
+- Hydration: the first render (prerendered HTML and hydration) shows the first phrase ("Preston #BUIDLs on Web3") in full with no timers. After mount the cycle starts from that phrase's hold, so the first visible change is it being deleted, with no flash of empty text.
 - Layout: every phrase is also rendered invisibly in the same grid cell, so the line always reserves the height of the longest phrase at the current width.
 - Reduced motion: CSS hides the animated line, caret and pause button and shows `reducedMotionPhrase` statically; the hook never starts timers. Screen readers hear only `hero.srText` (the animated line is `aria-hidden`).
 
