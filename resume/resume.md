@@ -2,8 +2,8 @@
 
 Web3 Developer with experience in Solidity smart contract development and familiarity with the EVM ecosystem. A strong advocate for transparent, secure, easy and universal access to technology in the A.I. era.
 
-<img src="../assets/svg/pin.svg" height="14" alt="Location"> Kuala Lumpur, Malaysia (UTC+8) or remote · <img src="../assets/svg/phone.svg" height="14" alt="Phone"> +60 16-261 7168 · <img src="../assets/svg/mail.svg" height="14" alt="Email"> [preston4896@me.com](mailto:preston4896@me.com)<br>
-<img src="../assets/svg/globe.svg" height="14" alt="Website"> [prestonong.com](https://prestonong.com) · <img src="../assets/svg/github.svg" height="14" alt="GitHub"> [github.com/preston4896](https://github.com/preston4896) · <img src="../assets/svg/linkedin.svg" height="14" alt="LinkedIn"> [linkedin.com/in/prestonong](https://linkedin.com/in/prestonong) · <img src="../assets/svg/medium.svg" height="14" alt="Medium"> [prestonong.medium.com](https://prestonong.medium.com)
+<img src="svg/pin.svg" height="14" alt="Location"> Kuala Lumpur, Malaysia (UTC+8) or remote · <img src="svg/phone.svg" height="14" alt="Phone"> +60 16-261 7168 · <img src="svg/mail.svg" height="14" alt="Email"> [preston4896@me.com](mailto:preston4896@me.com)<br>
+<img src="svg/globe.svg" height="14" alt="Website"> [prestonong.com](https://prestonong.com) · <img src="svg/github.svg" height="14" alt="GitHub"> [github.com/preston4896](https://github.com/preston4896) · <img src="svg/linkedin.svg" height="14" alt="LinkedIn"> [linkedin.com/in/prestonong](https://linkedin.com/in/prestonong) · <img src="svg/medium.svg" height="14" alt="Medium"> [prestonong.medium.com](https://prestonong.medium.com)
 
 ---
 
