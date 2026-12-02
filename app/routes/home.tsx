@@ -7,7 +7,7 @@ import { ChevronDownIcon } from "~/icons/ui";
 import { pageMeta, personJsonLd } from "~/lib/meta";
 import type { Route } from "./+types/home";
 
-export const meta: Route.MetaFunction = () => [...pageMeta("home"), personJsonLd()];
+export const meta: Route.MetaFunction = () => pageMeta("home");
 
 function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -18,6 +18,7 @@ function Hero() {
       aria-label="Introduction"
       className="hero-timeline relative flex h-[min(calc(100svh-3.5rem),900px)] min-h-[560px] flex-col items-center justify-center overflow-clip px-4 text-center md:h-[min(calc(100svh-4rem),900px)]"
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd }} />
       <Globe />
       <div className="relative flex flex-col items-center gap-4">
         <p className="type-label text-ink-secondary">{greeting}</p>

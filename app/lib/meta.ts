@@ -36,16 +36,18 @@ export function pageMeta(page: PageKey): MetaDescriptor[] {
   ];
 }
 
-/** JSON-LD `Person` for the home page. */
-export function personJsonLd(): MetaDescriptor {
-  return {
-    "script:ld+json": {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      name: site.person.name,
-      url: site.url,
-      jobTitle: site.person.jobTitle,
-      sameAs: [...site.person.sameAs],
-    },
-  };
-}
+/**
+ * JSON-LD `Person` for the home page, serialized for a `<script type="application/ld+json">`.
+ *
+ * Rendered in the page body rather than through a route `meta` export: React inserts and
+ * removes a `<script>` in `<head>` by position, which throws `removeChild` when anything
+ * else (browser extensions, interrupted view transitions) has changed the head in between.
+ */
+export const personJsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.person.name,
+  url: site.url,
+  jobTitle: site.person.jobTitle,
+  sameAs: [...site.person.sameAs],
+});
