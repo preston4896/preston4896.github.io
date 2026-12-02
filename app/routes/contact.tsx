@@ -5,7 +5,6 @@ import { site, type ContactLink } from "~/content/site";
 import { GitHubLogo } from "~/icons/brand/github";
 import { LinkedInLogo } from "~/icons/brand/linkedin";
 import { MailLogo } from "~/icons/brand/mail";
-import { MediumLogo } from "~/icons/brand/medium";
 import { XLogo } from "~/icons/brand/x";
 import type { LogoProps } from "~/icons/LogoSvg";
 import { cx } from "~/lib/cx";
