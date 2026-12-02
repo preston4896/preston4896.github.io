@@ -33,12 +33,9 @@ export function NavBar() {
             to="/"
             viewTransition
             aria-label={`${site.person.name}, home`}
-            className="-ml-1 flex min-h-11 items-center gap-3 rounded-sm px-1"
+            className="-ml-1 flex min-h-11 items-center rounded-sm px-1 text-headline"
           >
-            <span className="grid size-8 place-items-center rounded-sm bg-navy text-footnote font-semibold text-on-navy">
-              PO
-            </span>
-            <span className="hidden text-headline md:inline">{site.person.name}</span>
+            {site.person.name}
           </Link>
 
           <nav aria-label="Main" className="hidden md:block">

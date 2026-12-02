@@ -11,7 +11,6 @@ colors:
   ink-tertiary: "#77849a"
   fill: "rgba(130, 155, 200, 0.16)"
   navy: "#1c3768"
-  on-navy: "#f2f5fa"
   accent: "#86b0f5"
   on-accent: "#070c17"
   highlight: "#c9dafb"
@@ -124,12 +123,6 @@ components:
     backgroundColor: "{colors.material-thick}"
     rounded: "{rounded.lg}"
     padding: "0 16px 16px"
-  monogram:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.on-navy}"
-    typography: "{typography.footnote}"
-    rounded: "{rounded.sm}"
-    size: "32px"
   text-link:
     textColor: "{colors.accent}"
     typography: "{typography.headline}"
@@ -165,7 +158,7 @@ A cool, near-black navy palette with a single periwinkle accent, read entirely a
 
 ### Secondary
 - **Pale Starlight** (highlight): the typewriter's emphasised words and its caret. Non-interactive and used nowhere else.
-- **Deep Field Navy** (navy, with on-navy): large calm fields only: the PO monogram tile and the globe's radial field (45% at centre fading to 0).
+- **Deep Field Navy** (navy): large calm fields only: the globe's radial field (45% at centre fading to 0).
 
 ### Neutral
 - **Night Field** (bg): the page. Also the `theme-color` meta.
@@ -239,7 +232,7 @@ Tonal layering first, shadow second. Surfaces are flat at rest; a contact link b
 
 ## Shapes
 
-Softly rounded rectangles on a four-step scale: 10px for nav hit areas and the monogram tile; 16px for stack tiles, the resume frame and preview; 24px for the headshot and the sheet's bottom corners; fully round for the pause button and the contact link buttons. Borders are rare: a 1px separator around the resume frame, a 1px material-edge ring on the headshot and the sheet's top edge. Under `prefers-contrast: more`, buttons and tiles gain a 1px ink-tertiary border. Icons are 1.5px outline strokes on a 24-unit grid with round caps and joins, drawn at 16px or 20px in `currentColor`. The globe is the one recurring geometry: five tilted parallels, eight meridians, an accent outline ring.
+Softly rounded rectangles on a four-step scale: 10px for nav hit areas; 16px for stack tiles, the resume frame and preview; 24px for the headshot and the sheet's bottom corners; fully round for the pause button and the contact link buttons. Borders are rare: a 1px separator around the resume frame, a 1px material-edge ring on the headshot and the sheet's top edge. Under `prefers-contrast: more`, buttons and tiles gain a 1px ink-tertiary border. Icons are 1.5px outline strokes on a 24-unit grid with round caps and joins, drawn at 16px or 20px in `currentColor`. The globe is the one recurring geometry: five tilted parallels, eight meridians, an accent outline ring.
 
 ## Components
 
@@ -254,7 +247,7 @@ The site has no call-to-action buttons: destinations are links and icon buttons,
 - **Shadow Strategy:** see Elevation & Depth.
 
 ### Navigation
-- **Bar:** sticky, 56px tall (64px at md), thin material with blur; PO monogram tile on navy (32px) plus the full name as a headline wordmark at md and up; four label-style links on the right with 44px hit areas. Inactive links are ink-secondary, hover ink, current page accent.
+- **Bar:** sticky, 56px tall (64px at md), thin material with blur; the full name as a headline wordmark on the left links home; four label-style links on the right with 44px hit areas. Inactive links are ink-secondary, hover ink, current page accent.
 - **Mobile sheet:** below 768px a 44px menu toggle opens a full-width thick-material sheet that slides down from under the bar, over a scrim. Rows are headline links at 700, 48px tall, separated by hairlines. Focus is trapped between toggle and sheet; Escape and the scrim close it. The `.sheet` class owns the visibility timing: visible at once when opening so the first link can take focus, hidden only after the 300ms slide when closing.
 - **Page transitions:** 200ms ease-out cross-fade; the nav is excluded so it stays still.
 

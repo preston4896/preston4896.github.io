@@ -20,7 +20,6 @@
   --color-ink-tertiary: #77849a; /* non-essential text, control borders, bullets; 3.2:1 — never body copy */
   --color-fill: rgba(130, 155, 200, 0.16);
   --color-navy: #1c3768;
-  --color-on-navy: #f2f5fa;
   --color-accent: #86b0f5; /* the one interactive colour */
   --color-on-accent: #070c17;
   --color-highlight: #c9dafb; /* hero typewriter emphasis only, non-interactive */

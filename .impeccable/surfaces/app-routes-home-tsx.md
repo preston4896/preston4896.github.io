@@ -13,9 +13,9 @@ Mode: Persuade (Home), Read (Archives), Operate-light (Contact, Tech). Audience,
 
 THESIS: A calm, Apple-precise dark introduction: one wireframe globe on deep navy turning only when you scroll, with "Preston is…" typing over it. Refuses the Web3 portfolio defaults of neon glow, gradient text and card grids of buzzwords.
 
-OWN-WORLD: Dark only. `bg #070c17` → `surface #0f1726` → `surface-raised #172133`, lighter is higher. One interactive colour, `accent #86b0f5`; `highlight #c9dafb` only in the typewriter. Navy `#1c3768` only for large calm fields (monogram tile, globe field). 1px hairlines in `rgba(160,180,215,.22)`. Translucent blurred material only on floating chrome. System sans, uppercase mono labels.
+OWN-WORLD: Dark only. `bg #070c17` → `surface #0f1726` → `surface-raised #172133`, lighter is higher. One interactive colour, `accent #86b0f5`; `highlight #c9dafb` only in the typewriter. Navy `#1c3768` only for large calm fields (globe field). 1px hairlines in `rgba(160,180,215,.22)`. Translucent blurred material only on floating chrome. System sans, uppercase mono labels.
 
-STORY: A recruiter meets "Preston" and his Web3 stance in the first viewport (full name in the desktop wordmark and every page title); role and city arrive through the typewriter's next phrases and the About section, since the brief pins the phrase order. They scroll once to a face and two paragraphs, then find stack, writing and the resume within a click each; email is one tap from Contact. A friend remembers the marathons and "Gmgm".
+STORY: A recruiter meets "Preston" and his Web3 stance in the first viewport (full name in the nav wordmark and every page title); role and city arrive through the typewriter's next phrases and the About section, since the brief pins the phrase order. They scroll once to a face and two paragraphs, then find stack, writing and the resume within a click each; email is one tap from Contact. A friend remembers the marathons and "Gmgm".
 
 FIRST VIEWPORT: Translucent 56–64px nav (PO navy tile + "Preston Ong" left, four mono nav links right). Hero fills `min(100svh − nav, 900px)`: centred "Gmgm friends!" label, then the two-line `title-1` typewriter "Preston is bullish on **Web3**", pause button beneath, wireframe globe `min(92vw,760px)` behind, "About me ↓" cue at the bottom edge. Primary action is the nav's Contact plus the cue.
 

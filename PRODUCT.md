@@ -39,7 +39,7 @@ Five years (2021–2026) as the primary contributor to Automata Network's onchai
 
 ## Brand Commitments
 
-- Name: Preston Ong; monogram `PO`.
+- Name: Preston Ong.
 - Voice: first person in About, third person in the hero typewriter ("Preston is bullish on Web3"). Sentence case for headings and buttons. Tech names keep their real casing (Solidity, Foundry, RISC Zero, TypeScript).
 - Hero greeting "Gmgm friends!" and the closing typewriter phrase "and so much more... :)" are deliberate. No emoji anywhere.
 - Avoid Web3 visual clichés: no neon, no purple/blue gradients, no gradient text, no glassmorphism cards, no blobs, no starfields or particles, no 3D coins.
