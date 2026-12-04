@@ -1,0 +1,1 @@
+import{w as o,j as n}from"./jsx-runtime-brBCgUoX.js";import{N as e}from"./NotFoundContent-qD5HePtq.js";import{s as t}from"./SectionHeading-DTX1t0DW.js";import"./PageContainer-B7j0Ayre.js";const a=()=>[{title:t.notFound.title},{name:"description",content:t.notFound.description},{name:"robots",content:"noindex"}],d=o(function(){return n.jsx(e,{})});export{d as default,a as meta};

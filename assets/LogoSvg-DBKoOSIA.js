@@ -1,0 +1,1 @@
+import{j as i}from"./jsx-runtime-brBCgUoX.js";function a({size:r=24,className:o,children:t,viewBox:e="0 0 24 24"}){return i.jsx("svg",{width:r,height:r,viewBox:e,fill:"currentColor","aria-hidden":"true",focusable:"false",className:o,children:t})}export{a as L};
