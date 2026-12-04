@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "roboto mono",
+        "createdAt": "2026-12-04T06:07:59.107Z",
+        "reason": "user confirmed: resume PDF keeps its existing Roboto look, separate from site type system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "roboto",
+        "createdAt": "2026-12-04T06:07:59.119Z",
+        "reason": "user confirmed: resume PDF keeps its existing Roboto look, separate from site type system"
+      }
+    ]
+  }
+}

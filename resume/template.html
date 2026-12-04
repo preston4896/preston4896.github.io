@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{title}}</title>
+    <style>
+      @font-face {
+        font-family: "Roboto";
+        font-weight: 400;
+        src: url("fonts/roboto-latin-400-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Roboto";
+        font-weight: 500;
+        src: url("fonts/roboto-latin-500-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Roboto";
+        font-weight: 600;
+        src: url("fonts/roboto-latin-600-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Roboto";
+        font-weight: 700;
+        src: url("fonts/roboto-latin-700-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Roboto Mono";
+        font-weight: 500;
+        src: url("fonts/roboto-mono-latin-500-normal.woff2") format("woff2");
+      }
+
+      :root {
+        --ink: #0d1526;
+        --muted: #4b576b;
+        --dot: #7a8496;
+        --link: #1f4fa3;
+        --rule: #1c3768;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        width: 794px;
+        padding: 50px 56px 40px 57px;
+        color: var(--ink);
+        font-family: "Roboto", sans-serif;
+        font-size: 13.33px;
+        line-height: 20px;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--link);
+        text-decoration: none;
+      }
+
+      strong {
+        font-weight: 600;
+      }
+
+      h1 {
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 40px;
+        letter-spacing: -0.02em;
+      }
+
+      .summary {
+        margin-top: 5px;
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      .contact {
+        margin-top: 7px;
+        padding-bottom: 9px;
+        border-bottom: 3px solid var(--rule);
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 19px;
+      }
+
+      .contact-row {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 16px;
+      }
+
+      .contact-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .icon {
+        width: 12px;
+        height: 12px;
+        flex: none;
+      }
+
+      section {
+        margin-top: 8px;
+      }
+
+      h2 {
+        color: var(--muted);
+        font-family: "Roboto Mono", monospace;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 18px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .entry {
+        margin-top: 9px;
+      }
+
+      .entry-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        line-height: 17px;
+      }
+
+      .org {
+        font-size: 14.66px;
+        font-weight: 600;
+        letter-spacing: -0.005em;
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 12.66px;
+        white-space: nowrap;
+      }
+
+      .role {
+        font-weight: 500;
+      }
+
+      ul {
+        list-style: none;
+        margin-top: 3px;
+      }
+
+      section > ul {
+        margin-top: 7px;
+      }
+
+      li {
+        position: relative;
+        padding-left: 17.3px;
+      }
+
+      li + li {
+        margin-top: 2px;
+      }
+
+      li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 8px;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--dot);
+      }
+    </style>
+  </head>
+  <body>
+    {{content}}
+  </body>
+</html>

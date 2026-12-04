@@ -176,7 +176,7 @@ export const site = {
       height: 1123,
       alt: "First page of Preston Ong's resume",
     },
-    updated: "Nov 2026",
+    updated: "Dec 2026",
   },
 
   contact: {
