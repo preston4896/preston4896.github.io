@@ -191,6 +191,30 @@
   }
 }
 
+/* ---------- Home sections: soft snap and smooth cue scrolling ---------- */
+
+/* Scoped to pages that mark sections with data-snap (the home page), so other
+   routes and React Router's scroll restoration keep instant scrolling. */
+html:has([data-snap]) {
+  scroll-snap-type: y proximity;
+}
+
+[data-snap] {
+  scroll-snap-align: start;
+}
+
+/* Without an end snap point the footer below the last section could be pulled
+   back up to that section's start. */
+html:has([data-snap]) body > footer {
+  scroll-snap-align: end;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-snap]) {
+    scroll-behavior: smooth;
+  }
+}
+
 /* ---------- Hero globe: scroll-linked rotation, no JavaScript ---------- */
 
 @property --spin {

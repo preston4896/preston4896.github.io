@@ -63,7 +63,7 @@ export const site = {
   },
 
   about: {
-    heading: "About",
+    heading: "About me",
     paragraphs: [
       "I am a software engineer with experience in building Solidity smart contracts and familiarity with the EVM ecosystem.",
       "From 2021 to 2026, I worked at Automata Network as the primary contributor to its onchain attestation stack: Solidity verifiers that let contracts check Intel SGX and TDX, TPM and other confidential-VM attestations.",
@@ -80,6 +80,68 @@ export const site = {
       width: 560,
       height: 560,
     },
+    nextCue: "Timeline",
+  },
+
+  timeline: {
+    heading: "Timeline",
+    topCue: "Top",
+    // Newest first. Leave description or url empty to hide that part of the item.
+    items: [
+      {
+        year: "2026",
+        month: "September",
+        title: "Participated in ETH Global Tokyo 2026 Hackathon",
+        description:
+          "Built a decentralized reputation-based contract platform, known as ReputePay with World ID and ENS integration. Still a work in progress.",
+        url: "https://ethglobal.com/showcase/repute-pay-v5ash",
+      },
+      {
+        year: "2025",
+        month: "April",
+        title: "Speaker at ETH Taipei 2025",
+        description:
+          "Led a workshop on how to perform Intel DCAP quote verification with Automata DCAP Attestation contracts and SDKs",
+        url: "https://x.com/EthTaipei/status/1901588671008235936/photo/1",
+      },
+      {
+        year: "2024",
+        month: "November",
+        title: "Speaker at Threshold Summit by DRAND in conjunction with Devcon 6 SEA",
+        description: "Presented on how to protect against replay attacks with Automata VRF.",
+        url: "https://x.com/AutomataNetwork/status/1856230915720261922",
+      },
+      {
+        year: "2024",
+        month: "October",
+        title: "Speaker at ETHKL 2024",
+        description: "Using zkDCAP for TEE attestation with SGX and TDX",
+        url: "https://www.youtube.com/watch?v=EsQ3m6map_M",
+      },
+      {
+        year: "2023",
+        month: "January",
+        title:
+          'Participated and won "Best Infrastructure Solution" at Polygon @ The Pit in Singapore',
+        description:
+          "Built a PoC where Web3 wallets can be authenticated with device built-in authenticator, such as Apple Face ID etc.",
+        url: "",
+      },
+      {
+        year: "2021",
+        month: "April",
+        title: "Joined Automata Network",
+        description: "",
+        url: "",
+      },
+      {
+        year: "2020",
+        month: "June",
+        title: "Graduated from University of California, Davis",
+        description: "Bachelor of Science in Computer Science, with a minor in Economics",
+        url: "/UCDiploma.JPG",
+      },
+    ],
   },
 
   techPage: {
@@ -233,3 +295,4 @@ export type PageKey = keyof Site["pages"];
 export type Phrase = Site["hero"]["phrases"][number];
 export type ContactLink = Site["contact"]["links"][number];
 export type StackItem = Site["stack"][number];
+export type TimelineItem = Site["timeline"]["items"][number];

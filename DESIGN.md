@@ -196,7 +196,7 @@ A cool, near-black navy palette with a single periwinkle accent, read entirely a
 - **Body** (400, 1.0625rem, 1.55): reading text. Measure capped at 54ch for About paragraphs and section intros, which sets about 68 characters per line in the system sans (inside the brief's 60–72).
 - **Callout** (400, 0.9375rem, 1.5): the skip link (at 600) and stack tile labels.
 - **Footnote** (400, 0.8125rem, 1.4): metadata lines under list items, resume details, footer and monogram letters.
-- **Label** (500, 0.75rem, 0.06em, uppercase mono): nav links (raised to 600 on the nav material), the hero greeting and the scroll cue.
+- **Label** (500, 0.75rem, 0.06em, uppercase mono): nav links (raised to 600 on the nav material), the hero greeting, the section scroll cues and timeline dates.
 - **Code** (400, 0.875rem, 1.55, mono): error detail.
 
 A `display` step (3.5rem, 700) exists in the theme but is unused.
@@ -241,6 +241,7 @@ The site has no call-to-action buttons: destinations are links and icon buttons,
 - **Press:** controls scale to 0.97 within 100ms.
 - **Contact link (icon-only round):** 48px circle on surface with a 20px filled brand mark in ink-secondary (email uses a filled envelope drawn to the same weight). Hover lifts to surface-raised, ink and the float shadow; keyboard focus lifts to surface-raised with the accent ring. The name appears below in the label style on hover or keyboard focus and is the link's accessible name (plus "opens in new tab" for external links). External links open in a new tab; email is a `mailto:` link in the same tab. A single wrapping row with 16px gaps.
 - **Icon-only round (pause / play):** 44px circle, ink-secondary icon, fill and ink on hover; hidden under reduced motion.
+- **Back arrow (icon-only round):** the same 44px circle with a chevron-up, centred at the top of About and Timeline; links to the previous home section, with "Back to …" as its accessible name.
 
 ### Cards / Containers
 - **Stack tile (Tech):** square, surface fill, 16px radius, logo (32px) over a callout label; logo goes from ink-secondary to ink on hover. Tools without a logo show a bare two-letter mono monogram at title-3.
@@ -260,6 +261,12 @@ The `h1`: an ink-secondary subject ("Preston") followed by a phrase in ink with 
 
 ### Scroll Globe (signature)
 An SVG wireframe globe at 50% opacity over a navy radial field. A registered `--spin` angle, driven by the hero's `view()` timeline, squashes each meridian by the cosine of its angle, so the sphere turns, rises 12%, grows to 108% and fades to 15% only as the hero scrolls away. No JavaScript. Without timeline support, or under reduced motion or reduced transparency, it stays still.
+
+### Section Scroll (Home)
+Hero, About and Timeline are linked in order. A label-style scroll cue with a 16px chevron ends each section: Hero → About me, About → Timeline, Timeline → Top (back to Hero). A back arrow opens About and Timeline. Cues are plain fragment links, so they work without JavaScript and update the URL hash. The three sections carry `data-snap`: while one is on the page, the root scroller gets `scroll-snap-type: y proximity` (the footer snaps to the end so it stays reachable) and smooth scrolling. Sections taller than the screen scroll freely; under reduced motion cue jumps are instant. Other routes keep instant scrolling.
+
+### Timeline (Home)
+A centred title-2 heading over a 1px separator spine running down the middle of the section, fading in and out over 40px at its ends; the same layout at every width. Items, newest first, are 40px apart. Each item is a month and year sitting on the spine (label style raised to 700, as written in `site.ts`, plus a 16px chevron) with no border or fill of its own: a 44px-tall button with a bg background, so the spine breaks around the date. Rest is ink-secondary; hover is ink; open is accent with the chevron turned up; press scales to 0.97. At load every item is closed; selecting one opens it and closes any other, selecting the open one closes it. Below the open date a card sits on the spine: surface fill, 16px radius, material-edge ring, up to 30rem wide, centred text with a headline title, an ink-secondary description and an external "Learn more" text link; an empty description or URL hides that part. The card opens by animating grid rows from 0fr to 1fr over 300ms on the sheet curve (instant under reduced motion) and is `inert` while closed.
 
 ### Section Heading
 A bare title: title-1 for a page `h1`, title-2 for a section `h2`. No eyebrow label or section number above it; the owner removed them as redundant on 2026-12-02, so do not add them to new surfaces.
