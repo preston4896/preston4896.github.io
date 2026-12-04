@@ -65,13 +65,13 @@ export const site = {
   about: {
     heading: "About",
     paragraphs: [
-      "I'm a software engineer with experience in building Solidity smart contracts and familiarity with the EVM ecosystem.",
-      "From 2021 to 2026, I worked remotely at Automata Network as the primary contributor to its onchain attestation stack: Solidity verifiers that let contracts check Intel SGX and TDX, TPM and confidential-VM attestations.",
+      "I am a software engineer with experience in building Solidity smart contracts and familiarity with the EVM ecosystem.",
+      "From 2021 to 2026, I worked at Automata Network as the primary contributor to its onchain attestation stack: Solidity verifiers that let contracts check Intel SGX and TDX, TPM and other confidential-VM attestations.",
       "During this period working as a developer in Web3, I have learned about numerous instances of Web3-related attacks, resulting in significant loss of funds.",
       "Such attacks affect a wide range of users: from everyday users to sophisticated developers. No matter how technically savvy a user is, we cannot fully eliminate the human part of the vulnerability that is exploitable with social engineering.",
       "This has led me to believe that we should shift our focus from building to educating users about safe use of technology.",
       "I care about transparent, secure, easy and universal access to technology, for everyone regardless of background.",
-      "As someone with a background in this field, I believe I would be a great fit at the intersection of technology and education, and I am open to opportunities in this space.",
+      "As someone with expertise in this field, I believe I would make a great fit at the intersection of technology and education, and I am open to opportunities in this space.",
     ],
     photo: {
       src: "/headshot.webp",
@@ -146,7 +146,7 @@ export const site = {
         "Blockchain 101: Beyond Crypto, Introduction to the World of Decentralization (Part I)",
       url: "https://prestonong.medium.com/blockchain-101-part-i-1cdef73c4bfd",
       year: "2021",
-      readingMinutes: 20,
+      readingMinutes: 19,
       source: "medium",
     },
     {
@@ -187,20 +187,20 @@ export const site = {
     links: [
       {
         kind: "email",
-        label: "Email",
+        label: "preston4896@me.com",
         href: "mailto:preston4896@me.com",
       },
       {
         kind: "github",
-        label: "GitHub",
+        label: "@preston4896",
         href: "https://github.com/preston4896",
       },
       {
         kind: "linkedin",
-        label: "LinkedIn",
+        label: "@prestonong",
         href: "https://linkedin.com/in/prestonong",
       },
-      { kind: "x", label: "X", href: "https://x.com/0xPrestonOng" },
+      { kind: "x", label: "@0xPrestonOng", href: "https://x.com/0xPrestonOng" },
     ],
   },
 
