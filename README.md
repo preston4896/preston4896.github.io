@@ -32,7 +32,17 @@ The deployable site is the folder `build/client`: plain static files.
 
 ### GitHub Pages
 
-Build in a GitHub Actions workflow and publish `build/client` as the Pages artifact (`actions/upload-pages-artifact` with `path: build/client`, then `actions/deploy-pages`). Set the custom domain in the repository's Pages settings; `public/CNAME` is copied into the output as well. GitHub Pages serves `404.html` with status 404 for unknown paths.
+Vercel is staging; GitHub Pages is production. `.github/workflows/deploy.yml` runs on every push to `v2` and on manual dispatch (Actions → Deploy to GitHub Pages → Run workflow):
+
+1. `check` job: `npm ci`, then `npm run check` (typecheck, `oxlint`, `oxfmt --check`).
+2. `deploy` job, only if `check` passes: `npm run build`, then force-pushes `build/client` as a single commit to the `build` branch. The commit message names the source commit.
+
+The push adds two files to the `build` branch:
+
+- `.nojekyll`, so GitHub Pages serves files that start with `_` (such as `__spa-fallback.html`).
+- `vercel.json` with `git.deploymentEnabled: false`, so Vercel does not deploy the `build` branch.
+
+One-time setup: in the repository's Settings → Pages, set Source to "Deploy from a branch", branch `build`, folder `/ (root)`, and the custom domain `prestonong.com`. `public/CNAME` is copied into the output as well. GitHub Pages serves `404.html` with status 404 for unknown paths.
 
 ### How unknown URLs reach the Not found page
 

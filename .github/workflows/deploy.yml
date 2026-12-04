@@ -1,0 +1,67 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [v2]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: deploy-pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Lint, format and typecheck
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run check
+
+  deploy:
+    name: Build and push to build branch
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # force-push the built site to the build branch
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Push build/client to build branch
+        working-directory: build/client
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          touch .nojekyll
+          printf '{"git":{"deploymentEnabled":false}}\n' > vercel.json
+          git init -b build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          git commit --quiet -m "Deploy ${GITHUB_SHA} from ${GITHUB_REF_NAME}"
+          git push --force \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" build
