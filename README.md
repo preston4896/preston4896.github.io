@@ -51,7 +51,7 @@ One-time setup: in the repository's Settings → Pages, set Source to "Deploy fr
 
 ## Editing content
 
-All copy lives in `app/content/site.ts`: page titles and descriptions, hero phrases, About text, stack, skills, posts, talks, resume date and contact links. Components hard-code only UI labels ("Open menu", "Pause animation").
+Copy lives in `app/content/`. `site.ts` holds page titles and descriptions, hero phrases, stack, skills, posts, talks, resume date and contact links. Longer text is markdown: `about-me.md` is the About text, and `timeline/<month>-<year>.md` is one timeline item each (e.g. `september-2026.md`), with `title` and an optional `url` in the front matter and the card description as the body. `projects/*.md` holds the resume projects (`title`, `order`, `url`, body) and is not on the site yet. The home route's `loader` renders the markdown at build time, so no markdown code ships to the browser. Components hard-code only UI labels ("Open menu", "Pause animation").
 
 - Hero phrases: segments with `hl: true` render in the highlight colour.
 - Stack: `icon` is a Simple Icons slug (`app/icons/stack/<slug>.tsx`); `null` shows a two-letter monogram tile.

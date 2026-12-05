@@ -1,6 +1,8 @@
 /**
- * Every piece of user-facing copy on the site. Components read from here and
- * hard-code nothing but UI labels (button names, accessible labels).
+ * User-facing copy on the site, apart from the markdown in `app/content/`: the About
+ * text (`about-me.md`) and the timeline items (`timeline/<month>-<year>.md`).
+ * Components read from here and hard-code nothing but UI labels (button names,
+ * accessible labels).
  */
 export const site = {
   url: "https://prestonong.com",
@@ -64,15 +66,6 @@ export const site = {
 
   about: {
     heading: "About me",
-    paragraphs: [
-      "I am a software engineer with experience in building Solidity smart contracts and familiarity with the EVM ecosystem.",
-      "From 2021 to 2026, I worked at Automata Network as the primary contributor to its onchain attestation stack: Solidity verifiers that let contracts check Intel SGX and TDX, TPM and other confidential-VM attestations.",
-      "During this period working as a developer in Web3, I have learned about numerous instances of Web3-related attacks, resulting in significant loss of funds.",
-      "Such attacks affect a wide range of users: from everyday users to sophisticated developers. No matter how technically savvy a user is, we cannot fully eliminate the human part of the vulnerability that is exploitable with social engineering.",
-      "This has led me to believe that we should shift our focus from building to educating users about safe use of technology.",
-      "I care about transparent, secure, easy and universal access to technology, for everyone regardless of background.",
-      "As someone with expertise in this field, I believe I would make a great fit at the intersection of technology and education, and I am open to opportunities in this space.",
-    ],
     photo: {
       src: "/headshot.webp",
       avif: "/headshot.avif",
@@ -86,67 +79,11 @@ export const site = {
   timeline: {
     heading: "Timeline",
     topCue: "Top",
-    // Newest first. Leave description or url empty to hide that part of the item.
-    items: [
-      {
-        year: "2026",
-        month: "September",
-        title: "Participated in ETH Global Tokyo 2026 Hackathon",
-        description:
-          "Built a decentralized reputation-based contract platform, known as ReputePay with World ID and ENS integration. Still a work in progress.",
-        url: "https://ethglobal.com/showcase/repute-pay-v5ash",
-      },
-      {
-        year: "2025",
-        month: "April",
-        title: "Speaker at ETH Taipei 2025",
-        description:
-          "Led a workshop on how to perform Intel DCAP quote verification with Automata DCAP Attestation contracts and SDKs",
-        url: "https://x.com/EthTaipei/status/1901588671008235936/photo/1",
-      },
-      {
-        year: "2024",
-        month: "November",
-        title: "Speaker at Threshold Summit by DRAND in conjunction with Devcon 6 SEA",
-        description: "Presented on how to protect against replay attacks with Automata VRF.",
-        url: "https://x.com/AutomataNetwork/status/1856230915720261922",
-      },
-      {
-        year: "2024",
-        month: "October",
-        title: "Speaker at ETHKL 2024",
-        description: "Using zkDCAP for TEE attestation with SGX and TDX",
-        url: "https://www.youtube.com/watch?v=EsQ3m6map_M",
-      },
-      {
-        year: "2023",
-        month: "January",
-        title:
-          'Participated and won "Best Infrastructure Solution" at Polygon @ The Pit in Singapore',
-        description:
-          "Built a PoC where Web3 wallets can be authenticated with device built-in authenticator, such as Apple Face ID etc.",
-        url: "",
-      },
-      {
-        year: "2021",
-        month: "April",
-        title: "Joined Automata Network",
-        description: "",
-        url: "",
-      },
-      {
-        year: "2020",
-        month: "June",
-        title: "Graduated from University of California, Davis",
-        description: "Bachelor of Science in Computer Science, with a minor in Economics",
-        url: "/UCDiploma.JPG",
-      },
-    ],
   },
 
   techPage: {
     heading: "Tech",
-    stack: { heading: "Programming languages and toolings" },
+    stack: { heading: "Programming languages and tooling" },
     skills: { heading: "Skills" },
   },
 
@@ -295,4 +232,3 @@ export type PageKey = keyof Site["pages"];
 export type Phrase = Site["hero"]["phrases"][number];
 export type ContactLink = Site["contact"]["links"][number];
 export type StackItem = Site["stack"][number];
-export type TimelineItem = Site["timeline"]["items"][number];

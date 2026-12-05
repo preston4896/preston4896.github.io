@@ -32,7 +32,7 @@ Five years (2021–2026) as the primary contributor to Automata Network's onchai
 ## Capabilities and Constraints
 
 - Four pages: Home (hero, about), Tech (stack, skills), Archives (blog, misc talks), Contact (resume, links), plus a Not found page.
-- All user-facing copy lives in one typed data file, `app/content/site.ts`; its content is final and must not be embellished.
+- All user-facing copy lives in `app/content/`: the typed data file `site.ts` plus markdown files for the About text, timeline items and projects. Its content is final and must not be embellished.
 - Blog posts come from a swappable `PostSource` (static now, Medium RSS later) behind a one-line switch.
 - No contact form, analytics, cookie banner, theme toggle, UI kit, icon library or animation library.
 

@@ -7,10 +7,18 @@ import { Typewriter } from "~/components/Typewriter";
 import { site } from "~/content/site";
 import { ChevronDownIcon, ChevronUpIcon } from "~/icons/ui";
 import { cx } from "~/lib/cx";
+import { renderMarkdown } from "~/lib/markdown";
 import { pageMeta, personJsonLd } from "~/lib/meta";
+import { getTimeline, type TimelineItem } from "~/lib/timeline";
+import aboutMarkdown from "~/content/about-me.md?raw";
 import type { Route } from "./+types/home";
 
 export const meta: Route.MetaFunction = () => pageMeta("home");
+
+/** Runs at build time: / is prerendered, so the rendered markdown lands in its HTML. */
+export function loader() {
+  return { aboutHtml: renderMarkdown(aboutMarkdown), timeline: getTimeline() };
+}
 
 const SECTION_IDS = { hero: "hero", about: "about", timeline: "timeline" } as const;
 
@@ -83,8 +91,8 @@ function Hero() {
   );
 }
 
-function About() {
-  const { heading, paragraphs, photo, nextCue } = site.about;
+function About({ html }: { html: string }) {
+  const { heading, photo, nextCue } = site.about;
   return (
     <section
       id={SECTION_IDS.about}
@@ -108,11 +116,7 @@ function About() {
         </picture>
         <div>
           <SectionHeading id="about-heading" title={heading} className="mb-8" />
-          <div className="max-w-[54ch] space-y-4">
-            {paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
+          <div className="markdown max-w-[54ch]" dangerouslySetInnerHTML={{ __html: html }} />
         </div>
       </div>
       <ScrollCue
@@ -125,8 +129,8 @@ function About() {
   );
 }
 
-function TimelineSection() {
-  const { heading, items, topCue } = site.timeline;
+function TimelineSection({ items }: { items: readonly TimelineItem[] }) {
+  const { heading, topCue } = site.timeline;
   return (
     <section
       id={SECTION_IDS.timeline}
@@ -147,12 +151,12 @@ function TimelineSection() {
   );
 }
 
-export default function Home() {
+export default function Home({ loaderData }: Route.ComponentProps) {
   return (
     <>
       <Hero />
-      <About />
-      <TimelineSection />
+      <About html={loaderData.aboutHtml} />
+      <TimelineSection items={loaderData.timeline} />
     </>
   );
 }

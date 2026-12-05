@@ -1,8 +1,8 @@
 import { useId, useState } from "react";
 import { ExternalLink } from "~/components/ExternalLink";
-import type { TimelineItem } from "~/content/site";
 import { ChevronDownIcon } from "~/icons/ui";
 import { cx } from "~/lib/cx";
+import type { TimelineItem } from "~/lib/timeline";
 
 /**
  * Centred vertical timeline. A 1px spine runs down the middle with one month-and-year
@@ -76,7 +76,12 @@ function TimelineRow({ item, id, open, onToggle }: TimelineRowProps) {
         <div className="overflow-hidden">
           <div className="mx-auto mt-4 max-w-[30rem] space-y-2 rounded-md bg-surface px-6 py-5 text-center ring-1 ring-material-edge">
             <h3 className="text-headline">{item.title}</h3>
-            {item.description && <p className="text-ink-secondary">{item.description}</p>}
+            {item.html && (
+              <div
+                className="markdown text-ink-secondary"
+                dangerouslySetInnerHTML={{ __html: item.html }}
+              />
+            )}
             {item.url && (
               <p className="pt-1">
                 <ExternalLink href={item.url}>Learn more</ExternalLink>
