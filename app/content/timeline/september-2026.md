@@ -1,5 +1,5 @@
 ---
-title: Participated in ETH Global Tokyo 2026 Hackathon
+title: Participated at ETH Global Tokyo 2026 Hackathon
 url: https://ethglobal.com/showcase/repute-pay-v5ash
 ---
 

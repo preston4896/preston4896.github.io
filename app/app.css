@@ -218,6 +218,11 @@
   }
 }
 
+/* A full-screen photo (modal dialog) keeps the page behind it from scrolling. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 /* ---------- Home sections: soft snap and smooth cue scrolling ---------- */
 
 /* Scoped to pages that mark sections with data-snap (the home page), so other

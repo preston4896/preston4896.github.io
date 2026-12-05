@@ -1,5 +1,3 @@
 ---
-title: Joined Automata Network
+title: Joined Automata Network as a Solidity Developer
 ---
-
-Solidity developer.
