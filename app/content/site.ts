@@ -1,6 +1,7 @@
 /**
  * User-facing copy on the site, apart from the markdown in `app/content/`: the About
- * text (`about-me.md`) and the timeline items (`timeline/<month>-<year>.md`).
+ * text (`about-me.md`), the timeline items (`timeline/<month>-<year>.md`) and the
+ * projects (`projects/*.md`).
  * Components read from here and hard-code nothing but UI labels (button names,
  * accessible labels).
  */
@@ -20,10 +21,20 @@ export const site = {
       description:
         "The languages, tools and security work behind Preston Ong's smart contract development.",
     },
-    archives: {
-      path: "/archives",
-      title: "Archives — Preston Ong",
-      description: "Blog posts, talks at conferences and other achievements by Preston Ong.",
+    portfolio: {
+      path: "/portfolio",
+      title: "Portfolio — Preston Ong",
+      description: "Projects and blog posts by Preston Ong.",
+    },
+    projects: {
+      path: "/projects",
+      title: "Projects — Preston Ong",
+      description: "Every project by Preston Ong.",
+    },
+    blog: {
+      path: "/blog",
+      title: "Blog — Preston Ong",
+      description: "Every blog post by Preston Ong.",
     },
     contact: {
       path: "/contact",
@@ -35,7 +46,8 @@ export const site = {
   nav: [
     { label: "Home", href: "/" },
     { label: "Tech", href: "/tech" },
-    { label: "Archives", href: "/archives" },
+    // subpages: other paths that count as this section, so its link stays current there
+    { label: "Portfolio", href: "/portfolio", subpages: ["/projects", "/blog"] },
     { label: "Contact", href: "/contact" },
   ],
 
@@ -127,16 +139,18 @@ export const site = {
     },
   ],
 
-  archivesPage: {
-    heading: "Archives",
+  portfolioPage: {
+    heading: "Portfolio",
+    showAll: "Show all",
+    projects: { heading: "Projects", showAllContext: "projects" },
     blog: {
       heading: "Blog",
+      showAllContext: "posts",
       empty: "No posts yet.",
       error: "The post list couldn't load.",
       errorLink: "Read my posts on Medium",
       profileUrl: "https://prestonong.medium.com",
     },
-    misc: { heading: "Misc" },
   },
 
   posts: [
@@ -155,14 +169,6 @@ export const site = {
       year: "2021",
       readingMinutes: 10,
       source: "medium",
-    },
-  ],
-
-  misc: [
-    {
-      title: "Using zkDCAP for TEE attestation with SGX and TDX",
-      meta: "Talk · ETHKL 2024 · YouTube",
-      url: "https://www.youtube.com/watch?v=EsQ3m6map_M",
     },
   ],
 

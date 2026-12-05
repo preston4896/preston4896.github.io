@@ -1,6 +1,7 @@
 import { useEffect, useRef, type RefObject } from "react";
-import { NavLink, useLocation } from "react-router";
+import { Link, useLocation } from "react-router";
 import { site } from "~/content/site";
+import { useNavCurrent } from "~/hooks/useNavCurrent";
 import { cx } from "~/lib/cx";
 
 /** "dismiss": ✕, scrim, Escape (focus returns to the toggle). "navigate": route or layout change. */
@@ -92,6 +93,7 @@ export function MobileMenu({ open, onClose, toggleRef }: MobileMenuProps) {
   const sheetRef = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
   const lastPathname = useRef(pathname);
+  const navCurrent = useNavCurrent();
 
   useEffect(() => {
     if (lastPathname.current === pathname) {
@@ -132,14 +134,17 @@ export function MobileMenu({ open, onClose, toggleRef }: MobileMenuProps) {
           <ul className="divide-y divide-separator">
             {site.nav.map((item) => (
               <li key={item.href}>
-                <NavLink
+                <Link
                   to={item.href}
-                  end
                   viewTransition
-                  className="flex min-h-12 items-center py-3 text-headline font-bold text-ink aria-[current=page]:text-accent"
+                  aria-current={navCurrent(item)}
+                  className={cx(
+                    "flex min-h-12 items-center py-3 text-headline font-bold",
+                    navCurrent(item) ? "text-accent" : "text-ink",
+                  )}
                 >
                   {item.label}
-                </NavLink>
+                </Link>
               </li>
             ))}
           </ul>

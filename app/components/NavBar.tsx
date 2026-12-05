@@ -1,7 +1,8 @@
 import { useCallback, useRef, useState } from "react";
-import { Link, NavLink } from "react-router";
+import { Link } from "react-router";
 import { MobileMenu, type CloseReason } from "~/components/MobileMenu";
 import { site } from "~/content/site";
+import { useNavCurrent } from "~/hooks/useNavCurrent";
 import { useScrolled } from "~/hooks/useScrolled";
 import { CloseIcon, MenuIcon } from "~/icons/ui";
 import { cx } from "~/lib/cx";
@@ -10,6 +11,7 @@ export function NavBar() {
   const scrolled = useScrolled();
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const navCurrent = useNavCurrent();
 
   const closeMenu = useCallback((reason: CloseReason) => {
     setMenuOpen(false);
@@ -42,17 +44,18 @@ export function NavBar() {
             <ul className="flex items-center gap-2">
               {site.nav.map((item) => (
                 <li key={item.href}>
-                  <NavLink
+                  <Link
                     to={item.href}
-                    end
                     viewTransition
+                    aria-current={navCurrent(item)}
                     className={cx(
                       "type-label flex min-h-11 items-center rounded-sm px-3 font-semibold!",
-                      "text-ink-secondary transition-colors hover:text-ink aria-[current=page]:text-accent",
+                      "transition-colors",
+                      navCurrent(item) ? "text-accent" : "text-ink-secondary hover:text-ink",
                     )}
                   >
                     {item.label}
-                  </NavLink>
+                  </Link>
                 </li>
               ))}
             </ul>

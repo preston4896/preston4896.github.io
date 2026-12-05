@@ -21,8 +21,8 @@ The deployable site is the folder `build/client`: plain static files.
 
 | File | Purpose |
 |---|---|
-| `index.html`, `tech/index.html`, `archives/index.html`, `contact/index.html` | Prerendered pages with content, titles and Open Graph tags in the HTML |
-| `archives.data` | The archives loader's data, fetched on client-side navigation to /archives |
+| `index.html`, `tech/index.html`, `portfolio/index.html`, `projects/index.html`, `blog/index.html`, `contact/index.html` | Prerendered pages with content, titles and Open Graph tags in the HTML |
+| `portfolio.data`, `projects.data`, `blog.data` | Each loader's data (the first five projects and posts on Portfolio, every item on Projects and Blog), fetched on client-side navigation |
 | `404.html` | Copy of React Router's SPA fallback; its HTML already says "Page not found" |
 | `CNAME` | `prestonong.com`, for GitHub Pages |
 
@@ -51,7 +51,7 @@ One-time setup: in the repository's Settings → Pages, set Source to "Deploy fr
 
 ## Editing content
 
-Copy lives in `app/content/`. `site.ts` holds page titles and descriptions, hero phrases, stack, skills, posts, talks, resume date and contact links. Longer text is markdown: `about-me.md` is the About text, and `timeline/<month>-<year>.md` is one timeline item each (e.g. `september-2026.md`), with `title` and an optional `url` in the front matter and the card description as the body. `projects/*.md` holds the resume projects (`title`, `order`, `url`, body) and is not on the site yet. The home route's `loader` renders the markdown at build time, so no markdown code ships to the browser. Components hard-code only UI labels ("Open menu", "Pause animation").
+Copy lives in `app/content/`. `site.ts` holds page titles and descriptions, hero phrases, stack, skills, posts, resume date and contact links. Longer text is markdown: `about-me.md` is the About text, and `timeline/<month>-<year>.md` is one timeline item each (e.g. `september-2026.md`), with `title` and an optional `url` in the front matter and the card description as the body. `projects/*.md` is one Portfolio project each (`title`, `order`, `url` in the front matter, the description as the body), listed by `order`. Portfolio shows the first five projects and posts, with a "Show all" link to /projects or /blog when a list has more. The home, portfolio, projects and blog routes' `loader`s render the markdown at build time, so no markdown code ships to the browser. Components hard-code only UI labels ("Open menu", "Pause animation").
 
 - Hero phrases: segments with `hl: true` render in the highlight colour.
 - Stack: `icon` is a Simple Icons slug (`app/icons/stack/<slug>.tsx`); `null` shows a two-letter monogram tile.
@@ -72,10 +72,10 @@ Copy lives in `app/content/`. `site.ts` holds page titles and descriptions, hero
 export const postSource: PostSource = staticPostSource;
 ```
 
-`routes/archives.tsx` calls `postSource.getPosts()` in its `loader`. Because /archives is prerendered, that runs during `npm run build` and the posts land in the HTML. The comment at the top of `posts.ts` describes the two planned sources:
+`routes/portfolio.tsx` and `routes/blog.tsx` call `postSource.getPosts()` in their `loader`s. Because both pages are prerendered, that runs during `npm run build` and the posts land in the HTML. The comment at the top of `posts.ts` describes the two planned sources:
 
 - **Build time:** a source that fetches and parses `https://prestonong.medium.com/feed` inside the loader; rebuild on a deploy hook to pick up new posts.
-- **Runtime:** a `clientLoader` in `archives.tsx` that calls `httpPostSource("/api/posts").getPosts()` (already implemented, with timeout and response-shape validation).
+- **Runtime:** a `clientLoader` in `portfolio.tsx` and `blog.tsx` that calls `httpPostSource("/api/posts").getPosts()` (already implemented, with timeout and response-shape validation).
 
 ## Assets
 
@@ -92,7 +92,7 @@ export const postSource: PostSource = staticPostSource;
 
 ### Prerendering plus client-side navigation
 
-`react-router.config.ts` sets `ssr: false` and lists the four routes in `prerender`. At build time React Router renders each route on Node and writes a full HTML file, so link previews (Telegram, X, LinkedIn) and visitors without JavaScript get real content and per-page meta. In the browser the same app hydrates, and from then on `<Link>`/`<NavLink>` navigate without reloads, fetching only route code and `archives.data`. A plain SPA would ship an empty shell to crawlers and previews; separate hand-written HTML files would duplicate the layout and lose instant navigation. Route code is split per route.
+`react-router.config.ts` sets `ssr: false` and lists the six routes in `prerender`. At build time React Router renders each route on Node and writes a full HTML file, so link previews (Telegram, X, LinkedIn) and visitors without JavaScript get real content and per-page meta. In the browser the same app hydrates, and from then on `<Link>`/`<NavLink>` navigate without reloads, fetching only route code and the route's `.data` file. A plain SPA would ship an empty shell to crawlers and previews; separate hand-written HTML files would duplicate the layout and lose instant navigation. Route code is split per route.
 
 Focus moves to `<main>` after each client-side navigation (`useFocusMainOnNavigate` in `root.tsx`). Nav links use `viewTransition`; the header has `view-transition-name: site-nav`, so it stays still while the page cross-fades for 200 ms. Browsers without the View Transitions API navigate normally.
 
@@ -122,4 +122,4 @@ The toggle carries `aria-expanded`, `aria-controls` and an "Open menu"/"Close me
 
 ### Posts loader
 
-See "Switching the posts source". The archives route's `ErrorBoundary` keeps the page and replaces the blog list with "The post list couldn't load." and a link to Medium; an empty list shows "No posts yet."
+See "Switching the posts source". The portfolio route's `ErrorBoundary` keeps the page, leaves out Projects and replaces the blog list (the blog route's does the same for its list) with "The post list couldn't load." and a link to Medium; an empty list shows "No posts yet."
