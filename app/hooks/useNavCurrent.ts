@@ -1,7 +1,6 @@
 import { useLocation } from "react-router";
-import { site } from "~/content/site";
 
-type NavItem = (typeof site.nav)[number];
+type NavLink = { href: string; children?: readonly { href: string }[] };
 type AriaCurrent = "page" | "true" | undefined;
 
 function withoutTrailingSlash(path: string): string {
@@ -10,18 +9,19 @@ function withoutTrailingSlash(path: string): string {
 
 /**
  * Which nav link marks the current location. A link is the current page on its own path,
- * and the current section on any of its `subpages` (Portfolio on /projects and /blog).
+ * and the current section on the path of any of its `children` (Portfolio on /projects and
+ * /blog). Children that only point into a section of a page (`/#about`) never mark a page.
  *
  * Returns:
- *   A function giving a nav item's `aria-current` value: "page", "true" or undefined.
+ *   A function giving a nav link's `aria-current` value: "page", "true" or undefined.
  */
-export function useNavCurrent(): (item: NavItem) => AriaCurrent {
+export function useNavCurrent(): (link: NavLink) => AriaCurrent {
   const pathname = withoutTrailingSlash(useLocation().pathname);
-  return (item) => {
-    if (item.href === pathname) {
+  return (link) => {
+    if (link.href === pathname) {
       return "page";
     }
-    if ("subpages" in item && item.subpages.some((path) => path === pathname)) {
+    if (link.children?.some((child) => child.href === pathname)) {
       return "true";
     }
     return undefined;

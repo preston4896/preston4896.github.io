@@ -43,11 +43,25 @@ export const site = {
     },
   },
 
+  // children: the item's submenu; its link stays current on any child page
   nav: [
-    { label: "Home", href: "/" },
+    {
+      label: "Home",
+      href: "/",
+      children: [
+        { label: "About me", href: "/#about" },
+        { label: "Timeline", href: "/#timeline" },
+      ],
+    },
     { label: "Tech", href: "/tech" },
-    // subpages: other paths that count as this section, so its link stays current there
-    { label: "Portfolio", href: "/portfolio", subpages: ["/projects", "/blog"] },
+    {
+      label: "Portfolio",
+      href: "/portfolio",
+      children: [
+        { label: "Projects", href: "/projects" },
+        { label: "Blog", href: "/blog" },
+      ],
+    },
     { label: "Contact", href: "/contact" },
   ],
 

@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { Link } from "react-router";
 import { MobileMenu, type CloseReason } from "~/components/MobileMenu";
+import { NAV_LINK_CLASS, NavDropdown } from "~/components/NavDropdown";
 import { site } from "~/content/site";
 import { useNavCurrent } from "~/hooks/useNavCurrent";
 import { useScrolled } from "~/hooks/useScrolled";
@@ -42,22 +43,26 @@ export function NavBar() {
 
           <nav aria-label="Main" className="hidden md:block">
             <ul className="flex items-center gap-2">
-              {site.nav.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    to={item.href}
-                    viewTransition
-                    aria-current={navCurrent(item)}
-                    className={cx(
-                      "type-label flex min-h-11 items-center rounded-sm px-3 font-semibold!",
-                      "transition-colors",
-                      navCurrent(item) ? "text-accent" : "text-ink-secondary hover:text-ink",
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+              {site.nav.map((item) =>
+                "children" in item ? (
+                  <NavDropdown key={item.href} item={item} />
+                ) : (
+                  <li key={item.href}>
+                    <Link
+                      to={item.href}
+                      viewTransition
+                      aria-current={navCurrent(item)}
+                      className={cx(
+                        NAV_LINK_CLASS,
+                        "px-3 transition-colors",
+                        navCurrent(item) ? "text-accent" : "text-ink-secondary hover:text-ink",
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ),
+              )}
             </ul>
           </nav>
 
