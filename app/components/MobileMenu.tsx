@@ -1,6 +1,8 @@
-import { useEffect, useRef, type RefObject } from "react";
-import { NavLink, useLocation } from "react-router";
+import { useEffect, useId, useRef, useState, type RefObject } from "react";
+import { Link, useLocation } from "react-router";
 import { site } from "~/content/site";
+import { useNavCurrent } from "~/hooks/useNavCurrent";
+import { ChevronDownIcon } from "~/icons/ui";
 import { cx } from "~/lib/cx";
 
 /** "dismiss": ✕, scrim, Escape (focus returns to the toggle). "navigate": route or layout change. */
@@ -15,8 +17,81 @@ type MobileMenuProps = {
 const SHEET_TOP = "top-[calc(3.5rem+env(safe-area-inset-top,0px))]";
 
 function focusables(sheet: HTMLElement, toggle: HTMLElement | null): HTMLElement[] {
-  const links = Array.from(sheet.querySelectorAll<HTMLElement>("a[href]"));
-  return toggle ? [toggle, ...links] : links;
+  const controls = Array.from(sheet.querySelectorAll<HTMLElement>("a[href], button")).filter(
+    (control) => !control.closest("[inert]"),
+  );
+  return toggle ? [toggle, ...controls] : controls;
+}
+
+type NavGroupProps = {
+  item: { label: string; href: string; children: readonly { label: string; href: string }[] };
+  onNavigate: () => void;
+};
+
+/** Nav link whose sub-links stay collapsed until its chevron is tapped. */
+function NavGroup({ item, onNavigate }: NavGroupProps) {
+  const [expanded, setExpanded] = useState(false);
+  const listId = useId();
+  const navCurrent = useNavCurrent();
+  return (
+    <>
+      <div className="flex items-center justify-between">
+        <Link
+          to={item.href}
+          viewTransition
+          aria-current={navCurrent(item)}
+          onClick={onNavigate}
+          className={cx(
+            "flex min-h-12 grow items-center py-3 text-headline font-bold",
+            navCurrent(item) ? "text-accent" : "text-ink",
+          )}
+        >
+          {item.label}
+        </Link>
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={listId}
+          aria-label={`${item.label} pages`}
+          onClick={() => setExpanded((value) => !value)}
+          className="-mr-2 grid size-11 place-items-center rounded-sm text-ink-secondary"
+        >
+          <ChevronDownIcon
+            className={cx("transition-transform duration-300 ease-sheet", expanded && "rotate-180")}
+          />
+        </button>
+      </div>
+      <div
+        className={cx(
+          "grid transition-[grid-template-rows] duration-300 ease-sheet",
+          expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+        )}
+      >
+        <ul
+          id={listId}
+          inert={!expanded}
+          className="min-h-0 overflow-hidden border-l border-separator pl-4"
+        >
+          {item.children.map((child, index) => (
+            <li key={child.href} className={cx(index === item.children.length - 1 && "mb-2")}>
+              <Link
+                to={child.href}
+                viewTransition
+                aria-current={navCurrent(child)}
+                onClick={onNavigate}
+                className={cx(
+                  "flex min-h-11 items-center text-callout font-semibold",
+                  navCurrent(child) ? "text-accent" : "text-ink-secondary",
+                )}
+              >
+                {child.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  );
 }
 
 /** Keeps Tab inside the toggle + sheet and closes on Escape while the menu is open. */
@@ -92,6 +167,7 @@ export function MobileMenu({ open, onClose, toggleRef }: MobileMenuProps) {
   const sheetRef = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
   const lastPathname = useRef(pathname);
+  const navCurrent = useNavCurrent();
 
   useEffect(() => {
     if (lastPathname.current === pathname) {
@@ -132,14 +208,22 @@ export function MobileMenu({ open, onClose, toggleRef }: MobileMenuProps) {
           <ul className="divide-y divide-separator">
             {site.nav.map((item) => (
               <li key={item.href}>
-                <NavLink
-                  to={item.href}
-                  end
-                  viewTransition
-                  className="flex min-h-12 items-center py-3 text-headline font-bold text-ink aria-[current=page]:text-accent"
-                >
-                  {item.label}
-                </NavLink>
+                {"children" in item ? (
+                  <NavGroup item={item} onNavigate={() => onClose("navigate")} />
+                ) : (
+                  <Link
+                    to={item.href}
+                    viewTransition
+                    aria-current={navCurrent(item)}
+                    onClick={() => onClose("navigate")}
+                    className={cx(
+                      "flex min-h-12 items-center py-3 text-headline font-bold",
+                      navCurrent(item) ? "text-accent" : "text-ink",
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

@@ -2,12 +2,12 @@
 version: 1
 slug: "app-routes-home-tsx"
 primary_target: "app/routes/home.tsx"
-related_targets: ["app/routes/tech.tsx","app/routes/archives.tsx","app/routes/contact.tsx"]
+related_targets: ["app/routes/tech.tsx","app/routes/portfolio.tsx","app/routes/contact.tsx"]
 ---
 
 # Surface brief: prestonong.com (all routes; Home leads)
 
-Mode: Persuade (Home), Read (Archives), Operate-light (Contact, Tech). Audience, purpose and constraints live in PRODUCT.md; tokens and component specs live in DESIGN.md; page content lives in `app/content/site.ts`.
+Mode: Persuade (Home), Read (Portfolio), Operate-light (Contact, Tech). Audience, purpose and constraints live in PRODUCT.md; tokens and component specs live in DESIGN.md; page content lives in `app/content/site.ts`.
 
 ## Direction contract
 

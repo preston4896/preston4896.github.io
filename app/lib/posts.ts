@@ -1,21 +1,21 @@
 /**
  * Blog posts data layer.
  *
- * Components never import post data directly: `routes/archives.tsx` calls
- * `postSource.getPosts()` in its loader. Swapping the source is a one-line change
- * to `postSource` at the bottom of this file.
+ * Components never import post data directly: `routes/portfolio.tsx` and
+ * `routes/blog.tsx` call `postSource.getPosts()` in their loaders. Swapping the source
+ * is a one-line change to `postSource` at the bottom of this file.
  *
  * Future options (neither is built yet):
  *
  * (a) Build time. Write a `mediumFeedSource` whose `getPosts()` fetches
  *     https://prestonong.medium.com/feed, parses the RSS <item>s (title, link,
- *     pubDate) into `Post`s and returns them. Because /archives is prerendered,
- *     the archives `loader` runs during `npm run build`, so the posts are baked
+ *     pubDate) into `Post`s and returns them. Because /portfolio and /blog are
+ *     prerendered, their loaders run during `npm run build`, so the posts are baked
  *     into the HTML. A Vercel deploy hook (or a scheduled GitHub Action) rebuilds
  *     the site to pick up new posts.
  *
  * (b) Runtime. Expose an API (for example a Vercel function at /api/posts) that
- *     returns `Post[]` as JSON, then in archives.tsx add a `clientLoader` that
+ *     returns `Post[]` as JSON, then in portfolio.tsx and blog.tsx add a `clientLoader` that
  *     calls `httpPostSource("/api/posts").getPosts()`. The prerendered HTML keeps
  *     the build-time list; the browser refreshes it after load.
  */
