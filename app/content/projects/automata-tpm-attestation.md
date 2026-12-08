@@ -4,4 +4,6 @@ order: 4
 url: https://github.com/automata-network/automata-tpm-attestation
 ---
 
-Solidity verifiers for TPM quotes.
+Solidity based TPM verifier that perform:
+1. signature verification on TPM quotes, currently supports RSA and ECDSA algorithms.
+2. PCR (Platform Configuration Register) measurement validations.
