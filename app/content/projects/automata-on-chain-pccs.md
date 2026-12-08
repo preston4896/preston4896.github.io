@@ -4,7 +4,7 @@ order: 2
 url: https://github.com/automata-network/automata-on-chain-pccs
 ---
 
-Intel Provisioning Certificate Caching Service (PCCS) is infrastructure that stores certificates and other supplementary data that are required for DCAP quote verification. These data are collectly known as **collaterals**.
+Intel Provisioning Certificate Caching Service (PCCS) is infrastructure that stores certificates and other supplementary data that are required for DCAP quote verification. These data are collectively known as **collaterals**.
 
 Automata On-chain PCCS provides open access to DCAP collaterals for all, without requiring verifiers to set up and run their own PCCS infrastructure.
 
