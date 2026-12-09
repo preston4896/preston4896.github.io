@@ -85,7 +85,6 @@ export const site = {
       [{ t: "advocates for " }, { t: "tech user-friendliness", hl: true }, { t: "." }],
       [{ t: "is " }, { t: "so much more", hl: true }, { t: "... :)" }],
     ],
-    reducedMotionPhrase: 2, // if reduce-motion is enabled, use this phrase index instead of cycling through all phrases
     srText: "Preston Ong is a smart contract developer based in Kuala Lumpur.",
     scrollCue: "About me",
   },

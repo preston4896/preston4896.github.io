@@ -240,7 +240,7 @@ Softly rounded rectangles on a four-step scale: 10px for nav hit areas; 16px for
 The site has no call-to-action buttons: destinations are links and icon buttons, and the resume relies on the browser's own PDF viewer for download and full screen.
 - **Press:** controls scale to 0.97 within 100ms.
 - **Contact link (icon-only round):** 48px circle on surface with a 20px filled brand mark in ink-secondary (email uses a filled envelope drawn to the same weight). Hover lifts to surface-raised, ink and the float shadow; keyboard focus lifts to surface-raised with the accent ring. The name appears below in the label style on hover or keyboard focus and is the link's accessible name (plus "opens in new tab" for external links). External links open in a new tab; email is a `mailto:` link in the same tab. A single wrapping row with 16px gaps.
-- **Icon-only round (pause / play):** 44px circle, ink-secondary icon, fill and ink on hover; hidden under reduced motion.
+- **Icon-only round (pause / play):** 44px circle, ink-secondary icon, fill and ink on hover.
 - **Back arrow (icon-only round):** the same 44px circle with a chevron-up, centred at the top of About and Timeline; links to the previous home section, with "Back to …" as its accessible name.
 
 ### Cards / Containers
@@ -257,7 +257,7 @@ The site has no call-to-action buttons: destinations are links and icon buttons,
 - **Bulleted list:** disc markers in ink-tertiary, 8px between items, footnote metadata 4px under each title.
 
 ### Hero Typewriter (signature)
-The `h1`: an ink-secondary subject ("Preston") followed by a phrase in ink with highlight-coloured bold emphasis, and a 2px highlight caret that blinks while holding or paused. Types at 45ms per character, holds 2.2s, deletes at 25ms, waits 300ms; stops when the hero is off-screen. Screen readers get one static sentence; under reduced motion a single static phrase replaces the animation.
+The `h1`: an ink-secondary subject ("Preston") followed by a phrase in ink with highlight-coloured bold emphasis, and a 2px highlight caret that blinks while holding or paused. Types at 45ms per character, holds 2.2s, deletes at 25ms, waits 300ms; stops when the hero is off-screen. Screen readers get one static sentence. The animation ignores `prefers-reduced-motion`; the pause control is the opt-out.
 
 ### Scroll Globe (signature)
 An SVG wireframe globe at 50% opacity over a navy radial field. A registered `--spin` angle, driven by the hero's `view()` timeline, squashes each meridian by the cosine of its angle, so the sphere turns, rises 12%, grows to 108% and fades to 15% only as the hero scrolls away. No JavaScript. Without timeline support, or under reduced motion or reduced transparency, it stays still.

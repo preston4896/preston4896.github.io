@@ -107,7 +107,7 @@ Focus moves to `<main>` after each client-side navigation (`useFocusMainOnNaviga
 - It runs only when motion is allowed, the hero is on screen (`IntersectionObserver`), the tab is visible (`visibilitychange`) and the visitor hasn't pressed pause.
 - Hydration: the first render (prerendered HTML and hydration) shows the first phrase ("Preston #BUIDLs on Web3") in full with no timers. After mount the cycle starts from that phrase's hold, so the first visible change is it being deleted, with no flash of empty text.
 - Layout: every phrase is also rendered invisibly in the same grid cell, so the line always reserves the height of the longest phrase at the current width.
-- Reduced motion: CSS hides the animated line, caret and pause button and shows `reducedMotionPhrase` statically; the hook never starts timers. Screen readers hear only `hero.srText` (the animated line is `aria-hidden`).
+- Reduced motion: not checked; the animation runs for everyone and the pause button (WCAG 2.2.2) is the opt-out. Screen readers hear only `hero.srText` (the animated line is `aria-hidden`).
 
 ### Scroll-driven globe (`app/components/Globe.tsx`, `app/app.css`)
 

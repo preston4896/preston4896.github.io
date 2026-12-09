@@ -18,7 +18,7 @@ export type Typewriter = {
   /** Number of characters of that phrase currently shown. */
   typed: number;
   phase: Phase;
-  /** True while timers are running (hydrated, motion allowed, visible, not paused). */
+  /** True while timers are running (visible, tab shown, not paused). */
   running: boolean;
   /** True when the visitor pressed pause. */
   userPaused: boolean;
@@ -95,26 +95,13 @@ function usePageVisible(): boolean {
   return visible;
 }
 
-/** False on the server and first render; true after mount unless reduced motion is on. */
-function useMotionAllowed(): boolean {
-  const [allowed, setAllowed] = useState(false);
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setAllowed(!query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
-  return allowed;
-}
-
 /**
  * Cycles through phrases: type, hold, delete, pause, next.
  *
  * The first render (prerendered HTML and hydration) shows phrase 0 in full and
  * runs no timers. After hydration the cycle starts from that phrase's hold, so
  * the first visible change is it being deleted. Timers stop while `target` is
- * off screen, the tab is hidden, the visitor paused, or reduced motion is on;
+ * off screen, the tab is hidden, or the visitor paused;
  * every timer is cleared on unmount.
  *
  * Args:
@@ -136,8 +123,7 @@ export function useTypewriter(
   const [userPaused, setUserPaused] = useState(false);
   const inView = useInView(target);
   const pageVisible = usePageVisible();
-  const motionAllowed = useMotionAllowed();
-  const running = motionAllowed && inView && pageVisible && !userPaused && phrases.length > 0;
+  const running = inView && pageVisible && !userPaused && phrases.length > 0;
 
   useEffect(() => {
     if (!running) {
