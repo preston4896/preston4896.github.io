@@ -1,5 +1,6 @@
 ---
 title: Minecraft NFT Server
+summary: "My first Solidity project: staking, governance and yield in a Minecraft land economy."
 order: 6
 url: https://github.com/preston4896/Minecraft-NFT-Server
 ---

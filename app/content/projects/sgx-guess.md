@@ -1,5 +1,6 @@
 ---
 title: SGX Number Guessing Game
+summary: "A number guessing game inside Intel SGX, built for my ETH Taipei 2025 DCAP workshop."
 order: 3
 url: https://github.com/preston4896/sgx-guess
 ---

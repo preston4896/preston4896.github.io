@@ -1,5 +1,6 @@
 ---
 title: Automata On Chain PCCS
+summary: "On-chain contracts that give every verifier open access to Intel DCAP collaterals."
 order: 2
 url: https://github.com/automata-network/automata-on-chain-pccs
 ---

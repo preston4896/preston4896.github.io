@@ -1,5 +1,5 @@
 import { PageContainer } from "~/components/PageContainer";
-import { ProjectList } from "~/components/ProjectList";
+import { ProjectGrid } from "~/components/ProjectGrid";
 import { SectionHeading } from "~/components/SectionHeading";
 import { site } from "~/content/site";
 import { pageMeta } from "~/lib/meta";
@@ -16,14 +16,12 @@ export function loader() {
 export default function Projects({ loaderData }: Route.ComponentProps) {
   return (
     <PageContainer>
-      <div className="max-w-[680px]">
-        <SectionHeading
-          as="h1"
-          title={site.portfolioPage.projects.heading}
-          className="mb-8 md:mb-12"
-        />
-        <ProjectList projects={loaderData.projects} />
-      </div>
+      <SectionHeading
+        as="h1"
+        title={site.portfolioPage.projects.heading}
+        className="mb-8 md:mb-12"
+      />
+      <ProjectGrid projects={loaderData.projects} headingLevel="h2" />
     </PageContainer>
   );
 }

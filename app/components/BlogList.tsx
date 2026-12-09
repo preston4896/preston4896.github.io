@@ -8,17 +8,25 @@ function postMeta(post: Post): string {
   return post.readingMinutes ? `${post.year} · ${post.readingMinutes} min read` : post.year;
 }
 
-/** Bulleted list of posts with a year and reading-time line under each; says so when empty. */
+/**
+ * Posts as rows divided by hairlines: the title links out, with the year and reading time
+ * beside it from the md breakpoint and under it on phones. Says so when there are none.
+ */
 export function BlogList({ posts }: { posts: readonly Post[] }) {
   if (posts.length === 0) {
     return <p className="text-ink-secondary">{blog.empty}</p>;
   }
   return (
-    <ul className="list-disc space-y-2 pl-5 marker:text-ink-tertiary">
+    <ul className="divide-y divide-separator border-y border-separator">
       {posts.map((post) => (
-        <li key={post.url + post.title}>
-          <ExternalLink href={post.url}>{post.title}</ExternalLink>
-          <p className="mt-1 text-footnote text-ink-secondary">{postMeta(post)}</p>
+        <li
+          key={post.url + post.title}
+          className="flex flex-col gap-1 py-5 md:flex-row md:items-baseline md:justify-between md:gap-8"
+        >
+          <p className="max-w-[54ch]">
+            <ExternalLink href={post.url}>{post.title}</ExternalLink>
+          </p>
+          <p className="shrink-0 type-label text-ink-secondary">{postMeta(post)}</p>
         </li>
       ))}
     </ul>
