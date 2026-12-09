@@ -22,7 +22,7 @@ The deployable site is the folder `build/client`: plain static files.
 | File | Purpose |
 |---|---|
 | `index.html`, `tech/index.html`, `portfolio/index.html`, `projects/index.html`, `blog/index.html`, `contact/index.html` | Prerendered pages with content, titles and Open Graph tags in the HTML |
-| `portfolio.data`, `projects.data`, `blog.data` | Each loader's data (the first five projects and posts on Portfolio, every item on Projects and Blog), fetched on client-side navigation |
+| `portfolio.data`, `projects.data`, `blog.data` | Each loader's data (the first four projects and posts on Portfolio, every item on Projects and Blog), fetched on client-side navigation |
 | `404.html` | Copy of React Router's SPA fallback; its HTML already says "Page not found" |
 | `CNAME` | `prestonong.com`, for GitHub Pages |
 
@@ -51,7 +51,7 @@ One-time setup: in the repository's Settings → Pages, set Source to "Deploy fr
 
 ## Editing content
 
-Copy lives in `app/content/`. `site.ts` holds page titles and descriptions, hero phrases, stack, skills, posts, resume date and contact links. Longer text is markdown: `about-me.md` is the About text, and `timeline/<month>-<year>.md` is one timeline item each (e.g. `september-2026.md`), with `title` and an optional `url` in the front matter and the card description as the body. `projects/*.md` is one Portfolio project each (`title`, `order`, `url` in the front matter, the description as the body), listed by `order`. Portfolio shows the first five projects and posts, with a "Show all" link to /projects or /blog when a list has more. The home, portfolio, projects and blog routes' `loader`s render the markdown at build time, so no markdown code ships to the browser. Components hard-code only UI labels ("Open menu", "Pause animation").
+Copy lives in `app/content/`. `site.ts` holds page titles and descriptions, hero phrases, stack, skills, posts, resume date and contact links. Longer text is markdown: `about-me.md` is the About text, and `timeline/<month>-<year>.md` is one timeline item each (e.g. `september-2026.md`), with `title` and an optional `url` in the front matter and the entry's description as the body. `projects/*.md` is one Portfolio project each (`title`, a one-line `summary` for its card, `order`, `url` in the front matter, the description as the body), listed by `order`. Portfolio shows the first four projects and posts, with a "Show all" link to /projects or /blog when a list has more. The home, portfolio, projects and blog routes' `loader`s render the markdown at build time, so no markdown code ships to the browser. Components hard-code only UI labels ("Open menu", "Pause animation").
 
 - Hero phrases: segments with `hl: true` render in the highlight colour.
 - Stack: `icon` is a Simple Icons slug (`app/icons/stack/<slug>.tsx`); `null` shows a two-letter monogram tile.

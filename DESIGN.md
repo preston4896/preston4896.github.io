@@ -162,13 +162,13 @@ A cool, near-black navy palette with a single periwinkle accent, read entirely a
 
 ### Neutral
 - **Night Field** (bg): the page. Also the `theme-color` meta.
-- **Raised Night** (surface): grouped content: contact link buttons, stack tiles, the resume frame, image placeholders.
+- **Raised Night** (surface): grouped content: contact link buttons, stack tiles, project cards, timeline year markers and media frames, the resume frame, image placeholders.
 - **Lifted Night** (surface-raised): hovered or focused tiles.
 - **Primary Ink** (ink): headings and body text (14:1+ on bg).
 - **Secondary Ink** (ink-secondary): intros, metadata, inactive nav links, icons at rest (6.2:1+).
-- **Tertiary Ink** (ink-tertiary): list bullets, high-contrast-mode borders, scrollbar thumb. 3.2:1, so never body copy.
-- **Quiet Fill** (fill): round icon-button hover.
-- **Hairline** (separator): 1px dividers between list rows (mobile menu) and the resume frame border.
+- **Tertiary Ink** (ink-tertiary): list bullets, timeline node rings and the scroll-drawn timeline line, high-contrast-mode borders, scrollbar thumb. 3.2:1, so never body copy.
+- **Quiet Fill** (fill): round icon-button and "Read more" button hover.
+- **Hairline** (separator): 1px dividers between list rows (mobile menu, blog), the timeline spine, the rule above an opened project description, and the resume frame border.
 - **Globe Hairline** (globe-hairline): the globe's parallels and meridians. The one colour declared outside the `@theme` block, in the `.globe-line` rule; the globe's outline ring uses accent at 30%.
 - **Materials** (material-thin, material-thick, material-edge): the nav bar (thin) and mobile sheet (thick) backgrounds, and the sheet's top edge and the headshot's 1px ring (edge).
 - **Scrim** (scrim): dims the page under the open mobile sheet.
@@ -191,12 +191,12 @@ A cool, near-black navy palette with a single periwinkle accent, read entirely a
 ### Hierarchy
 - **Title 1** (700, 2.5rem, 1.1): page titles (`h1`) and the hero typewriter on md and up (the typewriter sets its line at 600, its highlighted words at 700). The typewriter steps down to title-2 below 768px and caps at 20ch.
 - **Title 2** (600, 1.75rem, 1.18): section headings (`h2`).
-- **Title 3** (600, 1.3125rem, 1.3): group headings (`h3`, skill groups). Also the size of the two-letter mono monograms in stack tiles that have no logo.
+- **Title 3** (600, 1.3125rem, 1.3): group headings (`h3`, skill groups), project card titles, and timeline entry titles from 1024px (headline below). Also the size of the two-letter mono monograms in stack tiles that have no logo.
 - **Headline** (600, 1.0625rem, 1.4): emphasis at body size: text links, the desktop wordmark, mobile menu links (at 700 on material).
-- **Body** (400, 1.0625rem, 1.55): reading text. Measure capped at 54ch for About paragraphs and section intros, which sets about 68 characters per line in the system sans (inside the brief's 60–72).
-- **Callout** (400, 0.9375rem, 1.5): the skip link (at 600) and stack tile labels.
-- **Footnote** (400, 0.8125rem, 1.4): metadata lines under list items, resume details, footer and monogram letters.
-- **Label** (500, 0.75rem, 0.06em, uppercase mono): nav links (raised to 600 on the nav material), the hero greeting, the section scroll cues and timeline dates.
+- **Body** (400, 1.0625rem, 1.55): reading text. Measure capped at 54ch for About paragraphs, section intros and timeline descriptions, which sets about 68 characters per line in the system sans (inside the brief's 60–72).
+- **Callout** (400, 0.9375rem, 1.5): the skip link (at 600), stack tile labels and project card summaries.
+- **Footnote** (400, 0.8125rem, 1.4): resume details, footer and monogram letters; set in mono for the repository owner on project cards (a URL, so never uppercased).
+- **Label** (500, 0.75rem, 0.06em, uppercase mono): nav links (raised to 600 on the nav material), the hero greeting, the section scroll cues, timeline months and year markers (year at 700), and blog post metadata.
 - **Code** (400, 0.875rem, 1.55, mono): error detail.
 
 A `display` step (3.5rem, 700) exists in the theme but is unused.
@@ -210,11 +210,11 @@ A `display` step (3.5rem, 700) exists in the theme but is unused.
 
 ## Layout
 
-A single centred column per page. Every page uses one 1080px frame, the same as the nav and footer, so page titles line up with the wordmark (`PageContainer`; Home's About uses the same width). Reading-heavy sections cap themselves inside it and stay left-aligned: the Portfolio project and blog lists at 680px, the resume block at 860px, intros and body copy at 54ch. Side gutters are 16px, 24px from 768px up; the footer honours the bottom safe-area inset and the nav the top inset.
+A single centred column per page. Every page uses one 1080px frame, the same as the nav and footer, so page titles line up with the wordmark (`PageContainer`; Home's About uses the same width). Grids and lists use the full frame (project cards, blog rows, the timeline); reading text caps itself inside it and stays left-aligned: the resume block at 860px, section intros, descriptions and body copy at 54ch. Side gutters are 16px, 24px from 768px up; the footer honours the bottom safe-area inset and the nav the top inset.
 
-Spacing runs on a 4px base. Page tops pad 48px (64px at md), page bottoms 64px (96px at md); sections stack 64px apart (96px at md). A heading block sits 32px above its content. Grids use 8px to 16px gutters; list items step by 8px.
+Spacing runs on a 4px base. Page tops pad 48px (64px at md), page bottoms 64px (96px at md); sections stack 64px apart (96px at md). A heading block sits 32px above its content. On Projects and Blog the page `h1` sits 32px (48px at md) above its one list. Grids use 8px to 16px gutters; list items step by 8px.
 
-Breakpoints: 640px (stack goes four-up), 768px (desktop nav replaces the sheet; About becomes a 280px photo column beside a 680px text column; resume shows an inline PDF frame instead of a preview image), 1024px (stack six-up). Stack tiles are square; three-up on phones.
+Breakpoints: 640px (stack goes four-up; project cards go two-up), 768px (desktop nav replaces the sheet; blog metadata moves beside the title; About becomes a 280px photo column beside a 680px text column; resume shows an inline PDF frame instead of a preview image), 1024px (stack six-up; the timeline spine moves to the centre and entries alternate sides). Stack tiles are square; three-up on phones.
 
 The hero fills `min(100svh − nav, 900px)` with a 560px floor, content centred, the globe sized `min(92vw, 760px)` behind it and the scroll cue pinned 24px (32px at md) from the bottom. The typewriter reserves the height of its longest phrase with invisible ghost lines stacked in the same grid cell, so nothing below it moves while it types. No horizontal scroll at 320px.
 
@@ -232,7 +232,7 @@ Tonal layering first, shadow second. Surfaces are flat at rest; a contact link b
 
 ## Shapes
 
-Softly rounded rectangles on a four-step scale: 10px for nav hit areas; 16px for stack tiles, the resume frame and preview; 24px for the headshot and the sheet's bottom corners; fully round for the pause button and the contact link buttons. Borders are rare: a 1px separator around the resume frame, a 1px material-edge ring on the headshot and the sheet's top edge. Under `prefers-contrast: more`, buttons and tiles gain a 1px ink-tertiary border. Icons are 1.5px outline strokes on a 24-unit grid with round caps and joins, drawn at 16px or 20px in `currentColor`. The globe is the one recurring geometry: five tilted parallels, eight meridians, an accent outline ring.
+Softly rounded rectangles on a four-step scale: 10px for nav hit areas; 16px for stack tiles, project cards, timeline media frames, the resume frame and preview; 24px for the headshot and the sheet's bottom corners; fully round for the pause button, the contact link buttons, timeline year markers and nodes. Borders are rare: a 1px separator around the resume frame, a 1px material-edge ring on the headshot and the sheet's top edge. Under `prefers-contrast: more`, buttons, tiles and project cards gain a 1px ink-tertiary border. Icons are 1.5px outline strokes on a 24-unit grid with round caps and joins, drawn at 16px or 20px in `currentColor`. The globe is the one recurring geometry: five tilted parallels, eight meridians, an accent outline ring.
 
 ## Components
 
@@ -244,6 +244,7 @@ The site has no call-to-action buttons: destinations are links and icon buttons,
 - **Back arrow (icon-only round):** the same 44px circle with a chevron-up, centred at the top of About and Timeline; links to the previous home section, with "Back to …" as its accessible name.
 
 ### Cards / Containers
+- **Project card (Portfolio, Projects):** surface fill, 16px radius, 24px padding; the title (title-3, `h3` under a section heading, `h2` on Projects) is an accent text link to the repository with a 20px outbound arrow inside it, underlined on hover and focus; a callout summary in ink-secondary 8px below; the repository owner (`github.com/<owner>`) in mono footnote ink-secondary 16px below; then, only when the project has a description, a "Read more" button on its own row, its text aligned with the card text (callout at 600, accent, 16px chevron, 44px tall, fill on hover, press 0.97; its accessible name adds the project title). Pressing it opens the full markdown description below the button, in ink-secondary under a hairline, animating grid rows from 0fr to 1fr over 300ms on the sheet curve (instant under reduced motion); the label becomes "Show less" and the chevron turns up. The panel is `inert` while closed. Cards open independently and top-align in their row, so an open card does not stretch its neighbour. One column on phones, two from 640px, 16px gaps. Cards carry no index numbers.
 - **Stack tile (Tech):** square, surface fill, 16px radius, logo (32px) over a callout label; logo goes from ink-secondary to ink on hover. Tools without a logo show a bare two-letter mono monogram at title-3.
 - **Shadow Strategy:** see Elevation & Depth.
 
@@ -254,7 +255,8 @@ The site has no call-to-action buttons: destinations are links and icon buttons,
 
 ### Links
 - **Text link:** accent, headline weight, underline (1px, 0.2em offset) on hover and keyboard focus. External links add a 16px outbound arrow, open in a new tab and announce it to screen readers.
-- **Bulleted list:** disc markers in ink-tertiary, 8px between items, footnote metadata 4px under each title.
+- **Bulleted list (Tech skills):** disc markers in ink-tertiary, 8px between items.
+- **Blog rows:** posts as rows divided by hairlines, with a hairline above the first and below the last, 20px vertical padding. The title is an external text link capped at 54ch; the year and reading time (`2021 · 19 min read`) sit in the label style, ink-secondary, right-aligned on its baseline from 768px and 4px under the title below.
 
 ### Hero Typewriter (signature)
 The `h1`: an ink-secondary subject ("Preston") followed by a phrase in ink with highlight-coloured bold emphasis, and a 2px highlight caret that blinks while holding or paused. Types at 45ms per character, holds 2.2s, deletes at 25ms, waits 300ms; stops when the hero is off-screen. Screen readers get one static sentence. The animation ignores `prefers-reduced-motion`; the pause control is the opt-out.
@@ -266,13 +268,14 @@ An SVG wireframe globe at 50% opacity over a navy radial field. A registered `--
 Hero, About and Timeline are linked in order. A label-style scroll cue with a 16px chevron ends each section: Hero → About me, About → Timeline, Timeline → Top (back to Hero). A back arrow opens About and Timeline. Cues are plain fragment links, so they work without JavaScript and update the URL hash. The three sections carry `data-snap`: while one is on the page, the root scroller gets `scroll-snap-type: y proximity` (the footer snaps to the end so it stays reachable) and smooth scrolling. Sections taller than the screen scroll freely; under reduced motion cue jumps are instant. Other routes keep instant scrolling.
 
 ### Timeline (Home)
-A centred title-2 heading over a 1px separator spine running down the middle of the section, fading in and out over 40px at its ends; the same layout at every width. Items, newest first, are 40px apart. Each item is a month and year sitting on the spine (label style raised to 700, month and year taken from the markdown file name, plus a 16px chevron) with no border or fill of its own: a 44px-tall button with a bg background, so the spine breaks around the date. Rest is ink-secondary; hover is ink; open is accent with the chevron turned up; press scales to 0.97. At load every item is closed; selecting one opens it and closes any other, selecting the open one closes it. Below the open date a card sits on the spine: surface fill, 16px radius, material-edge ring, up to 30rem wide, centred text with a headline title, an ink-secondary description and an external "Learn more" text link; an empty description or URL hides that part. The card opens by animating grid rows from 0fr to 1fr over 300ms on the sheet curve (instant under reduced motion) and is `inert` while closed.
+Every entry is shown in full; nothing opens or closes. Items, newest first, are grouped by year under a year marker: a label-style year at 700 in ink on a surface pill with a material-edge ring. Each entry has a 10px node on a 1px separator spine (bg fill, 1.5px ink-tertiary ring, not accent: nothing on the spine is interactive), the month in the label style (ink-secondary, a `<time>` with the year and month), the title (headline, title-3 from 1024px), the description in ink-secondary at 54ch, an external "Learn more" text link (its accessible name adds the entry title), and the media carousel in a surface frame (12px padding, 16px radius, material-edge ring). An empty description, URL or media list hides that part. Entries are 40px apart (64px from 1024px), year groups 56px apart (80px), with 32px (56px) between a year marker and its first entry. The spine's ends fade over 40px.
 
-### Project Accordion (Portfolio)
-Projects, in their markdown `order`, as rows divided by 1px separator hairlines, with a hairline above the first and below the last. Each row shows only the title, an external text link to the repo (headline, accent, outbound arrow), with a 16px chevron at the right edge. Everywhere else on the row is the toggle: a full-row button under the title link, 44px tall at least, 16px radius, surface fill on hover, press 0.97; its accessible name is "<title> details". The chevron is ink-secondary at rest, ink on hover, accent and turned up when open. At most one project is open; selecting the open one closes it. The markdown description opens below the title in ink-secondary capped at 54ch, animating grid rows from 0fr to 1fr over 300ms on the sheet curve, and is `inert` while closed.
+Below 1024px the spine runs 8px from the left edge with entries 36px to its right and the year marker at the left edge over the spine. From 1024px the spine runs down the centre of a three-column grid (`1fr 4rem 1fr`); entries alternate sides by their position in the whole list (first on the left), the date, title and link aligned toward the spine (descriptions stay left-aligned, pushed against the spine), and an entry's media sits in the opposite column on the same row. Year markers are centred on the spine.
+
+**Scroll-drawn progress (the section's one motion):** where scroll timelines are supported and motion is welcome, an ink-tertiary line over the spine draws down to the middle of the screen as the section scrolls (`view-timeline: --timeline`, `animation-range: cover 50vh cover calc(100% - 50vh)`), and each node fills ink-secondary as it crosses the middle. Scrolling back reverses both. Without support, or under reduced motion, the spine and hollow nodes stay still.
 
 ### Portfolio Previews
-Portfolio's Projects and Blog sections show at most five items each. A list with more ends in a "Show all" internal text link (headline, accent, 16px chevron-right, 44px tall, 16px below the list) to `/projects` or `/blog`; its accessible name adds the list ("Show all projects", "Show all posts"). Those pages repeat the same list in full at the same 680px width, with the section's name as the page `h1` and 32px (48px at md) beneath it.
+Portfolio's Projects and Blog sections show at most four items each (two full rows of project cards). A list with more ends in a "Show all" internal text link (headline, accent, 16px chevron-right, 44px tall, 16px below the list) to `/projects` or `/blog`; its accessible name adds the list ("Show all projects", "Show all posts"). Those pages show every item in the same form, under a page header with the section's name.
 
 ### Section Heading
 A bare title: title-1 for a page `h1`, title-2 for a section `h2`. No eyebrow label or section number above it; the owner removed them as redundant on 2026-12-02, so do not add them to new surfaces.
