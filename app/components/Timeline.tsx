@@ -1,162 +1,120 @@
-import { useId, useState } from "react";
 import { ExternalLink } from "~/components/ExternalLink";
 import { TimelineMedia } from "~/components/TimelineMedia";
-import { ChevronDownIcon } from "~/icons/ui";
 import { cx } from "~/lib/cx";
 import type { TimelineItem } from "~/lib/timeline";
 
+const MONTH_NUMBERS: Record<string, string> = {
+  January: "01",
+  February: "02",
+  March: "03",
+  April: "04",
+  May: "05",
+  June: "06",
+  July: "07",
+  August: "08",
+  September: "09",
+  October: "10",
+  November: "11",
+  December: "12",
+};
+
+type Entry = { item: TimelineItem; index: number };
+type YearGroup = { year: string; entries: Entry[] };
+
+/** Groups items (already newest first) by year, keeping each item's position in the list. */
+function groupByYear(items: readonly TimelineItem[]): YearGroup[] {
+  const groups: YearGroup[] = [];
+  items.forEach((item, index) => {
+    const last = groups.at(-1);
+    if (last?.year === item.year) {
+      last.entries.push({ item, index });
+    } else {
+      groups.push({ year: item.year, entries: [{ item, index }] });
+    }
+  });
+  return groups;
+}
+
 /**
- * Centred vertical timeline. A 1px spine runs down the middle with one month, year and
- * title per item sitting on it; selecting an item opens a card below it with the
- * description, link and media. From the md breakpoint, a card with media puts it on the
- * left and the left-aligned text, vertically centred, on the right; below md they stack.
- * At most one item is open at a time, and selecting the open item closes it. Items with
- * nothing to open are shown as plain headings.
+ * Every entry shown in full, grouped under a year marker on a 1px spine. Below the lg
+ * breakpoint the spine runs down the left edge with entries to its right; from lg it runs
+ * down the middle and entries alternate sides, each entry's media on the opposite side of
+ * its text. Where scroll timelines are supported and motion is welcome, a brighter line
+ * draws down the spine to the middle of the screen and each node fills as it is reached.
  */
 export function Timeline({ items }: { items: readonly TimelineItem[] }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const baseId = useId();
-
   return (
-    <ol className="relative flex flex-col items-center gap-6 py-10 md:gap-8">
-      <span
-        aria-hidden="true"
-        className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-separator [mask-image:linear-gradient(transparent,black_2.5rem,black_calc(100%-2.5rem),transparent)]"
-      />
-      {items.map((item, index) => (
-        <TimelineRow
-          key={`${item.year} ${item.month} ${item.title}`}
-          item={item}
-          id={`${baseId}-${index}`}
-          open={openIndex === index}
-          onToggle={() => setOpenIndex((current) => (current === index ? null : index))}
-        />
-      ))}
-    </ol>
+    <div className="timeline relative py-4">
+      <span aria-hidden="true" className="timeline-spine bg-separator" />
+      <span aria-hidden="true" className="timeline-spine timeline-progress bg-ink-tertiary" />
+      <ol className="relative flex flex-col gap-14 lg:gap-20">
+        {groupByYear(items).map((group) => (
+          <li key={group.year} className="flex flex-col gap-8 lg:gap-14">
+            <h3 className="w-fit rounded-full bg-surface px-3 py-1 ring-1 ring-material-edge type-label font-bold text-ink lg:mx-auto">
+              {group.year}
+            </h3>
+            <ol className="flex flex-col gap-10 lg:gap-16">
+              {group.entries.map(({ item, index }) => (
+                <TimelineEntry key={`${item.month} ${item.title}`} item={item} index={index} />
+              ))}
+            </ol>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
-type TimelineRowProps = {
-  item: TimelineItem;
-  id: string;
-  open: boolean;
-  onToggle: () => void;
-};
-
-const HEADING_CLASS =
-  "flex w-full max-w-[34rem] flex-col items-center gap-1 rounded-md bg-bg px-5 py-3 text-center";
-
-function TimelineRow({ item, id, open, onToggle }: TimelineRowProps) {
-  const expandable = item.html !== "" || item.url !== "" || item.media.length > 0;
-  const date = `${item.month} ${item.year}`;
-
-  if (!expandable) {
-    return (
-      <li className="relative flex w-full flex-col items-center">
-        <h3 className={HEADING_CLASS}>
-          <span className="type-label font-bold text-ink-secondary">{date}</span>
-          <span className="text-headline">{item.title}</span>
-        </h3>
-      </li>
-    );
-  }
-
-  const triggerId = `${id}-trigger`;
-  const panelId = `${id}-panel`;
-
-  return (
-    <li className="relative flex w-full flex-col items-center">
-      <h3 className="flex w-full justify-center">
-        <button
-          type="button"
-          id={triggerId}
-          aria-expanded={open}
-          aria-controls={panelId}
-          onClick={onToggle}
-          className={cx(
-            HEADING_CLASS,
-            "min-h-11 transition-[background-color,transform] duration-200 hover:bg-surface active:scale-[0.97]",
-          )}
-        >
-          <span
-            className={cx(
-              "type-label flex items-center gap-1.5 font-bold transition-colors duration-200",
-              open ? "text-accent" : "text-ink-secondary",
-            )}
-          >
-            {date}
-            <ChevronDownIcon
-              size={16}
-              className={cx(
-                "text-accent transition-transform duration-300 ease-sheet",
-                open && "rotate-180",
-              )}
-            />
-          </span>
-          <span className="text-headline">{item.title}</span>
-        </button>
-      </h3>
-
-      <TimelinePanel item={item} id={panelId} labelledBy={triggerId} open={open} />
-    </li>
-  );
-}
-
-type TimelinePanelProps = {
-  item: TimelineItem;
-  id: string;
-  labelledBy: string;
-  open: boolean;
-};
-
-function TimelinePanel({ item, id, labelledBy, open }: TimelinePanelProps) {
-  // Media mounts on first open so closed cards do not download photos or thumbnails, and
-  // stays mounted so the close animation keeps its height.
-  const [hasOpened, setHasOpened] = useState(open);
-  if (open && !hasOpened) {
-    setHasOpened(true);
-  }
+function TimelineEntry({ item, index }: Entry) {
+  const textLeft = index % 2 === 0;
   const hasMedia = item.media.length > 0;
 
   return (
-    <section
-      id={id}
-      aria-labelledby={labelledBy}
-      inert={!open}
-      className={cx(
-        "grid w-full transition-[grid-template-rows,opacity] duration-300 ease-sheet",
-        open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
-      )}
-    >
-      <div className="overflow-hidden">
+    <li className="relative pl-9 lg:grid lg:grid-cols-[minmax(0,1fr)_4rem_minmax(0,1fr)] lg:items-start lg:pl-0">
+      <span
+        aria-hidden="true"
+        className="timeline-node absolute top-[0.1875rem] left-[3px] size-2.5 rounded-full border-[1.5px] border-ink-tertiary bg-bg lg:left-1/2 lg:-translate-x-1/2"
+      />
+      <div
+        className={cx(
+          "lg:row-start-1",
+          textLeft ? "lg:col-start-1 lg:text-right" : "lg:col-start-3",
+        )}
+      >
+        <time
+          dateTime={`${item.year}-${MONTH_NUMBERS[item.month] ?? "01"}`}
+          className="type-label text-ink-secondary"
+        >
+          {item.month}
+        </time>
+        <h4 className="mt-2 text-headline lg:text-title-3">{item.title}</h4>
+        {item.html && (
+          <div
+            className={cx(
+              "markdown mt-3 max-w-[54ch] text-ink-secondary",
+              textLeft && "lg:ml-auto lg:text-left",
+            )}
+            dangerouslySetInnerHTML={{ __html: item.html }}
+          />
+        )}
+        {item.url && (
+          <p className="mt-3">
+            <ExternalLink href={item.url}>
+              Learn more<span className="sr-only"> about {item.title}</span>
+            </ExternalLink>
+          </p>
+        )}
+      </div>
+      {hasMedia && (
         <div
           className={cx(
-            "mx-auto mt-3 grid gap-5 rounded-md bg-surface p-5 ring-1 ring-material-edge md:p-6",
-            hasMedia
-              ? "max-w-[56rem] md:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] md:items-center md:gap-8"
-              : "max-w-[36rem]",
+            "mt-5 rounded-md bg-surface p-3 ring-1 ring-material-edge lg:row-start-1 lg:mt-0",
+            textLeft ? "lg:col-start-3" : "lg:col-start-1",
           )}
         >
-          {hasMedia && (
-            <div className="min-w-0">
-              {hasOpened && <TimelineMedia media={item.media} label={item.title} active={open} />}
-            </div>
-          )}
-          <div className="min-w-0 space-y-4">
-            {item.html && (
-              <div
-                className="markdown text-ink-secondary"
-                dangerouslySetInnerHTML={{ __html: item.html }}
-              />
-            )}
-            {item.url && (
-              <p>
-                <ExternalLink href={item.url}>Learn more</ExternalLink>
-              </p>
-            )}
-          </div>
+          <TimelineMedia media={item.media} label={item.title} />
         </div>
-      </div>
-    </section>
+      )}
+    </li>
   );
 }

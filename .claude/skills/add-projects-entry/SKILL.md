@@ -1,6 +1,6 @@
 ---
 name: add-projects-entry
-description: Add a project to the Portfolio and Projects pages by asking for its title, description and link, then writing app/content/projects/<slug>.md. Use when the user runs /add-projects-entry or asks to add a project, repository or piece of work to the portfolio.
+description: Add a project to the Portfolio and Projects pages by asking for its title, summary, description and link, then writing app/content/projects/<slug>.md. Use when the user runs /add-projects-entry or asks to add a project, repository or piece of work to the portfolio.
 ---
 
 # Add projects entry
@@ -19,9 +19,13 @@ an answer (in the arguments or earlier in the chat), skip that question.
      `automata-on-chain-pccs.md`).
    - If that file already exists, or another file has the same `title`, show it and ask whether
      to edit that project or pick another title.
-2. **Description.** "Can you describe what it is?" Markdown body. Keep the user's wording; fix
-   only typos. Existing entries are one sentence.
-3. **URL.** "What is the URL?" Usually the GitHub repository. The loader requires an absolute
+2. **Summary.** "In one line, what is it?" Shown on the project's card on Portfolio and
+   Projects. Plain text, at most about 90 characters, no claims beyond what the user says. If
+   the user prefers, draft it from their description (question 3) and ask them to confirm.
+3. **Description.** "Can you describe what it is?" Optional markdown body, revealed by the
+   card's "Read more"; with no body the card shows no "Read more". Keep the user's wording; fix
+   only typos.
+4. **URL.** "What is the URL?" Usually the GitHub repository. The loader requires an absolute
    URL for every project, so if the user has none, explain that and ask again; do not write the
    file without one.
 
@@ -29,7 +33,7 @@ an answer (in the arguments or earlier in the chat), skip that question.
 
 `order` sets the position on both pages, lowest first; every project needs a unique integer.
 Default to one more than the highest `order` in `app/content/projects/`, which puts the project
-last. Portfolio shows only the first five projects, so when the new one falls past fifth, say so
+last. Portfolio shows only the first four projects, so when the new one falls past fourth, say so
 in the draft and ask whether it should go higher. To move it higher, give it that `order` and add
 1 to every project at or below it, and show those changes too.
 
@@ -40,6 +44,7 @@ Draft the file and show it to the user before writing:
 ```markdown
 ---
 title: Automata TPM Attestation
+summary: "Solidity verifier for TPM quote signatures (RSA and ECDSA) and PCR measurements."
 order: 4
 url: https://github.com/automata-network/automata-tpm-attestation
 ---
@@ -50,6 +55,7 @@ Solidity verifiers for TPM quotes.
 - Quote the title in single quotes when it contains `: `, starts with `@`, `'`, `"`, `[`, `{`,
   `*`, `&`, `!`, `|`, `>`, `%` or `#`, or would otherwise not parse as YAML. Double any `'` inside
   single quotes.
+- Always wrap the summary in double quotes; escape any `"` inside it as `\"`.
 
 Write the file once the user approves the draft.
 

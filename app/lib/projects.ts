@@ -3,6 +3,8 @@ import { parseMarkdownDocument } from "~/lib/markdown";
 /** A project from `app/content/projects/*.md`, as shown on the Portfolio page. */
 export type Project = {
   title: string;
+  /** One line shown on the project's card. */
+  summary: string;
   order: number;
   url: string;
   html: string;
@@ -23,21 +25,26 @@ function parseUrl(value: unknown, path: string): string {
 
 function parseProject(path: string, source: string): Project {
   const { attributes, html } = parseMarkdownDocument(source, path);
-  const { title, order } = attributes;
+  const { title, summary, order } = attributes;
   if (typeof title !== "string" || title === "") {
     throw new TypeError(`${path}: front matter needs a non-empty string "title"`);
+  }
+  if (typeof summary !== "string" || summary.trim() === "") {
+    throw new TypeError(
+      `${path}: front matter needs a non-empty one-line "summary", shown on the project card`,
+    );
   }
   if (typeof order !== "number" || !Number.isInteger(order)) {
     throw new TypeError(`${path}: front matter needs an integer "order", e.g. order: 1`);
   }
   const url = parseUrl(attributes["url"], path);
-  return { title, order, url, html };
+  return { title, summary, order, url, html };
 }
 
 /**
  * Reads `app/content/projects/*.md` files, sorted by their `order`. Each file has `title`,
- * `order` and `url` in the front matter and the description as its markdown body. Only call
- * this from a route `loader`.
+ * `summary`, `order` and `url` in the front matter and the description as its markdown
+ * body. Only call this from a route `loader`.
  *
  * Returns:
  *   The projects, lowest `order` first.

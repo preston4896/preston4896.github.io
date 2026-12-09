@@ -3,7 +3,7 @@ import { site } from "~/content/site";
 import { phraseLength, useTypewriter, type Segment } from "~/hooks/useTypewriter";
 import { PauseIcon, PlayIcon } from "~/icons/ui";
 
-const { subject, phrases, reducedMotionPhrase, srText } = site.hero;
+const { subject, phrases, srText } = site.hero;
 
 const LINE = "col-start-1 row-start-1 font-semibold";
 
@@ -49,7 +49,6 @@ function Line({
 export function Typewriter({ target }: { target: RefObject<Element | null> }) {
   const { index, typed, phase, running, userPaused, togglePause } = useTypewriter(phrases, target);
   const phrase = phrases[index] ?? phrases[0];
-  const staticPhrase = phrases[reducedMotionPhrase] ?? phrases[0];
 
   return (
     <div className="flex flex-col items-center gap-6">
@@ -59,21 +58,16 @@ export function Typewriter({ target }: { target: RefObject<Element | null> }) {
           {phrases.map((p, i) => (
             <Line key={i} phrase={p} typed={phraseLength(p)} className={`${LINE} invisible`} />
           ))}
-          <span className={`${LINE} motion-reduce:hidden`}>
+          <span className={LINE}>
             <Line phrase={phrase} typed={typed} className="" />
             <span className="caret" data-blink={phase === "holding" || !running} />
           </span>
-          <Line
-            phrase={staticPhrase}
-            typed={phraseLength(staticPhrase)}
-            className={`${LINE} hidden motion-reduce:inline`}
-          />
         </span>
       </h1>
       <button
         type="button"
         onClick={togglePause}
-        className="grid size-11 place-items-center rounded-full text-ink-secondary transition-colors hover:bg-fill hover:text-ink motion-reduce:hidden contrast-more:border contrast-more:border-ink-tertiary"
+        className="grid size-11 place-items-center rounded-full text-ink-secondary transition-colors hover:bg-fill hover:text-ink contrast-more:border contrast-more:border-ink-tertiary"
       >
         {userPaused ? <PlayIcon /> : <PauseIcon />}
         <span className="sr-only">{userPaused ? "Play animation" : "Pause animation"}</span>

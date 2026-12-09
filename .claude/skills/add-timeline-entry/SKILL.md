@@ -19,8 +19,8 @@ an answer (in the arguments or earlier in the chat), skip that question.
    `public/timeline/2026-09/`).
    - If `app/content/timeline/<month>-<year>.md` already exists, show its title and stop: only
      one entry fits per month. Ask whether to edit that entry or use another month.
-2. **Title.** "What is the title?" One line, shown on the collapsed card.
-3. **Description.** "Can you describe what it is?" Markdown body of the card. Keep the user's
+2. **Title.** "What is the title?" One line, the entry's heading.
+3. **Description.** "Can you describe what it is?" Markdown body of the entry. Keep the user's
    wording; fix only typos. Empty is allowed.
 4. **URL.** "Is there a URL?" A link to the event, post or showcase. "No" is fine. It must be an
    absolute `https://` URL.

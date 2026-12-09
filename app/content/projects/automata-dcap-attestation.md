@@ -1,5 +1,6 @@
 ---
 title: Automata DCAP Attestation
+summary: "Verifies Intel SGX and TDX attestation quotes fully on-chain or through zkVM proofs."
 order: 1
 url: https://github.com/automata-network/automata-dcap-attestation
 ---

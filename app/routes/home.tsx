@@ -139,7 +139,11 @@ function TimelineSection({ items }: { items: readonly TimelineItem[] }) {
       className="mx-auto max-w-[1080px] scroll-mt-14 px-4 py-16 md:scroll-mt-16 md:px-6 md:py-24"
     >
       <BackArrow href={`#${SECTION_IDS.about}`} label={`Back to ${site.about.heading}`} />
-      <SectionHeading id="timeline-heading" title={heading} className="mb-8 text-center md:mb-12" />
+      <SectionHeading
+        id="timeline-heading"
+        title={heading}
+        className="mb-8 md:mb-12 lg:text-center"
+      />
       <Timeline items={items} />
       <ScrollCue
         href={`#${SECTION_IDS.hero}`}

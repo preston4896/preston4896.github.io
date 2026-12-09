@@ -17,10 +17,8 @@ export async function loader() {
 function BlogPage({ children }: { children: ReactNode }) {
   return (
     <PageContainer>
-      <div className="max-w-[680px]">
-        <SectionHeading as="h1" title={site.portfolioPage.blog.heading} className="mb-8 md:mb-12" />
-        {children}
-      </div>
+      <SectionHeading as="h1" title={site.portfolioPage.blog.heading} className="mb-8 md:mb-12" />
+      {children}
     </PageContainer>
   );
 }

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link, useLoaderData } from "react-router";
 import { BlogError, BlogList } from "~/components/BlogList";
 import { PageContainer } from "~/components/PageContainer";
-import { ProjectList } from "~/components/ProjectList";
+import { ProjectGrid } from "~/components/ProjectGrid";
 import { SectionHeading } from "~/components/SectionHeading";
 import { site } from "~/content/site";
 import { ChevronRightIcon } from "~/icons/ui";
@@ -13,8 +13,8 @@ import type { Route } from "./+types/portfolio";
 
 export const meta: Route.MetaFunction = () => pageMeta("portfolio");
 
-/** Each section previews this many items; longer lists link to their full page. */
-const PREVIEW_LIMIT = 5;
+/** Items each section previews (two rows of project cards); longer lists link to a full page. */
+const PREVIEW_LIMIT = 4;
 
 /**
  * Runs at build time: /portfolio is prerendered, so the previews land in its HTML. Only the
@@ -52,7 +52,7 @@ type SectionProps = { id: string; title: string; children: ReactNode };
 
 function Section({ id, title, children }: SectionProps) {
   return (
-    <section aria-labelledby={id} className="max-w-[680px]">
+    <section aria-labelledby={id}>
       <SectionHeading id={id} title={title} className="mb-8" />
       {children}
     </section>
@@ -81,7 +81,7 @@ export default function Portfolio() {
     <PortfolioPage
       projects={
         <>
-          <ProjectList projects={projects} />
+          <ProjectGrid projects={projects} headingLevel="h3" />
           {moreProjects && (
             <ShowAllLink to={pages.projects.path} context={portfolioPage.projects.showAllContext} />
           )}

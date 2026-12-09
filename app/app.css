@@ -148,7 +148,8 @@
 
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     text-wrap: balance;
   }
 
@@ -163,7 +164,7 @@
   }
 }
 
-/* Rendered markdown (About, timeline cards): block spacing, links, lists and inline code. */
+/* Rendered markdown (About, timeline entries): block spacing, links, lists and inline code. */
 @layer components {
   .markdown > * + * {
     margin-top: 1rem;
@@ -296,6 +297,69 @@ html:has([data-snap]) body > footer {
     --spin: 180deg;
     transform: translateY(-12%) scale(1.08);
     opacity: 0.15;
+  }
+}
+
+/* ---------- Home timeline: spine, scroll-drawn progress, nodes ---------- */
+
+/* The spine sits under the node centres: 8px from the left edge below lg, centred from lg.
+   Its ends fade out over 40px. */
+.timeline-spine {
+  position: absolute;
+  inset-block: 0;
+  left: 7.5px;
+  width: 1px;
+  mask-image: linear-gradient(transparent, black 2.5rem, black calc(100% - 2.5rem), transparent);
+}
+
+@media (width >= 64rem) {
+  .timeline-spine {
+    left: calc(50% - 0.5px);
+  }
+}
+
+.timeline-progress {
+  display: none;
+}
+
+.timeline {
+  view-timeline: --timeline block;
+}
+
+/* Scroll draws a brighter line down the spine to the middle of the screen, and each node
+   fills as the line reaches it. Without support, or under reduced motion, the spine and
+   hollow nodes stay still. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline-progress {
+      display: block;
+      transform-origin: top;
+      animation: timeline-draw linear both;
+      animation-timeline: --timeline;
+      animation-range: cover 50vh cover calc(100% - 50vh);
+    }
+
+    .timeline-node {
+      animation: timeline-node-lit linear both;
+      animation-timeline: view();
+      animation-range: cover calc(50vh - 1px) cover 50vh;
+    }
+  }
+}
+
+@keyframes timeline-draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes timeline-node-lit {
+  to {
+    background-color: var(--color-ink-secondary);
+    border-color: var(--color-ink-secondary);
   }
 }
 
