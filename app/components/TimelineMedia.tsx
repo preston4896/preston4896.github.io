@@ -14,8 +14,6 @@ type TimelineMediaProps = {
   media: readonly Media[];
   /** Name of the timeline entry, used to label the carousel and the full-screen view. */
   label: string;
-  /** False while the card is closed: playing videos stop. */
-  active: boolean;
 };
 
 function mediaKey(item: Media): string {
@@ -27,13 +25,13 @@ function clamp(value: number, last: number): number {
 }
 
 /**
- * The photos and videos of one timeline card. A single item shows on its own; two or more
+ * The photos and videos of one timeline entry. A single item shows on its own; two or more
  * sit in a swipeable carousel with previous and next buttons and a position counter.
  * Frames are 16:9 when every item is a YouTube video, otherwise 4:3 with the media
  * letterboxed inside. Photos open a full-screen view with the same previous and next
- * controls; closing it returns to the card on the slide last shown, with focus on it.
+ * controls; closing it returns to the entry on the slide last shown, with focus on it.
  */
-export function TimelineMedia({ media, label, active }: TimelineMediaProps) {
+export function TimelineMedia({ media, label }: TimelineMediaProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const [viewing, setViewing] = useState(false);
@@ -94,7 +92,7 @@ export function TimelineMedia({ media, label, active }: TimelineMediaProps) {
         >
           <MediaSlide
             item={item}
-            active={active && !viewing && slide === index}
+            active={!viewing && slide === index}
             onExpand={() => setViewing(true)}
           />
         </div>
