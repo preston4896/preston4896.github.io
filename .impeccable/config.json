@@ -16,5 +16,6 @@
         "reason": "user confirmed: resume PDF keeps its existing Roboto look, separate from site type system"
       }
     ]
-  }
+  },
+  "buildPath": "code"
 }
