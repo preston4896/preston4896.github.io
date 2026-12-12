@@ -1,0 +1,1 @@
+import{j as t}from"./jsx-runtime-CLUM6RSm.js";import{c as x}from"./SectionHeading-hI2R3QfP.js";function r({children:m,className:p}){return t.jsx("div",{className:x("mx-auto max-w-[1080px] px-4 pt-12 pb-16 md:px-6 md:pt-16 md:pb-24",p),children:m})}export{r as P};
