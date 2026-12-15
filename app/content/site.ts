@@ -222,7 +222,7 @@ export const site = {
 
   ogImage: { src: "/og.png", alt: "Preston Ong, smart contract developer, with his portrait" },
 
-  footer: { credit: "Built with ❤️ by Preston Ong and Claude Code" },
+  footer: { credit: "Built with ❤️ by Preston Ong and his A.I. employees 🤖" },
 
   notFound: {
     title: "Not found — Preston Ong",
