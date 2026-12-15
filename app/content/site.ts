@@ -201,7 +201,7 @@ export const site = {
     pageHeading: "Contact",
     heading: "Social links",
     intro:
-      "Open to roles in smart contract development, auditing or developer relations. Please do not hesitate to reach out via email or follow me on my socials! 😎",
+      "If you need help with building or auditing smart contracts, making tech explainers, or to just chat, please do not hesitate to reach out via email or follow me on my socials! 😎",
     links: [
       {
         kind: "email",
