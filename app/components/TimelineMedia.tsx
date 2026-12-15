@@ -60,7 +60,8 @@ export function TimelineMedia({ media, label }: TimelineMediaProps) {
   }
 
   function goTo(target: number) {
-    scrollToSlide(clamp(target, last), !matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const smooth = matchMedia("(width >= 64rem) and (prefers-reduced-motion: no-preference)");
+    scrollToSlide(clamp(target, last), smooth.matches);
   }
 
   function closeViewer(shownIndex: number) {

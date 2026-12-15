@@ -160,7 +160,7 @@ components:
 
 **Creative North Star: "The Calm Orbit"**
 
-One quiet sphere on a deep night field, and a sentence typing over it. The system is Apple-precise and dark only: clarity, deference, depth. Chrome steps back so the content leads; space and hierarchy do the work that decoration would do elsewhere. The one moment of spectacle, the wireframe globe, moves only when the visitor scrolls, and stands still for anyone who asks for less motion.
+One quiet sphere on a deep night field, and a sentence typing over it. The system is Apple-precise and dark only: clarity, deference, depth. Chrome steps back so the content leads; space and hierarchy do the work that decoration would do elsewhere. The one moment of spectacle, the wireframe globe, moves only when the visitor scrolls, and stands still for anyone who asks for less motion and on every screen under 1024px.
 
 The site is an identity rail beside one scrolling page. From 1024px a sticky, full-height left column holds who he is and how to reach him (wordmark, greeting, typewriter, section links, Resume and Email, socials) over the globe, while the sections scroll in a capped column to its right; below 1024px the rail becomes the page's opening block. Density is low and the measure is short. Sections are separated by space; inside them, lists are hairline-ruled rows rather than cards. Depth is tonal first: a higher layer is a lighter layer, and shadow arrives only when something lifts or floats. Translucent, blurred material is reserved for the floating chrome (the mobile menu button and its sheet) and never used on content.
 
@@ -174,6 +174,7 @@ The world deliberately refuses the Web3 portfolio defaults: no neon, no purple o
 - System sans for everything people read; uppercase mono for small labels and the rail's section links; mono for code.
 - Hairline globe drawn in SVG, turned by the page's scroll timeline, no JavaScript and no 3D engine.
 - Motion is short and physical: press to 0.97, a 300ms tick on the current section link, a 300ms sheet on a decelerating curve.
+- Below 1024px the only motion is the smooth scroll to a section and the typewriter (typing and caret blink); every other transition, animation and page transition is off, and media slides jump rather than glide.
 
 ## Colors
 
@@ -302,7 +303,7 @@ A sticky, full-height left column from 1024px, a hairline on its right; below 10
 The page title (`h1` on the one-page routes, a paragraph on /projects and /blog): an ink-secondary subject ("Preston") followed by a phrase in ink with highlight-coloured bold emphasis (such as "Web3"), and a 2px highlight caret that blinks while holding or paused. Types at 45ms per character, holds 2.2s, deletes at 25ms, waits 300ms; stops when the rail is off-screen. Screen readers get one static sentence. A 44px pause button sits 12px below it and is the opt-out; the animation does not read `prefers-reduced-motion`.
 
 ### Scroll Globe (signature)
-An SVG wireframe globe over a navy radial field, behind the rail at 80% opacity. Below 1024px it is 35rem wide, low on the right of the opening block; from 1024px it is 47.5rem wide, bleeding off the rail's left edge and centred on its height. A registered `--spin` angle squashes each meridian by the cosine of its angle; `animation-timeline: scroll(root)` drives it from 30deg to 750deg across the whole page, so the sphere turns two full times only while the page scrolls. No JavaScript. Without scroll-timeline support, or under reduced motion, it stays still at 30deg.
+An SVG wireframe globe over a navy radial field, behind the rail at 80% opacity. Below 1024px it is centred in the opening block, as wide as the block up to 35rem, and holds still; from 1024px it is 47.5rem wide, bleeding off the rail's left edge and centred on its height. A registered `--spin` angle squashes each meridian by the cosine of its angle; `animation-timeline: scroll(root)` drives it from 30deg to 750deg across the whole page, so the sphere turns two full times only while the page scrolls. No JavaScript. Without scroll-timeline support, or under reduced motion, it stays still at 30deg.
 
 ### Section
 Each one-page section is a bare `h2` at title-1 with its content 32px below; About sets the 104px (132px at 768px) headshot beside the heading, bottom-aligned, 24px apart. No eyebrow label or section number above it; the owner removed them as redundant on 2026-12-02, so do not add them to new surfaces. Sub-headings ("Skills", "Projects", "Social links") are `h3` in headline ink-secondary.

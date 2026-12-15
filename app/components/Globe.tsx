@@ -15,7 +15,7 @@ const parallels = LATITUDES.map((degrees) => {
 /**
  * Wireframe globe on a navy field, placed by `className`. Each meridian is a circle
  * squashed on X by cos(--spin + i × 22.5°); app.css animates --spin with the page's
- * scroll, so the globe turns only while the page scrolls.
+ * scroll from the lg breakpoint, so the globe turns only while the page scrolls.
  */
 export function Globe({ className }: { className?: string }) {
   return (

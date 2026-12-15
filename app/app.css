@@ -215,6 +215,23 @@
   }
 }
 
+/* Below lg the only motion is the smooth scroll to a section and the typewriter (its typing
+   and caret blink): every other transition, animation and page transition is off. */
+@media (width < 64rem) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  *:not(.caret),
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
 /* A full-screen photo (modal dialog) keeps the page behind it from scrolling. */
 html:has(dialog[open]) {
   overflow: hidden;
@@ -244,28 +261,27 @@ html:has(dialog[open]) {
   vector-effect: non-scaling-stroke;
 }
 
-/* Below lg the globe sits low on the right of the opening block; from lg it bleeds off the
-   rail's left edge, centred on its height. */
+/* Below lg the whole globe sits centred in the opening block, at most as wide as it; from
+   lg it bleeds off the rail's left edge, centred on its height. */
 .rail-globe {
-  width: 35rem;
-  right: -45%;
-  bottom: -30%;
+  width: min(35rem, 100%);
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
   opacity: 0.8;
 }
 
 @media (width >= 64rem) {
   .rail-globe {
     width: 47.5rem;
-    right: auto;
-    bottom: auto;
     left: -52%;
-    top: 50%;
     translate: 0 -46%;
   }
 }
 
+/* The globe turns only beside the lg rail; below lg it holds still. */
 @supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media (width >= 64rem) and (prefers-reduced-motion: no-preference) {
     .globe {
       animation: globe-turn linear both;
       animation-timeline: scroll(root);

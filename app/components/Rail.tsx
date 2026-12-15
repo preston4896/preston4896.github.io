@@ -38,8 +38,9 @@ function RailNav({ onePage }: { onePage: boolean }) {
 /**
  * The identity rail. From the lg breakpoint a full-height column fixed beside the page:
  * wordmark, greeting and typewriter, section links, then Resume, Email and socials, over a
- * globe that turns with the page's scroll. Below lg it is the page's opening block, without
- * the section links (the menu button carries them), and /projects and /blog leave it out
+ * globe that turns with the page's scroll. Below lg it is the page's opening block over a
+ * still, centred globe, without the section links (the menu button carries them), and
+ * /projects and /blog leave it out
  * so their list fills the screen. On a window too short for it all, the rail scrolls on its
  * own; the globe stays clipped to the rail behind it.
  */
