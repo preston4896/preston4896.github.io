@@ -268,8 +268,8 @@
       },
       {
         "name": "globe-turn",
-        "value": "animation-timeline: scroll(root), --spin 30deg to 750deg",
-        "purpose": "The rail globe turns twice across the page scroll; still under reduced motion or without support."
+        "value": "canvas, scroll-targeted angle 0 to 2.4π, eased 0.11 per frame",
+        "purpose": "The rail globe turns 1.2 times across the page scroll from 1024px and stops when the scroll does; still below 1024px and under reduced motion."
       },
       {
         "name": "typewriter",
@@ -404,7 +404,7 @@
       "One interactive colour (accent); one non-interactive emphasis colour (highlight), rail typewriter only.",
       "An identity rail beside one page of sections; lists are hairline-ruled rows, not cards.",
       "System sans for everything people read; uppercase mono for small labels and the rail's section links; mono for code.",
-      "Hairline globe drawn in SVG, turned by the page's scroll timeline, no JavaScript and no 3D engine.",
+      "Hairline geodesic globe with two particle-carrying rings, drawn on a canvas; it turns with page scroll from 1024px and holds still on phones and under reduced motion.",
       "Motion is short and physical: press to 0.97, a 300ms tick on the current section link, a 300ms sheet on a decelerating curve."
     ],
     "rules": [
@@ -459,7 +459,7 @@
       "**Don't** put translucent material on content or stack one material on another.",
       "**Don't** use ink-tertiary for body copy.",
       "**Don't** add a light theme.",
-      "**Don't** use neon, purple or blue gradients, gradient text, glassmorphism cards, blobs, starfields, particles or 3D coins, or emoji outside the contact intro and footer credit."
+      "**Don't** use neon, purple or blue gradients, gradient text, glassmorphism cards, blobs, starfields, particles (beyond the rail globe's ring particles, the owner's choice on 2026-12-15) or 3D coins, or emoji outside the contact intro and footer credit."
     ]
   }
 }

@@ -111,10 +111,12 @@ Focus moves to `<main>` after each client-side navigation (`useFocusMainOnNaviga
 
 ### Scroll-driven globe (`app/components/Globe.tsx`, `app/app.css`)
 
-- `@property --spin` registers an inheritable `<angle>`, so it can be animated.
-- Each meridian is a circle with `transform: scaleX(cos(var(--spin) + i × 22.5deg))`; changing `--spin` makes the eight circles narrow and widen like a turning sphere. Parallels are static ellipses tilted 12°. Strokes use `vector-effect: non-scaling-stroke` to stay 1px.
-- The globe sits in the rail (`.rail-globe`) and runs `globe-turn` on the page's own scroll timeline (`animation-timeline: scroll(root)`): from the top to the bottom of the page `--spin` goes 30→750deg. Scrolling back reverses it; no scrolling means no motion. No JavaScript.
-- Fallbacks: the animation is applied only inside `@supports (animation-timeline: scroll())` with no reduced-motion preference. Otherwise the globe stays static at `--spin: 30deg`.
+- A canvas draws a geodesic sphere (an icosahedron subdivided twice: 162 vertices, 480 edges) over a navy radial field, between the back and front halves of two tilted hairline rings. Each ring carries ink particles that travel along it as the globe turns.
+- Everything is depth-graded: the back is faint `globe-hairline`, the front fades towards ink, capped at 0.32 alpha on the sphere so the rail's links stay legible. No accent or typewriter highlight colour.
+- From 1024px with no reduced-motion preference, page scroll sets a target angle (2.4π from top to bottom of the page). A `requestAnimationFrame` loop eases 11% of the gap per frame and stops once it arrives, so nothing redraws while the page is still; the turn settles faster on high-refresh screens.
+- Below 1024px, or under reduced motion, it is drawn once at rest and ignores scroll. A `ResizeObserver` redraws it at the canvas's size, with the device pixel ratio capped at 2.
+- `.rail-globe` centres it in the rail at every width, as wide as the rail up to 35rem, rings included, at 80% opacity.
+- The canvas is empty in the prerendered HTML and is drawn after hydration.
 
 ### Rail and one page (`app/components/Rail.tsx`, `app/routes/one-page.tsx`)
 

@@ -181,7 +181,7 @@ Don't:
 - Don't put translucent material on content or stack one material on another.
 - Don't use ink-tertiary for body copy.
 - Don't add a light theme.
-- Don't use neon, purple or blue gradients, gradient text, glassmorphism cards, blobs, starfields, particles or 3D coins, or emoji outside the contact intro and footer credit.
+- Don't use neon, purple or blue gradients, gradient text, glassmorphism cards, blobs, starfields, particles (beyond the rail globe's ring particles, the owner's choice on 2026-12-15) or 3D coins, or emoji outside the contact intro and footer credit.
 Do:
 - Do keep accent for things that can be clicked or focused, plus the focus ring (2px solid, 2px offset).
 - Do express elevation by tone first: bg, then surface, then surface-raised on hover.

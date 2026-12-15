@@ -172,7 +172,7 @@ The world deliberately refuses the Web3 portfolio defaults: no neon, no purple o
 - One interactive colour (accent); one non-interactive emphasis colour (highlight), rail typewriter only.
 - An identity rail beside one page of sections; lists are hairline-ruled rows, not cards.
 - System sans for everything people read; uppercase mono for small labels and the rail's section links; mono for code.
-- Hairline globe drawn in SVG, turned by the page's scroll timeline, no JavaScript and no 3D engine.
+- Hairline geodesic globe with two particle-carrying rings, drawn on a canvas; it turns with page scroll from 1024px and holds still on phones and under reduced motion.
 - Motion is short and physical: press to 0.97, a 300ms tick on the current section link, a 300ms sheet on a decelerating curve.
 - Below 1024px the only motion is the smooth scroll to a section and the typewriter (typing and caret blink); every other transition, animation and page transition is off, and media slides jump rather than glide.
 
@@ -186,7 +186,7 @@ A cool, near-black navy palette with a single periwinkle accent, read entirely a
 
 ### Secondary
 - **Pale Starlight** (highlight): the rail typewriter's emphasised words and its caret. Non-interactive and used nowhere else.
-- **Deep Field Navy** (navy): large calm fields only: the globe's radial field (50% at centre fading to 0).
+- **Deep Field Navy** (navy): large calm fields only: the globe's radial field (40% near the centre fading to 0).
 
 ### Neutral
 - **Night Field** (bg): the page. Also the `theme-color` meta, and the backing of timeline media slides.
@@ -197,7 +197,7 @@ A cool, near-black navy palette with a single periwinkle accent, read entirely a
 - **Tertiary Ink** (ink-tertiary): the rail link tick at rest, the scrollbar thumb, disabled carousel arrows, the pause button's high-contrast border. 3.2:1, so never body copy.
 - **Quiet Fill** (fill): hover behind icon buttons and "Read more"; carousel arrow backing.
 - **Hairline** (separator): the structure of the page. The rail's right edge (its bottom edge below 1024px), the rules above, between and below list rows (stack grid, skills, projects, posts, contact links, menu rows), the rule opening each timeline year, the rule above an opened project description and above the footer.
-- **Globe Hairline** (globe-hairline): the globe's parallels and meridians. The one colour declared outside the `@theme` block, in the `.globe-line` rule.
+- **Globe Hairline** (globe-hairline): the globe's back edges and its rings, fading towards ink at the front. Declared outside the `@theme` block, with the globe's other colours, in `Globe.tsx`.
 - **Materials** (material-thin, material-thick, material-edge): the menu button (thin) and the mobile sheet (thick); edge is the 1px ring on the menu button, the sheet's bottom edge, and the quiet ring on the Email button, headshot, timeline media frame and resume preview.
 - **Scrim** (scrim): dims the page under the open mobile sheet.
 
@@ -248,7 +248,7 @@ Reading text caps itself: About and timeline descriptions at 62ch, section intro
 
 Breakpoints: 640px (the stack grid goes from two to four columns; skills go two-up; timeline years move into a 4.5rem left column; contact rows show the network name), 768px (wider content gutters; the headshot grows from 104px to 132px; blog metadata moves beside the title), 1024px (the rail column and its section links replace the menu button), 1280px (the typewriter steps up to title-1). Screens under 780px tall tighten the rail's gaps to 20px and keep the typewriter at title-2; a window still too short for the rail lets it scroll on its own, the globe clipped behind it.
 
-The typewriter reserves the height of its longest phrase with invisible ghost lines stacked in the same grid cell, so nothing below it moves while it types. The rail clips the globe that bleeds past it, so nothing scrolls sideways.
+The typewriter reserves the height of its longest phrase with invisible ghost lines stacked in the same grid cell, so nothing below it moves while it types. The globe sits whole inside the rail, so nothing scrolls sideways.
 
 ## Elevation & Depth
 
@@ -303,7 +303,7 @@ A sticky, full-height left column from 1024px, a hairline on its right; below 10
 The page title (`h1` on the one-page routes, a paragraph on /projects and /blog): an ink-secondary subject ("Preston") followed by a phrase in ink with highlight-coloured bold emphasis (such as "Web3"), and a 2px highlight caret that blinks while holding or paused. Types at 45ms per character, holds 2.2s, deletes at 25ms, waits 300ms; stops when the rail is off-screen. Screen readers get one static sentence. A 44px pause button sits 12px below it and is the opt-out; the animation does not read `prefers-reduced-motion`.
 
 ### Scroll Globe (signature)
-An SVG wireframe globe over a navy radial field, behind the rail at 80% opacity. Below 1024px it is centred in the opening block, as wide as the block up to 35rem, and holds still; from 1024px it is 47.5rem wide, bleeding off the rail's left edge and centred on its height. A registered `--spin` angle squashes each meridian by the cosine of its angle; `animation-timeline: scroll(root)` drives it from 30deg to 750deg across the whole page, so the sphere turns two full times only while the page scrolls. No JavaScript. Without scroll-timeline support, or under reduced motion, it stays still at 30deg.
+A geodesic wireframe sphere (an icosahedron subdivided twice) over a navy radial field, between the back and front halves of two tilted hairline rings, drawn on a canvas behind the rail at 80% opacity. Each ring carries ink particles (one or two, with a faint halo in front) that travel along it as the globe turns. Depth sets tone: the back is faint globe-hairline, the front fades towards ink, capped at 0.32 alpha on the sphere so the rail's links stay legible; no accent and no highlight. It sits centred in the rail at every width, as wide as the rail up to 35rem, rings included. From 1024px, without a reduced-motion preference, page scroll sets a target angle (2.4π across the whole page) and the globe eases towards it, then stops drawing; below 1024px or under reduced motion it is drawn once at rest. The canvas is empty in the prerendered HTML until hydration.
 
 ### Section
 Each one-page section is a bare `h2` at title-1 with its content 32px below; About sets the 104px (132px at 768px) headshot beside the heading, bottom-aligned, 24px apart. No eyebrow label or section number above it; the owner removed them as redundant on 2026-12-02, so do not add them to new surfaces. Sub-headings ("Skills", "Projects", "Social links") are `h3` in headline ink-secondary.
@@ -331,4 +331,4 @@ The resume's first page at full width, 16px radius, on surface with a material-e
 - **Don't** put translucent material on content or stack one material on another.
 - **Don't** use ink-tertiary for body copy.
 - **Don't** add a light theme.
-- **Don't** use neon, purple or blue gradients, gradient text, glassmorphism cards, blobs, starfields, particles or 3D coins, or emoji outside the contact intro and footer credit.
+- **Don't** use neon, purple or blue gradients, gradient text, glassmorphism cards, blobs, starfields, particles (beyond the rail globe's ring particles, the owner's choice on 2026-12-15) or 3D coins, or emoji outside the contact intro and footer credit.

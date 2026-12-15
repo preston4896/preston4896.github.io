@@ -237,65 +237,15 @@ html:has(dialog[open]) {
   overflow: hidden;
 }
 
-/* ---------- Rail globe: turns with the page scroll, no JavaScript ---------- */
+/* ---------- Rail globe: drawn and turned by Globe.tsx ---------- */
 
-@property --spin {
-  syntax: "<angle>";
-  inherits: true;
-  initial-value: 0deg;
-}
-
-.globe {
-  --spin: 30deg;
-}
-
-.globe-meridian {
-  transform: scaleX(cos(calc(var(--spin) + var(--i) * 22.5deg)));
-}
-
-/* The one hard-coded colour outside the theme: the globe's hairlines. */
-.globe-line {
-  fill: none;
-  stroke: rgba(160, 180, 215, 0.22);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-/* Below lg the whole globe sits centred in the opening block, at most as wide as it; from
-   lg it bleeds off the rail's left edge, centred on its height. */
+/* The whole globe, rings included, sits centred in the rail, at most as wide as it. */
 .rail-globe {
   width: min(35rem, 100%);
   left: 50%;
   top: 50%;
   translate: -50% -50%;
   opacity: 0.8;
-}
-
-@media (width >= 64rem) {
-  .rail-globe {
-    width: 47.5rem;
-    left: -52%;
-    translate: 0 -46%;
-  }
-}
-
-/* The globe turns only beside the lg rail; below lg it holds still. */
-@supports (animation-timeline: scroll()) {
-  @media (width >= 64rem) and (prefers-reduced-motion: no-preference) {
-    .globe {
-      animation: globe-turn linear both;
-      animation-timeline: scroll(root);
-    }
-  }
-}
-
-@keyframes globe-turn {
-  from {
-    --spin: 30deg;
-  }
-  to {
-    --spin: 750deg;
-  }
 }
 
 /* ---------- Mobile menu sheet ---------- */
