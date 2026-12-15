@@ -31,7 +31,7 @@ Five years (2021–2026) as the primary contributor to Automata Network's onchai
 
 ## Capabilities and Constraints
 
-- Four main pages: Home (hero, about), Tech (stack, skills), Portfolio (first five projects and posts), Contact (resume, links), plus full Projects and Blog lists and a Not found page.
+- One page beside a fixed identity rail (name, typewriter, section links, Resume, Email): About, Tech (stack, skills), Timeline, Portfolio (first five projects and posts) and Contact (links, then the resume preview). `/`, `/tech`, `/portfolio` and `/contact` each open it at their section with their own meta; full Projects and Blog lists open in a new tab; plus a Not found page.
 - All user-facing copy lives in `app/content/`: the typed data file `site.ts` plus markdown files for the About text, timeline items and projects. Its content is final and must not be embellished.
 - Blog posts come from a swappable `PostSource` (static now, Medium RSS later) behind a one-line switch.
 - No contact form, analytics, cookie banner, theme toggle, UI kit, icon library or animation library.

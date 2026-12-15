@@ -199,10 +199,6 @@
   animation-timing-function: ease-out;
 }
 
-::view-transition-group(site-nav) {
-  animation: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),
@@ -219,148 +215,37 @@
   }
 }
 
+/* Below lg the only motion is the smooth scroll to a section and the typewriter (its typing
+   and caret blink): every other transition, animation and page transition is off. */
+@media (width < 64rem) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  *:not(.caret),
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
 /* A full-screen photo (modal dialog) keeps the page behind it from scrolling. */
 html:has(dialog[open]) {
   overflow: hidden;
 }
 
-/* ---------- Home sections: soft snap and smooth cue scrolling ---------- */
+/* ---------- Rail globe: drawn and turned by Globe.tsx ---------- */
 
-/* Scoped to pages that mark sections with data-snap (the home page), so other
-   routes and React Router's scroll restoration keep instant scrolling. */
-html:has([data-snap]) {
-  scroll-snap-type: y proximity;
-}
-
-[data-snap] {
-  scroll-snap-align: start;
-}
-
-/* Without an end snap point the footer below the last section could be pulled
-   back up to that section's start. */
-html:has([data-snap]) body > footer {
-  scroll-snap-align: end;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html:has([data-snap]) {
-    scroll-behavior: smooth;
-  }
-}
-
-/* ---------- Hero globe: scroll-linked rotation, no JavaScript ---------- */
-
-@property --spin {
-  syntax: "<angle>";
-  inherits: true;
-  initial-value: 0deg;
-}
-
-.globe {
-  --spin: 30deg;
-  opacity: 0.5;
-}
-
-.globe-meridian {
-  transform: scaleX(cos(calc(var(--spin) + var(--i) * 22.5deg)));
-}
-
-/* The one hard-coded colour outside the theme: the globe's hairlines. */
-.globe-line {
-  fill: none;
-  stroke: rgba(160, 180, 215, 0.22);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.hero-timeline {
-  view-timeline: --hero block;
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (prefers-reduced-transparency: no-preference) {
-    .globe {
-      animation: globe-turn linear both;
-      animation-timeline: --hero;
-      animation-range: exit 0% exit 100%;
-    }
-  }
-}
-
-@keyframes globe-turn {
-  from {
-    --spin: 0deg;
-    transform: translateY(0) scale(1);
-    opacity: 0.6;
-  }
-  to {
-    --spin: 180deg;
-    transform: translateY(-12%) scale(1.08);
-    opacity: 0.15;
-  }
-}
-
-/* ---------- Home timeline: spine, scroll-drawn progress, nodes ---------- */
-
-/* The spine sits under the node centres: 8px from the left edge below lg, centred from lg.
-   Its ends fade out over 40px. */
-.timeline-spine {
-  position: absolute;
-  inset-block: 0;
-  left: 7.5px;
-  width: 1px;
-  mask-image: linear-gradient(transparent, black 2.5rem, black calc(100% - 2.5rem), transparent);
-}
-
-@media (width >= 64rem) {
-  .timeline-spine {
-    left: calc(50% - 0.5px);
-  }
-}
-
-.timeline-progress {
-  display: none;
-}
-
-.timeline {
-  view-timeline: --timeline block;
-}
-
-/* Scroll draws a brighter line down the spine to the middle of the screen, and each node
-   fills as the line reaches it. Without support, or under reduced motion, the spine and
-   hollow nodes stay still. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .timeline-progress {
-      display: block;
-      transform-origin: top;
-      animation: timeline-draw linear both;
-      animation-timeline: --timeline;
-      animation-range: cover 50vh cover calc(100% - 50vh);
-    }
-
-    .timeline-node {
-      animation: timeline-node-lit linear both;
-      animation-timeline: view();
-      animation-range: cover calc(50vh - 1px) cover 50vh;
-    }
-  }
-}
-
-@keyframes timeline-draw {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-
-@keyframes timeline-node-lit {
-  to {
-    background-color: var(--color-ink-secondary);
-    border-color: var(--color-ink-secondary);
-  }
+/* The whole globe, rings included, sits centred in the rail, at most as wide as it. */
+.rail-globe {
+  width: min(35rem, 100%);
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  opacity: 0.8;
 }
 
 /* ---------- Mobile menu sheet ---------- */

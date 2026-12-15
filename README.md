@@ -22,7 +22,7 @@ The deployable site is the folder `build/client`: plain static files.
 | File | Purpose |
 |---|---|
 | `index.html`, `tech/index.html`, `portfolio/index.html`, `projects/index.html`, `blog/index.html`, `contact/index.html` | Prerendered pages with content, titles and Open Graph tags in the HTML |
-| `portfolio.data`, `projects.data`, `blog.data` | Each loader's data (the first four projects and posts on Portfolio, every item on Projects and Blog), fetched on client-side navigation |
+| `_root.data`, `tech.data`, `portfolio.data`, `contact.data`, `projects.data`, `blog.data` | Each route's loader data (the one-page site's About, timeline and first five projects and posts; every item on Projects and Blog), fetched on client-side navigation |
 | `404.html` | Copy of React Router's SPA fallback; its HTML already says "Page not found" |
 | `CNAME` | `prestonong.com`, for GitHub Pages |
 
@@ -51,7 +51,7 @@ One-time setup: in the repository's Settings → Pages, set Source to "Deploy fr
 
 ## Editing content
 
-Copy lives in `app/content/`. `site.ts` holds page titles and descriptions, hero phrases, stack, skills, posts, resume date and contact links. Longer text is markdown: `about-me.md` is the About text, and `timeline/<month>-<year>.md` is one timeline item each (e.g. `september-2026.md`), with `title` and an optional `url` in the front matter and the entry's description as the body. `projects/*.md` is one Portfolio project each (`title`, a one-line `summary` for its card, `order`, `url` in the front matter, the description as the body), listed by `order`. Portfolio shows the first four projects and posts, with a "Show all" link to /projects or /blog when a list has more. The home, portfolio, projects and blog routes' `loader`s render the markdown at build time, so no markdown code ships to the browser. Components hard-code only UI labels ("Open menu", "Pause animation").
+Copy lives in `app/content/`. `site.ts` holds page titles and descriptions, hero phrases, stack, skills, posts, resume date and contact links. Longer text is markdown: `about-me.md` is the About text, and `timeline/<month>-<year>.md` is one timeline item each (e.g. `september-2026.md`), with `title` and an optional `url` in the front matter and the entry's description as the body. `projects/*.md` is one Portfolio project each (`title`, a one-line `summary` for its card, `order`, `url` in the front matter, the description as the body), listed by `order`. The Portfolio section shows the first five projects and posts, each list ending in a "Show all" link that opens /projects or /blog in a new tab. The one-page layout's and the projects route's `loader`s render the markdown at build time, so no markdown code ships to the browser. Components hard-code only UI labels ("Open menu", "Pause animation").
 
 - Hero phrases: segments with `hl: true` render in the highlight colour.
 - Stack: `icon` is a Simple Icons slug (`app/icons/stack/<slug>.tsx`); `null` shows a two-letter monogram tile.
@@ -72,10 +72,10 @@ Copy lives in `app/content/`. `site.ts` holds page titles and descriptions, hero
 export const postSource: PostSource = staticPostSource;
 ```
 
-`routes/portfolio.tsx` and `routes/blog.tsx` call `postSource.getPosts()` in their `loader`s. Because both pages are prerendered, that runs during `npm run build` and the posts land in the HTML. The comment at the top of `posts.ts` describes the two planned sources:
+`routes/one-page.tsx` and `routes/blog.tsx` call `postSource.getPosts()` in their `loader`s. Because their pages are prerendered, that runs during `npm run build` and the posts land in the HTML. The comment at the top of `posts.ts` describes the two planned sources:
 
 - **Build time:** a source that fetches and parses `https://prestonong.medium.com/feed` inside the loader; rebuild on a deploy hook to pick up new posts.
-- **Runtime:** a `clientLoader` in `portfolio.tsx` and `blog.tsx` that calls `httpPostSource("/api/posts").getPosts()` (already implemented, with timeout and response-shape validation).
+- **Runtime:** a `clientLoader` in `one-page.tsx` and `blog.tsx` that calls `httpPostSource("/api/posts").getPosts()` (already implemented, with timeout and response-shape validation).
 
 ## Assets
 
@@ -94,7 +94,7 @@ export const postSource: PostSource = staticPostSource;
 
 `react-router.config.ts` sets `ssr: false` and lists the six routes in `prerender`. At build time React Router renders each route on Node and writes a full HTML file, so link previews (Telegram, X, LinkedIn) and visitors without JavaScript get real content and per-page meta. In the browser the same app hydrates, and from then on `<Link>`/`<NavLink>` navigate without reloads, fetching only route code and the route's `.data` file. A plain SPA would ship an empty shell to crawlers and previews; separate hand-written HTML files would duplicate the layout and lose instant navigation. Route code is split per route.
 
-Focus moves to `<main>` after each client-side navigation (`useFocusMainOnNavigate` in `root.tsx`). Nav links use `viewTransition`; the header has `view-transition-name: site-nav`, so it stays still while the page cross-fades for 200 ms. Browsers without the View Transitions API navigate normally.
+Focus moves to `<main>` after each client-side navigation (`useFocusMainOnNavigate` in `root.tsx`). The 404 page's home link uses `viewTransition`, so the page cross-fades for 200 ms. Browsers without the View Transitions API navigate normally.
 
 ### Theme tokens
 
@@ -104,22 +104,31 @@ Focus moves to `<main>` after each client-side navigation (`useFocusMainOnNaviga
 
 - Each phrase is a list of segments. The hook tracks `{ index, typed, phase }` and the component slices segments to `typed` characters, so colour applies as characters appear.
 - Phases: typing (45 ms/char), holding (2.2 s), deleting (25 ms/char), gap (300 ms), next phrase. One `setTimeout` per step, cleared on every change and on unmount.
-- It runs only when motion is allowed, the hero is on screen (`IntersectionObserver`), the tab is visible (`visibilitychange`) and the visitor hasn't pressed pause.
+- It runs only when motion is allowed, the rail is on screen (`IntersectionObserver`), the tab is visible (`visibilitychange`) and the visitor hasn't pressed pause.
 - Hydration: the first render (prerendered HTML and hydration) shows the first phrase ("Preston #BUIDLs on Web3") in full with no timers. After mount the cycle starts from that phrase's hold, so the first visible change is it being deleted, with no flash of empty text.
 - Layout: every phrase is also rendered invisibly in the same grid cell, so the line always reserves the height of the longest phrase at the current width.
 - Reduced motion: not checked; the animation runs for everyone and the pause button (WCAG 2.2.2) is the opt-out. Screen readers hear only `hero.srText` (the animated line is `aria-hidden`).
 
 ### Scroll-driven globe (`app/components/Globe.tsx`, `app/app.css`)
 
-- `@property --spin` registers an inheritable `<angle>`, so it can be animated.
-- Each meridian is a circle with `transform: scaleX(cos(var(--spin) + i × 22.5deg))`; changing `--spin` makes the eight circles narrow and widen like a turning sphere. Parallels are static ellipses tilted 12°. Strokes use `vector-effect: non-scaling-stroke` to stay 1px.
-- The hero declares `view-timeline: --hero`; the globe runs `globe-turn` on that timeline over `animation-range: exit 0% exit 100%`. As the hero scrolls out, `--spin` goes 0→180deg, the globe rises 12% and scales to 1.08, and opacity falls 0.6→0.15. Scrolling back reverses it; no scrolling means no motion. No JavaScript.
-- Fallbacks: the animation is applied only inside `@supports (animation-timeline: view())` with no reduced-motion and no reduced-transparency preference. Otherwise the globe stays static at `--spin: 30deg`, opacity 0.5.
+- A canvas draws a geodesic sphere (an icosahedron subdivided twice: 162 vertices, 480 edges) over a navy radial field, between the back and front halves of two tilted hairline rings. Each ring carries ink particles that travel along it as the globe turns.
+- Everything is depth-graded: the back is faint `globe-hairline`, the front fades towards ink, capped at 0.32 alpha on the sphere so the rail's links stay legible. No accent or typewriter highlight colour.
+- From 1024px with no reduced-motion preference, page scroll sets a target angle (2.4π from top to bottom of the page). A `requestAnimationFrame` loop eases 11% of the gap per frame and stops once it arrives, so nothing redraws while the page is still; the turn settles faster on high-refresh screens.
+- Below 1024px, or under reduced motion, it is drawn once at rest and ignores scroll. A `ResizeObserver` redraws it at the canvas's size, with the device pixel ratio capped at 2.
+- `.rail-globe` centres it in the rail at every width, as wide as the rail up to 35rem, rings included, at 80% opacity.
+- The canvas is empty in the prerendered HTML and is drawn after hydration.
+
+### Rail and one page (`app/components/Rail.tsx`, `app/routes/one-page.tsx`)
+
+- `/`, `/tech`, `/portfolio` and `/contact` are child routes of one layout route that renders every section (About, Tech, Timeline, Portfolio, Contact, in `site.nav` order). The child routes only export their `meta`, so each URL keeps its own title and Open Graph tags.
+- Loading one of those URLs jumps to its section (`/` stays at the top; `/#timeline` uses the fragment). Choosing a rail or menu link moves focus to the section and scrolls there smoothly (instantly under reduced motion).
+- From 1024px the rail is a sticky full-height column beside the page; its section links mark the section crossing the middle of the viewport (`app/hooks/currentSection.ts`). Below 1024px the rail is the page's opening block and the menu button carries the links.
+- Resume buttons and the resume preview at the end of Contact download the PDF (`download` attribute).
 
 ### Mobile menu (`app/components/MobileMenu.tsx`)
 
-The toggle carries `aria-expanded`, `aria-controls` and an "Open menu"/"Close menu" label. When the sheet opens, the first link takes focus, Tab and Shift+Tab cycle between the toggle and the links, and page scroll locks. ✕, scrim, Escape close it and return focus to the toggle; a route change (or growing to desktop width) closes it without moving focus, because the route's own focus handling moves it to `<main>`. The closed sheet is `inert`; its visibility switches on instantly when opening (so focus can land) and only after the 300 ms slide when closing.
+Below 1024px a round button pinned to the top-right corner opens a sheet that drops from the top with the section links. The toggle carries `aria-expanded`, `aria-controls` and an "Open menu"/"Close menu" label. When the sheet opens, the first link takes focus, Tab and Shift+Tab cycle between the toggle and the links, and page scroll locks. ✕, scrim, Escape close it and return focus to the toggle; choosing a link, any other navigation, or growing to 1024px closes it without moving focus back, because the section (or `<main>`) takes focus. The closed sheet is `inert`; its visibility switches on instantly when opening (so focus can land) and only after the 300 ms slide when closing.
 
 ### Posts loader
 
-See "Switching the posts source". The portfolio route's `ErrorBoundary` keeps the page, leaves out Projects and replaces the blog list (the blog route's does the same for its list) with "The post list couldn't load." and a link to Medium; an empty list shows "No posts yet."
+See "Switching the posts source". When the source fails, the one-page loader logs the error and the Portfolio section replaces the blog list (the blog route's `ErrorBoundary` does the same for its page) with "The post list couldn't load." and a link to Medium; an empty list shows "No posts yet."

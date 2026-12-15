@@ -60,7 +60,8 @@ export function TimelineMedia({ media, label }: TimelineMediaProps) {
   }
 
   function goTo(target: number) {
-    scrollToSlide(clamp(target, last), !matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const smooth = matchMedia("(width >= 64rem) and (prefers-reduced-motion: no-preference)");
+    scrollToSlide(clamp(target, last), smooth.matches);
   }
 
   function closeViewer(shownIndex: number) {
@@ -165,7 +166,7 @@ function CarouselButton({ label, disabled, onClick, children }: CarouselButtonPr
       aria-label={label}
       aria-disabled={disabled}
       onClick={disabled ? undefined : onClick}
-      className="flex size-11 items-center justify-center rounded-full bg-fill text-accent transition-[background-color,color,transform] duration-200 hover:bg-surface-raised active:scale-[0.97] aria-disabled:pointer-events-none aria-disabled:bg-transparent aria-disabled:text-ink-tertiary"
+      className="flex size-11 items-center justify-center rounded-full bg-fill text-accent transition-[background-color,color,transform] duration-200 hover:bg-surface-raised active:scale-[0.97] active:duration-100 aria-disabled:pointer-events-none aria-disabled:bg-transparent aria-disabled:text-ink-tertiary"
     >
       {children}
     </button>
@@ -205,7 +206,7 @@ function ImageSlide({ src, alt, onExpand }: { src: string; alt: string; onExpand
         draggable={false}
         className="size-full object-contain"
       />
-      <span className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full bg-bg text-accent shadow-sm ring-1 ring-material-edge transition-transform duration-200 group-hover:scale-105 group-active:scale-[0.97]">
+      <span className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full bg-bg text-accent shadow-sm ring-1 ring-material-edge transition-transform duration-200 group-hover:scale-105 group-active:scale-[0.97] group-active:duration-100">
         <ExpandIcon size={16} />
       </span>
     </button>
@@ -273,7 +274,7 @@ function MediaViewer({ media, label, startIndex, onClose }: MediaViewerProps) {
         type="button"
         aria-label="Exit full screen"
         onClick={close}
-        className="fixed top-4 right-4 flex size-11 items-center justify-center rounded-full bg-surface-raised text-accent ring-1 ring-material-edge transition-[background-color,transform] duration-200 hover:bg-fill active:scale-[0.97] md:top-6 md:right-6"
+        className="fixed top-4 right-4 flex size-11 items-center justify-center rounded-full bg-surface-raised text-accent ring-1 ring-material-edge transition-[background-color,transform] duration-200 hover:bg-fill active:scale-[0.97] active:duration-100 md:top-6 md:right-6"
       >
         <CloseIcon />
       </button>
@@ -390,7 +391,7 @@ function YouTubeSlide({ videoId, alt }: { videoId: string; alt: string }) {
         decoding="async"
         className="size-full object-cover opacity-80 transition-opacity duration-200 group-hover:opacity-100"
       />
-      <span className="absolute inset-0 m-auto flex size-16 items-center justify-center rounded-full bg-accent text-on-accent shadow-md transition-transform duration-200 group-hover:scale-105 group-active:scale-[0.97]">
+      <span className="absolute inset-0 m-auto flex size-16 items-center justify-center rounded-full bg-accent text-on-accent shadow-md transition-transform duration-200 group-hover:scale-105 group-active:scale-[0.97] group-active:duration-100">
         <PlayIcon />
       </span>
     </button>

@@ -43,26 +43,13 @@ export const site = {
     },
   },
 
-  // children: the item's submenu; its link stays current on any child page
+  // The one-page site's sections, in page order: each link opens the page scrolled to `section`.
   nav: [
-    {
-      label: "Home",
-      href: "/",
-      children: [
-        { label: "About me", href: "/#about" },
-        { label: "Timeline", href: "/#timeline" },
-      ],
-    },
-    { label: "Tech", href: "/tech" },
-    {
-      label: "Portfolio",
-      href: "/portfolio",
-      children: [
-        { label: "Projects", href: "/projects" },
-        { label: "Blog", href: "/blog" },
-      ],
-    },
-    { label: "Contact", href: "/contact" },
+    { label: "About me", href: "/", section: "about" },
+    { label: "Tech", href: "/tech", section: "tech" },
+    { label: "Timeline", href: "/#timeline", section: "timeline" },
+    { label: "Portfolio", href: "/portfolio", section: "portfolio" },
+    { label: "Contact", href: "/contact", section: "contact" },
   ],
 
   hero: {
@@ -201,7 +188,7 @@ export const site = {
     pageHeading: "Contact",
     heading: "Social links",
     intro:
-      "Open to roles in smart contract development, auditing or developer relations. Please do not hesitate to reach out via email or follow me on my socials! 😎",
+      "If you need help with building or auditing smart contracts, making tech explainers, or to just chat, please do not hesitate to reach out via email or follow me on my socials! 😎",
     links: [
       {
         kind: "email",
@@ -235,7 +222,7 @@ export const site = {
 
   ogImage: { src: "/og.png", alt: "Preston Ong, smart contract developer, with his portrait" },
 
-  footer: { credit: "Built with ❤️ by Preston Ong and Claude Code" },
+  footer: { credit: "Built with ❤️ by Preston Ong and his A.I. employees 🤖" },
 
   notFound: {
     title: "Not found — Preston Ong",

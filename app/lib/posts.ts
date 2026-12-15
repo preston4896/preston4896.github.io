@@ -1,7 +1,7 @@
 /**
  * Blog posts data layer.
  *
- * Components never import post data directly: `routes/portfolio.tsx` and
+ * Components never import post data directly: `routes/one-page.tsx` and
  * `routes/blog.tsx` call `postSource.getPosts()` in their loaders. Swapping the source
  * is a one-line change to `postSource` at the bottom of this file.
  *
@@ -15,7 +15,7 @@
  *     the site to pick up new posts.
  *
  * (b) Runtime. Expose an API (for example a Vercel function at /api/posts) that
- *     returns `Post[]` as JSON, then in portfolio.tsx and blog.tsx add a `clientLoader` that
+ *     returns `Post[]` as JSON, then in one-page.tsx and blog.tsx add a `clientLoader` that
  *     calls `httpPostSource("/api/posts").getPosts()`. The prerendered HTML keeps
  *     the build-time list; the browser refreshes it after load.
  */

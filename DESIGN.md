@@ -86,43 +86,69 @@ spacing:
   "4": "16px"
   "6": "24px"
   "8": "32px"
+  "10": "40px"
   "12": "48px"
   "16": "64px"
   "24": "96px"
+  "28": "112px"
+  "36": "144px"
 components:
-  contact-link:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink-secondary}"
+  button-primary:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    typography: "{typography.callout}"
     rounded: "{rounded.full}"
-    size: "48px"
-  contact-link-hover:
-    backgroundColor: "{colors.surface-raised}"
-    textColor: "{colors.ink}"
-  stack-tile:
+    padding: "0 18px"
+    height: "44px"
+  button-quiet:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     typography: "{typography.callout}"
-    rounded: "{rounded.md}"
-    padding: "16px"
-  stack-tile-hover:
+    rounded: "{rounded.full}"
+    padding: "0 18px"
+    height: "44px"
+  button-quiet-hover:
     backgroundColor: "{colors.surface-raised}"
-  nav-bar:
-    backgroundColor: "{colors.material-thin}"
-    height: "64px"
-  nav-link:
+  icon-button:
+    textColor: "{colors.ink-secondary}"
+    rounded: "{rounded.full}"
+    size: "44px"
+  icon-button-hover:
+    backgroundColor: "{colors.fill}"
+    textColor: "{colors.ink}"
+  rail-link:
     textColor: "{colors.ink-secondary}"
     typography: "{typography.label}"
-    rounded: "{rounded.sm}"
-    padding: "0 12px"
     height: "44px"
-  nav-link-hover:
+  rail-link-hover:
     textColor: "{colors.ink}"
-  nav-link-active:
+  rail-link-current:
     textColor: "{colors.accent}"
+  menu-button:
+    backgroundColor: "{colors.material-thin}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    size: "44px"
   mobile-sheet:
     backgroundColor: "{colors.material-thick}"
     rounded: "{rounded.lg}"
-    padding: "0 16px 16px"
+    padding: "68px 20px 24px"
+  sheet-link:
+    textColor: "{colors.ink}"
+    typography: "{typography.headline}"
+    height: "48px"
+  sheet-link-current:
+    textColor: "{colors.accent}"
+  row-link:
+    textColor: "{colors.ink}"
+    typography: "{typography.headline}"
+    padding: "16px 0"
+  row-link-hover:
+    textColor: "{colors.accent}"
+  stack-cell:
+    textColor: "{colors.ink}"
+    typography: "{typography.callout}"
+    height: "64px"
   text-link:
     textColor: "{colors.accent}"
     typography: "{typography.headline}"
@@ -132,30 +158,30 @@ components:
 
 <!-- impeccable:design-map -->
 Name: Preston Ong
-Colors: primary: accent #86b0f5; secondary: navy #1c3768; neutral: bg #070c17; primary: on-accent #070c17; secondary: on-navy #f2f5fa; secondary: highlight #c9dafb; neutral: surface #0f1726 (+11 more in the sidecar)
+Colors: primary: accent #86b0f5; secondary: navy #1c3768; neutral: bg #070c17; primary: on-accent #070c17; secondary: highlight #c9dafb; neutral: surface #0f1726 (+11 more in the sidecar)
 Fonts: -apple-system (title-1, title-2, title-3, headline, body, callout, footnote); ui-monospace (label, code)
-Spacing: 2 8px, 3 12px, 4 16px, 6 24px, 8 32px, 12 48px, 16 64px, 24 96px
+Spacing: 2 8px, 3 12px, 4 16px, 6 24px, 8 32px, 10 40px, 12 48px, 16 64px, 24 96px, 28 112px, 36 144px
 Radius: xs 6px, sm 10px, md 16px, lg 24px, full 9999px
 North Star: "The Calm Orbit"
 Rules:
 - The One Signal Rule. If it is periwinkle, it is interactive.
 - The Lighter Is Higher Rule. Elevation is expressed by moving one step up the bg, surface, surface-raised ladder before any shadow is added.
 - The Calm Field Rule. Navy is a field, never a line or a letter: no navy text and no thin navy strokes on the dark page.
-- The Material Weight Rule. Text sitting on translucent material is raised one weight step (nav labels 500 to 600, sheet links to 700).
+- The Material Weight Rule. Text sitting on translucent material is raised one weight step: the sheet's headline links go from 600 to 700.
 - The Balanced Heading Rule. Headings use `text-wrap: balance`; paragraphs and list items use `text-wrap: pretty`.
 - The Real Casing Rule. Sentence case for headings and buttons; uppercase appears only in the label style; technology names keep their own casing.
-- The Chrome-Only Material Rule. Translucent blurred material belongs to the nav bar and the mobile sheet.
+- The Chrome-Only Material Rule. Translucent blurred material belongs to the mobile menu button and its sheet.
 Elevation:
 - Hairline lift: 0 1px 2px rgba(0, 0, 0, 0.4)
 - Float: 0 8px 24px rgba(0, 0, 0, 0.35)
 - Sheet: 0 24px 64px rgba(0, 0, 0, 0.5)
 Don't:
-- Don't use accent for paragraph text, or highlight anywhere outside the hero typewriter.
+- Don't use accent for paragraph text, or highlight anywhere outside the rail typewriter.
 - Don't use navy for text or thin lines.
 - Don't put translucent material on content or stack one material on another.
 - Don't use ink-tertiary for body copy.
 - Don't add a light theme.
-- Don't use neon, purple or blue gradients, gradient text, glassmorphism cards, blobs, starfields, particles or 3D coins, or emoji outside the contact intro and footer credit.
+- Don't use neon, purple or blue gradients, gradient text, glassmorphism cards, blobs, starfields, particles (beyond the rail globe's ring particles, the owner's choice on 2026-12-15) or 3D coins, or emoji outside the contact intro and footer credit.
 Do:
 - Do keep accent for things that can be clicked or focused, plus the focus ring (2px solid, 2px offset).
 - Do express elevation by tone first: bg, then surface, then surface-raised on hover.

@@ -13,36 +13,34 @@ function repoOwner(url: string): string {
 }
 
 /**
- * Projects as a grid of cards on the surface tone, one column on phones and two from the sm
- * breakpoint. Each card shows the title (a link to the repository), the one-line summary and
- * whose repository it is. When the project has a description, "Read more" at the end of the
- * card opens it below. Cards open independently and top-align, so an open card does not
- * stretch its neighbour.
+ * Projects as hairline-ruled rows, the same grammar as the Portfolio section. Each row shows
+ * the title (a link to the repository), the one-line summary and whose repository it is.
+ * When the project has a description, "Read more" at the end of the row opens it below.
  */
-export function ProjectGrid({
+export function ProjectList({
   projects,
   headingLevel,
 }: {
   projects: readonly Project[];
-  /** `h2` when the grid sits directly under the page `h1`, `h3` under a section `h2`. */
+  /** `h2` when the list sits directly under the page `h1`, `h3` under a section `h2`. */
   headingLevel: HeadingLevel;
 }) {
   return (
-    <ul className="grid items-start gap-4 sm:grid-cols-2">
+    <ul className="border-t border-separator">
       {projects.map((project) => (
-        <ProjectCard key={project.url} project={project} headingLevel={headingLevel} />
+        <ProjectRow key={project.url} project={project} headingLevel={headingLevel} />
       ))}
     </ul>
   );
 }
 
-type ProjectCardProps = { project: Project; headingLevel: HeadingLevel };
+type ProjectRowProps = { project: Project; headingLevel: HeadingLevel };
 
-function ProjectCard({ project, headingLevel: Heading }: ProjectCardProps) {
+function ProjectRow({ project, headingLevel: Heading }: ProjectRowProps) {
   const hasDescription = project.html.trim() !== "";
 
   return (
-    <li className="flex flex-col rounded-md bg-surface p-6 contrast-more:border contrast-more:border-ink-tertiary">
+    <li className="flex flex-col border-b border-separator py-6">
       <Heading className="text-title-3">
         <a
           href={project.url}
@@ -75,7 +73,7 @@ function ReadMore({ title, html }: { title: string; html: string }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((current) => !current)}
-        className="mt-2 -ml-3 flex min-h-11 items-center gap-1.5 self-start rounded-sm px-3 text-callout font-semibold text-accent transition-[background-color,transform] duration-200 hover:bg-fill active:scale-[0.97]"
+        className="mt-2 -ml-3 flex min-h-11 items-center gap-1.5 self-start rounded-sm px-3 text-callout font-semibold text-accent transition-[background-color,transform] duration-200 hover:bg-fill active:scale-[0.97] active:duration-100"
       >
         {open ? "Show less" : "Read more"}
         <span className="sr-only"> about {title}</span>

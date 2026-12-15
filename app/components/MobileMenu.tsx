@@ -1,97 +1,17 @@
-import { useEffect, useId, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { Link, useLocation } from "react-router";
 import { site } from "~/content/site";
-import { useNavCurrent } from "~/hooks/useNavCurrent";
-import { ChevronDownIcon } from "~/icons/ui";
+import { useCurrentSection } from "~/hooks/currentSection";
+import { isOnePagePath } from "~/lib/sections";
+import { CloseIcon, MenuIcon } from "~/icons/ui";
 import { cx } from "~/lib/cx";
 
-/** "dismiss": ✕, scrim, Escape (focus returns to the toggle). "navigate": route or layout change. */
-export type CloseReason = "dismiss" | "navigate";
-
-type MobileMenuProps = {
-  open: boolean;
-  onClose: (reason: CloseReason) => void;
-  toggleRef: RefObject<HTMLButtonElement | null>;
-};
-
-const SHEET_TOP = "top-[calc(3.5rem+env(safe-area-inset-top,0px))]";
+/** "dismiss": ✕, scrim, Escape (focus returns to the toggle). "navigate": a link or a resize. */
+type CloseReason = "dismiss" | "navigate";
 
 function focusables(sheet: HTMLElement, toggle: HTMLElement | null): HTMLElement[] {
-  const controls = Array.from(sheet.querySelectorAll<HTMLElement>("a[href], button")).filter(
-    (control) => !control.closest("[inert]"),
-  );
+  const controls = Array.from(sheet.querySelectorAll<HTMLElement>("a[href], button"));
   return toggle ? [toggle, ...controls] : controls;
-}
-
-type NavGroupProps = {
-  item: { label: string; href: string; children: readonly { label: string; href: string }[] };
-  onNavigate: () => void;
-};
-
-/** Nav link whose sub-links stay collapsed until its chevron is tapped. */
-function NavGroup({ item, onNavigate }: NavGroupProps) {
-  const [expanded, setExpanded] = useState(false);
-  const listId = useId();
-  const navCurrent = useNavCurrent();
-  return (
-    <>
-      <div className="flex items-center justify-between">
-        <Link
-          to={item.href}
-          viewTransition
-          aria-current={navCurrent(item)}
-          onClick={onNavigate}
-          className={cx(
-            "flex min-h-12 grow items-center py-3 text-headline font-bold",
-            navCurrent(item) ? "text-accent" : "text-ink",
-          )}
-        >
-          {item.label}
-        </Link>
-        <button
-          type="button"
-          aria-expanded={expanded}
-          aria-controls={listId}
-          aria-label={`${item.label} pages`}
-          onClick={() => setExpanded((value) => !value)}
-          className="-mr-2 grid size-11 place-items-center rounded-sm text-ink-secondary"
-        >
-          <ChevronDownIcon
-            className={cx("transition-transform duration-300 ease-sheet", expanded && "rotate-180")}
-          />
-        </button>
-      </div>
-      <div
-        className={cx(
-          "grid transition-[grid-template-rows] duration-300 ease-sheet",
-          expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
-        )}
-      >
-        <ul
-          id={listId}
-          inert={!expanded}
-          className="min-h-0 overflow-hidden border-l border-separator pl-4"
-        >
-          {item.children.map((child, index) => (
-            <li key={child.href} className={cx(index === item.children.length - 1 && "mb-2")}>
-              <Link
-                to={child.href}
-                viewTransition
-                aria-current={navCurrent(child)}
-                onClick={onNavigate}
-                className={cx(
-                  "flex min-h-11 items-center text-callout font-semibold",
-                  navCurrent(child) ? "text-accent" : "text-ink-secondary",
-                )}
-              >
-                {child.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </>
-  );
 }
 
 /** Keeps Tab inside the toggle + sheet and closes on Escape while the menu is open. */
@@ -140,7 +60,7 @@ function useMenuKeyboard(
   }, [open, sheetRef, toggleRef, onClose]);
 }
 
-/** Locks page scroll while open, and closes the menu if the viewport grows to desktop. */
+/** Locks page scroll while open, and closes the menu once the rail's links are on screen. */
 function useMenuLifecycle(open: boolean, onClose: (reason: CloseReason) => void) {
   useEffect(() => {
     if (!open) {
@@ -149,45 +69,71 @@ function useMenuLifecycle(open: boolean, onClose: (reason: CloseReason) => void)
     const root = document.documentElement;
     const previous = root.style.overflow;
     root.style.overflow = "hidden";
-    const desktop = window.matchMedia("(min-width: 768px)");
+    const wide = window.matchMedia("(min-width: 64rem)");
     const onResize = () => {
-      if (desktop.matches) {
+      if (wide.matches) {
         onClose("navigate");
       }
     };
-    desktop.addEventListener("change", onResize);
+    wide.addEventListener("change", onResize);
     return () => {
       root.style.overflow = previous;
-      desktop.removeEventListener("change", onResize);
+      wide.removeEventListener("change", onResize);
     };
   }, [open, onClose]);
 }
 
-export function MobileMenu({ open, onClose, toggleRef }: MobileMenuProps) {
+/**
+ * Below the lg breakpoint: a round menu button pinned to the top-right corner, opening a
+ * sheet that drops from the top with the section links.
+ */
+export function MobileMenu() {
+  const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
+  const current = useCurrentSection();
   const { pathname } = useLocation();
-  const lastPathname = useRef(pathname);
-  const navCurrent = useNavCurrent();
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    // A navigation the menu did not start (Back, a link on the page) also closes it.
+    setMenuPath(pathname);
+    setOpen(false);
+  }
 
-  useEffect(() => {
-    if (lastPathname.current === pathname) {
-      return;
+  const close = useCallback((reason: CloseReason) => {
+    setOpen(false);
+    if (reason === "dismiss") {
+      toggleRef.current?.focus();
     }
-    lastPathname.current = pathname;
-    onClose("navigate");
-  }, [pathname, onClose]);
+  }, []);
 
-  useMenuKeyboard(open, sheetRef, toggleRef, onClose);
-  useMenuLifecycle(open, onClose);
+  useMenuKeyboard(open, sheetRef, toggleRef, close);
+  useMenuLifecycle(open, close);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
+      <button
+        ref={toggleRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls="mobile-menu"
+        aria-label={open ? "Close menu" : "Open menu"}
+        onClick={() => (open ? close("dismiss") : setOpen(true))}
+        className={cx(
+          "fixed top-[max(0.75rem,env(safe-area-inset-top))] right-3 z-50 grid size-11 place-items-center rounded-full text-ink",
+          "transition-transform duration-100 active:scale-[0.97]",
+          !open && "bg-material-thin shadow-md ring-1 ring-material-edge backdrop-blur-thin",
+          !open && "backdrop-saturate-180 reduced-transparency:bg-surface-raised",
+          !open && "reduced-transparency:backdrop-filter-none",
+        )}
+      >
+        {open ? <CloseIcon /> : <MenuIcon />}
+      </button>
       <div
         aria-hidden="true"
-        onClick={() => onClose("dismiss")}
+        onClick={() => close("dismiss")}
         className={cx(
-          "fixed inset-x-0 bottom-0 z-30 bg-scrim transition-opacity duration-300 ease-sheet",
-          SHEET_TOP,
+          "fixed inset-0 z-30 bg-scrim transition-opacity duration-300 ease-sheet",
           open ? "opacity-100" : "pointer-events-none opacity-0",
         )}
       />
@@ -197,33 +143,24 @@ export function MobileMenu({ open, onClose, toggleRef }: MobileMenuProps) {
         inert={!open}
         data-open={open}
         className={cx(
-          "fixed inset-x-0 z-30 rounded-b-lg border-t border-material-edge px-4 pb-4 shadow-lg",
+          "sheet fixed inset-x-0 top-0 z-40 rounded-b-lg border-b border-material-edge px-5 pt-[calc(max(0.75rem,env(safe-area-inset-top))+3.5rem)] pb-6 shadow-lg",
           "bg-material-thick backdrop-blur-thick reduced-transparency:bg-surface reduced-transparency:backdrop-filter-none",
-          "sheet",
-          SHEET_TOP,
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-full opacity-0",
         )}
       >
-        <nav aria-label="Main">
+        <nav aria-label="Sections">
           <ul className="divide-y divide-separator">
-            {site.nav.map((item) => (
-              <li key={item.href}>
-                {"children" in item ? (
-                  <NavGroup item={item} onNavigate={() => onClose("navigate")} />
-                ) : (
-                  <Link
-                    to={item.href}
-                    viewTransition
-                    aria-current={navCurrent(item)}
-                    onClick={() => onClose("navigate")}
-                    className={cx(
-                      "flex min-h-12 items-center py-3 text-headline font-bold",
-                      navCurrent(item) ? "text-accent" : "text-ink",
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                )}
+            {site.nav.map((link) => (
+              <li key={link.section}>
+                <Link
+                  to={link.href}
+                  preventScrollReset={isOnePagePath(pathname)}
+                  aria-current={current === link.section ? "true" : undefined}
+                  onClick={() => close("navigate")}
+                  className="flex min-h-12 items-center py-3 text-headline font-bold text-ink aria-[current]:text-accent"
+                >
+                  {link.label}
+                </Link>
               </li>
             ))}
           </ul>
