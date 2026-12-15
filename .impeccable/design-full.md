@@ -86,43 +86,69 @@ spacing:
   "4": "16px"
   "6": "24px"
   "8": "32px"
+  "10": "40px"
   "12": "48px"
   "16": "64px"
   "24": "96px"
+  "28": "112px"
+  "36": "144px"
 components:
-  contact-link:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink-secondary}"
+  button-primary:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    typography: "{typography.callout}"
     rounded: "{rounded.full}"
-    size: "48px"
-  contact-link-hover:
-    backgroundColor: "{colors.surface-raised}"
-    textColor: "{colors.ink}"
-  stack-tile:
+    padding: "0 18px"
+    height: "44px"
+  button-quiet:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     typography: "{typography.callout}"
-    rounded: "{rounded.md}"
-    padding: "16px"
-  stack-tile-hover:
+    rounded: "{rounded.full}"
+    padding: "0 18px"
+    height: "44px"
+  button-quiet-hover:
     backgroundColor: "{colors.surface-raised}"
-  nav-bar:
-    backgroundColor: "{colors.material-thin}"
-    height: "64px"
-  nav-link:
+  icon-button:
+    textColor: "{colors.ink-secondary}"
+    rounded: "{rounded.full}"
+    size: "44px"
+  icon-button-hover:
+    backgroundColor: "{colors.fill}"
+    textColor: "{colors.ink}"
+  rail-link:
     textColor: "{colors.ink-secondary}"
     typography: "{typography.label}"
-    rounded: "{rounded.sm}"
-    padding: "0 12px"
     height: "44px"
-  nav-link-hover:
+  rail-link-hover:
     textColor: "{colors.ink}"
-  nav-link-active:
+  rail-link-current:
     textColor: "{colors.accent}"
+  menu-button:
+    backgroundColor: "{colors.material-thin}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    size: "44px"
   mobile-sheet:
     backgroundColor: "{colors.material-thick}"
     rounded: "{rounded.lg}"
-    padding: "0 16px 16px"
+    padding: "68px 20px 24px"
+  sheet-link:
+    textColor: "{colors.ink}"
+    typography: "{typography.headline}"
+    height: "48px"
+  sheet-link-current:
+    textColor: "{colors.accent}"
+  row-link:
+    textColor: "{colors.ink}"
+    typography: "{typography.headline}"
+    padding: "16px 0"
+  row-link-hover:
+    textColor: "{colors.accent}"
+  stack-cell:
+    textColor: "{colors.ink}"
+    typography: "{typography.callout}"
+    height: "64px"
   text-link:
     textColor: "{colors.accent}"
     typography: "{typography.headline}"
@@ -136,45 +162,46 @@ components:
 
 One quiet sphere on a deep night field, and a sentence typing over it. The system is Apple-precise and dark only: clarity, deference, depth. Chrome steps back so the content leads; space and hierarchy do the work that decoration would do elsewhere. The one moment of spectacle, the wireframe globe, moves only when the visitor scrolls, and stands still for anyone who asks for less motion.
 
-Density is low and the measure is short. Pages are a single column of sections separated by space rather than rules, with content grouped onto slightly lighter surfaces. Depth is tonal first: a higher layer is a lighter layer, and shadow arrives only when something lifts or floats. Translucent, blurred material is reserved for the floating chrome (nav bar, mobile sheet) and never used on content.
+The site is an identity rail beside one scrolling page. From 1024px a sticky, full-height left column holds who he is and how to reach him (wordmark, greeting, typewriter, section links, Resume and Email, socials) over the globe, while the sections scroll in a capped column to its right; below 1024px the rail becomes the page's opening block. Density is low and the measure is short. Sections are separated by space; inside them, lists are hairline-ruled rows rather than cards. Depth is tonal first: a higher layer is a lighter layer, and shadow arrives only when something lifts or floats. Translucent, blurred material is reserved for the floating chrome (the mobile menu button and its sheet) and never used on content.
 
 The world deliberately refuses the Web3 portfolio defaults: no neon, no purple or blue gradients, no gradient text, no glassmorphism cards, no blobs, starfields, particles or 3D coins, no decorative emoji (the only emoji live in the copy itself: the contact intro and the footer credit).
 
 **Key Characteristics:**
 - Dark only; `color-scheme: dark`, no theme toggle.
 - Three tonal layers (bg, surface, surface-raised); lighter is higher.
-- One interactive colour (accent); one non-interactive emphasis colour (highlight), hero only.
-- System sans for everything people read; uppercase mono for small labels and nav; mono for code.
-- Hairline globe drawn in SVG, rotated by a CSS scroll timeline, no JavaScript and no 3D engine.
-- Motion is short and physical: 100ms press to 0.97, 200ms cross-fade page transitions, 300ms sheet on a decelerating curve.
+- One interactive colour (accent); one non-interactive emphasis colour (highlight), rail typewriter only.
+- An identity rail beside one page of sections; lists are hairline-ruled rows, not cards.
+- System sans for everything people read; uppercase mono for small labels and the rail's section links; mono for code.
+- Hairline globe drawn in SVG, turned by the page's scroll timeline, no JavaScript and no 3D engine.
+- Motion is short and physical: press to 0.97, a 300ms tick on the current section link, a 300ms sheet on a decelerating curve.
 
 ## Colors
 
 A cool, near-black navy palette with a single periwinkle accent, read entirely as light-on-dark.
 
 ### Primary
-- **Periwinkle Signal** (accent): the only interactive colour. Links, the skip link, focus rings, the current nav item, caret and accent-colour for native controls, text selection (at 35% mix). Never paragraph text.
-- **Night Ink on Signal** (on-accent): label colour on accent fills; same value as the page background.
+- **Periwinkle Signal** (accent): the only interactive colour. Text links, the Resume button fill, the current section link and its tick, outbound arrows at the end of ruled rows, row titles on hover, the skip link, focus rings, caret and accent-colour for native controls, text selection (at 35% mix), the globe's outline ring (at 30%). Never paragraph text.
+- **Night Ink on Signal** (on-accent): label colour on accent fills (the Resume button, the skip link, the video play badge); same value as the page background.
 
 ### Secondary
-- **Pale Starlight** (highlight): the typewriter's emphasised words and its caret. Non-interactive and used nowhere else.
-- **Deep Field Navy** (navy): large calm fields only: the globe's radial field (45% at centre fading to 0).
+- **Pale Starlight** (highlight): the rail typewriter's emphasised words and its caret. Non-interactive and used nowhere else.
+- **Deep Field Navy** (navy): large calm fields only: the globe's radial field (50% at centre fading to 0).
 
 ### Neutral
-- **Night Field** (bg): the page. Also the `theme-color` meta.
-- **Raised Night** (surface): grouped content: contact link buttons, stack tiles, project cards, timeline year markers and media frames, the resume frame, image placeholders.
-- **Lifted Night** (surface-raised): hovered or focused tiles.
-- **Primary Ink** (ink): headings and body text (14:1+ on bg).
-- **Secondary Ink** (ink-secondary): intros, metadata, inactive nav links, icons at rest (6.2:1+).
-- **Tertiary Ink** (ink-tertiary): list bullets, timeline node rings and the scroll-drawn timeline line, high-contrast-mode borders, scrollbar thumb. 3.2:1, so never body copy.
-- **Quiet Fill** (fill): round icon-button and "Read more" button hover.
-- **Hairline** (separator): 1px dividers between list rows (mobile menu, blog), the timeline spine, the rule above an opened project description, and the resume frame border.
-- **Globe Hairline** (globe-hairline): the globe's parallels and meridians. The one colour declared outside the `@theme` block, in the `.globe-line` rule; the globe's outline ring uses accent at 30%.
-- **Materials** (material-thin, material-thick, material-edge): the nav bar (thin) and mobile sheet (thick) backgrounds, and the sheet's top edge and the headshot's 1px ring (edge).
+- **Night Field** (bg): the page. Also the `theme-color` meta, and the backing of timeline media slides.
+- **Raised Night** (surface): the Email button, the timeline media frame, the headshot and resume-preview backings; the opaque sheet under reduced transparency.
+- **Lifted Night** (surface-raised): the hovered Email button; the opaque menu button under reduced transparency; the photo viewer's close button.
+- **Primary Ink** (ink): headings, row titles, stack names and the typewriter phrase (14:1+ on bg).
+- **Secondary Ink** (ink-secondary): reading text (About, section intros, timeline descriptions, skill items, summaries), the greeting, sub-headings, timeline years and months, inactive section links, icons at rest (6.2:1+).
+- **Tertiary Ink** (ink-tertiary): the rail link tick at rest, the scrollbar thumb, disabled carousel arrows, the pause button's high-contrast border. 3.2:1, so never body copy.
+- **Quiet Fill** (fill): hover behind icon buttons and "Read more"; carousel arrow backing.
+- **Hairline** (separator): the structure of the page. The rail's right edge (its bottom edge below 1024px), the rules above, between and below list rows (stack grid, skills, projects, posts, contact links, menu rows), the rule opening each timeline year, the rule above an opened project description and above the footer.
+- **Globe Hairline** (globe-hairline): the globe's parallels and meridians. The one colour declared outside the `@theme` block, in the `.globe-line` rule.
+- **Materials** (material-thin, material-thick, material-edge): the menu button (thin) and the mobile sheet (thick); edge is the 1px ring on the menu button, the sheet's bottom edge, and the quiet ring on the Email button, headshot, timeline media frame and resume preview.
 - **Scrim** (scrim): dims the page under the open mobile sheet.
 
 ### Named Rules
-**The One Signal Rule.** If it is periwinkle, it is interactive. If it is interactive, it is periwinkle or sits on a fill that becomes lighter on hover.
+**The One Signal Rule.** If it is periwinkle, it is interactive. If it is interactive, it is periwinkle, carries a periwinkle mark (an outbound arrow, the current tick) and turns periwinkle on hover, or sits on a fill that becomes lighter on hover.
 
 **The Lighter Is Higher Rule.** Elevation is expressed by moving one step up the bg, surface, surface-raised ladder before any shadow is added.
 
@@ -189,20 +216,20 @@ A cool, near-black navy palette with a single periwinkle accent, read entirely a
 **Character:** One native family carries the whole voice, tuned with optical sizing and tight negative tracking at title sizes; a small uppercase mono adds an engineer's precision at the margins without competing with the reading text.
 
 ### Hierarchy
-- **Title 1** (700, 2.5rem, 1.1): page titles (`h1`) and the hero typewriter on md and up (the typewriter sets its line at 600, its highlighted words at 700). The typewriter steps down to title-2 below 768px and caps at 20ch.
-- **Title 2** (600, 1.75rem, 1.18): section headings (`h2`).
-- **Title 3** (600, 1.3125rem, 1.3): group headings (`h3`, skill groups), project card titles, and timeline entry titles from 1024px (headline below). Also the size of the two-letter mono monograms in stack tiles that have no logo.
-- **Headline** (600, 1.0625rem, 1.4): emphasis at body size: text links, the desktop wordmark, mobile menu links (at 700 on material).
-- **Body** (400, 1.0625rem, 1.55): reading text. Measure capped at 54ch for About paragraphs, section intros and timeline descriptions, which sets about 68 characters per line in the system sans (inside the brief's 60–72).
-- **Callout** (400, 0.9375rem, 1.5): the skip link (at 600), stack tile labels and project card summaries.
-- **Footnote** (400, 0.8125rem, 1.4): resume details, footer and monogram letters; set in mono for the repository owner on project cards (a URL, so never uppercased).
-- **Label** (500, 0.75rem, 0.06em, uppercase mono): nav links (raised to 600 on the nav material), the hero greeting, the section scroll cues, timeline months and year markers (year at 700), and blog post metadata.
+- **Title 1** (700, 2.5rem, 1.1): page titles (`h1` on /projects, /blog and errors) and every one-page section heading (`h2`). The rail typewriter uses it from 640px to 1024px and from 1280px (at 600, its highlighted words at 700).
+- **Title 2** (600, 1.75rem, 1.18): the rail typewriter on phones, from 1024px to 1280px, and on short wide screens (height under 780px). Capped at 16ch.
+- **Title 3** (600, 1.3125rem, 1.3): project titles on /projects; timeline year numbers (ink-secondary, tabular figures).
+- **Headline** (600, 1.0625rem, 1.4): emphasis at body size: the wordmark, text links, ruled-row titles (projects, contact handles), sub-headings (ink-secondary), skill group titles, timeline entry titles, mobile sheet links (at 700 on material), "Download PDF".
+- **Body** (400, 1.0625rem, 1.55): reading text. About copy caps at 62ch; section intros and the 404 message at 54ch.
+- **Callout** (400, 0.9375rem, 1.5): the greeting, Resume and Email buttons and "Read more" (at 600), stack names, skill items, project summaries, contact network names, timeline descriptions (62ch), the skip link (600).
+- **Footnote** (400, 0.8125rem, 1.4): the footer and the resume's "Updated" date; set in mono for the repository owner on /projects (a URL, so never uppercased) and, at 600, for two-letter monograms of tools without a logo.
+- **Label** (500, 0.75rem, 0.06em, uppercase mono): the rail's section links (at 600), timeline months, blog metadata, the media carousel counter.
 - **Code** (400, 0.875rem, 1.55, mono): error detail.
 
 A `display` step (3.5rem, 700) exists in the theme but is unused.
 
 ### Named Rules
-**The Material Weight Rule.** Text sitting on translucent material is raised one weight step (nav labels 500 to 600, sheet links to 700).
+**The Material Weight Rule.** Text sitting on translucent material is raised one weight step: the sheet's headline links go from 600 to 700.
 
 **The Balanced Heading Rule.** Headings use `text-wrap: balance`; paragraphs and list items use `text-wrap: pretty`.
 
@@ -210,75 +237,81 @@ A `display` step (3.5rem, 700) exists in the theme but is unused.
 
 ## Layout
 
-A single centred column per page. Every page uses one 1080px frame, the same as the nav and footer, so page titles line up with the wordmark (`PageContainer`; Home's About uses the same width). Grids and lists use the full frame (project cards, blog rows, the timeline); reading text caps itself inside it and stays left-aligned: the resume block at 860px, section intros, descriptions and body copy at 54ch. Side gutters are 16px, 24px from 768px up; the footer honours the bottom safe-area inset and the nav the top inset.
+An identity rail beside one column of content. From 1024px the page is a two-column grid: the rail at `minmax(22.5rem, 36vw)`, then the content column. The rail is sticky at the top, one screen tall (`100svh`), padded 32px top and bottom and `clamp(2rem, 3.5vw, 3.5rem)` at the sides, with its blocks spread top to bottom (wordmark; greeting and typewriter; section links; buttons and socials) at least 32px apart, and a hairline on its right edge. The content column pads `clamp(2.5rem, 6vw, 7rem)` at the sides and 96px at the top; `main` and the footer both cap at 45rem (720px) and stay left-aligned.
 
-Spacing runs on a 4px base. Page tops pad 48px (64px at md), page bottoms 64px (96px at md); sections stack 64px apart (96px at md). A heading block sits 32px above its content. On Projects and Blog the page `h1` sits 32px (48px at md) above its one list. Grids use 8px to 16px gutters; list items step by 8px.
+Below 1024px everything is one column. On the one-page routes the rail is the opening block: at least `min(88svh, 720px)` tall, 20px side gutters, the safe-area inset (at least 20px) on top and 32px below, a hairline under it, and no section links (the menu button carries them). /projects and /blog leave it out so their list fills the screen. Content gutters are 20px (40px from 768px) and the content starts 64px down.
 
-Breakpoints: 640px (stack goes four-up; project cards go two-up), 768px (desktop nav replaces the sheet; blog metadata moves beside the title; About becomes a 280px photo column beside a 680px text column; resume shows an inline PDF frame instead of a preview image), 1024px (stack six-up; the timeline spine moves to the centre and entries alternate sides). Stack tiles are square; three-up on phones.
+Spacing runs on a 4px base. One-page sections stack 112px apart (144px at 1024px); a section heading sits 32px above its content; a sub-heading sits 40px below what precedes it and 16px above its list. The footer sits 112px (144px) below `main`, under a hairline, with 24px above its text and the bottom safe-area inset (at least 40px) below. Section jumps land 80px below the top (48px from 1024px).
 
-The hero fills `min(100svh − nav, 900px)` with a 560px floor, content centred, the globe sized `min(92vw, 760px)` behind it and the scroll cue pinned 24px (32px at md) from the bottom. The typewriter reserves the height of its longest phrase with invisible ghost lines stacked in the same grid cell, so nothing below it moves while it types. No horizontal scroll at 320px.
+Reading text caps itself: About and timeline descriptions at 62ch, section intros, blog titles and the 404 message at 54ch.
+
+Breakpoints: 640px (the stack grid goes from two to four columns; skills go two-up; timeline years move into a 4.5rem left column; contact rows show the network name), 768px (wider content gutters; the headshot grows from 104px to 132px; blog metadata moves beside the title), 1024px (the rail column and its section links replace the menu button), 1280px (the typewriter steps up to title-1). Screens under 780px tall tighten the rail's gaps to 20px and keep the typewriter at title-2; a window still too short for the rail lets it scroll on its own, the globe clipped behind it.
+
+The typewriter reserves the height of its longest phrase with invisible ghost lines stacked in the same grid cell, so nothing below it moves while it types. The rail clips the globe that bleeds past it, so nothing scrolls sideways.
 
 ## Elevation & Depth
 
-Tonal layering first, shadow second. Surfaces are flat at rest; a contact link button gains one tonal step and a medium shadow on hover, and the tonal step alone on keyboard focus. The nav gains its shadow only after the page scrolls 8px. Floating chrome is translucent material with a backdrop blur (thin 20px with 180% saturation for the nav, thick 40px for the sheet); under `prefers-reduced-transparency` both fall back to opaque bg or surface with no blur.
+Tonal layering first, shadow second. Content is flat: sections, rows and frames sit on the page with hairlines or a quiet material-edge ring, and the Email button gains one tonal step on hover. Two content objects carry shadow: the resume preview, a page of paper resting at the float shadow and rising to the sheet shadow on hover, and the badges over timeline media. Floating chrome is translucent material with a backdrop blur: the menu button on thin material (20px blur, 180% saturation) with the float shadow while the menu is closed (open, it drops its material and sits as a bare close mark on the sheet), the sheet on thick material (40px blur) with the sheet shadow. Under `prefers-reduced-transparency` the button falls back to opaque surface-raised and the sheet to surface, with no blur.
 
 ### Shadow Vocabulary
-- **Hairline lift** (`box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4)`): defined in the theme; reserved for small lifts.
-- **Float** (`box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35)`): hovered contact link buttons; the nav once scrolled.
-- **Sheet** (`box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5)`): the mobile menu sheet.
+- **Hairline lift** (`box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4)`): the expand badge over timeline photos.
+- **Float** (`box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35)`): the menu button; the resume preview at rest; the video play badge.
+- **Sheet** (`box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5)`): the mobile menu sheet; the resume preview on hover.
 
 ### Named Rules
-**The Chrome-Only Material Rule.** Translucent blurred material belongs to the nav bar and the mobile sheet. Never on content, and never one material stacked on another.
+**The Chrome-Only Material Rule.** Translucent blurred material belongs to the mobile menu button and its sheet. Never on content, and never one material stacked on another.
 
 ## Shapes
 
-Softly rounded rectangles on a four-step scale: 10px for nav hit areas; 16px for stack tiles, project cards, timeline media frames, the resume frame and preview; 24px for the headshot and the sheet's bottom corners; fully round for the pause button, the contact link buttons, timeline year markers and nodes. Borders are rare: a 1px separator around the resume frame, a 1px material-edge ring on the headshot and the sheet's top edge. Under `prefers-contrast: more`, buttons, tiles and project cards gain a 1px ink-tertiary border. Icons are 1.5px outline strokes on a 24-unit grid with round caps and joins, drawn at 16px or 20px in `currentColor`. The globe is the one recurring geometry: five tilted parallels, eight meridians, an accent outline ring.
+Softly rounded rectangles and pills on a four-step scale: 10px for the wordmark's hit area, the "Read more" button, the skip link and timeline media slides; 16px for the headshot, the timeline media frame and the resume preview; 24px for the sheet's bottom corners; fully round for the Resume and Email pills, the menu button, social icons, the pause button and media controls. The hairline is the main structural line: 1px separator rules on the rail's edge, around and between list rows, opening each timeline year and above the footer. A 1px material-edge ring quietly outlines the menu button, the Email button, the headshot, the timeline media frame and the resume preview; the sheet carries it on its bottom edge. Under `prefers-contrast: more` the pause button gains a 1px ink-tertiary border. Icons are 1.5px outline strokes on a 24-unit grid with round caps and joins, kept at 1.5px at every size, drawn at 16px or 20px in `currentColor`; brand marks are filled. The rail's section links carry the one drawn mark: a 1px tick, 20px long at rest and 48px when current. The globe is the one recurring geometry: five tilted parallels, eight meridians, an accent outline ring.
 
 ## Components
 
 ### Buttons
-The site has no call-to-action buttons: destinations are links and icon buttons, and the resume relies on the browser's own PDF viewer for download and full screen.
-- **Press:** controls scale to 0.97 within 100ms.
-- **Contact link (icon-only round):** 48px circle on surface with a 20px filled brand mark in ink-secondary (email uses a filled envelope drawn to the same weight). Hover lifts to surface-raised, ink and the float shadow; keyboard focus lifts to surface-raised with the accent ring. The name appears below in the label style on hover or keyboard focus and is the link's accessible name (plus "opens in new tab" for external links). External links open in a new tab; email is a `mailto:` link in the same tab. A single wrapping row with 16px gaps.
-- **Icon-only round (pause / play):** 44px circle, ink-secondary icon, fill and ink on hover.
-- **Back arrow (icon-only round):** the same 44px circle with a chevron-up, centred at the top of About and Timeline; links to the previous home section, with "Back to …" as its accessible name.
+Two pills in the rail, and round icon buttons. Download and contact are the only calls to action.
+- **Shape:** fully round pills, 44px tall, 18px side padding, callout at 600 with a 16px leading icon, 8px apart.
+- **Resume (primary):** accent fill, on-accent label, arrow-down icon; downloads the PDF (announced as a PDF download). Hover brightens the fill to 110%.
+- **Email (quiet):** surface fill with a material-edge ring, ink label, filled envelope; a `mailto:` link in the same tab. Hover lifts to surface-raised.
+- **Press:** controls scale to 0.97; the menu button within 100ms.
+- **Icon-only round (socials, pause / play):** 44px circle, no fill at rest, ink-secondary icon (20px brand marks for GitHub, LinkedIn and X); hover adds the quiet fill and ink. Social links open in a new tab and name the network and handle for screen readers. The row and the pause button sit 12px left so their icons align with the text above.
+- **Read more (/projects):** callout at 600, accent, 16px chevron that turns up when open, 44px tall, 10px radius, quiet fill on hover, press 0.97. Opens the project's markdown description below it in ink-secondary under a hairline, animating grid rows from 0fr to 1fr over 300ms on the sheet curve; the label becomes "Show less" and the panel is `inert` while closed.
 
-### Cards / Containers
-- **Project card (Portfolio, Projects):** surface fill, 16px radius, 24px padding; the title (title-3, `h3` under a section heading, `h2` on Projects) is an accent text link to the repository with a 20px outbound arrow inside it, underlined on hover and focus; a callout summary in ink-secondary 8px below; the repository owner as a GitHub path (host plus owner name) in mono footnote ink-secondary 16px below; then, only when the project has a description, a "Read more" button on its own row, its text aligned with the card text (callout at 600, accent, 16px chevron, 44px tall, fill on hover, press 0.97; its accessible name adds the project title). Pressing it opens the full markdown description below the button, in ink-secondary under a hairline, animating grid rows from 0fr to 1fr over 300ms on the sheet curve (instant under reduced motion); the label becomes "Show less" and the chevron turns up. The panel is `inert` while closed. Cards open independently and top-align in their row, so an open card does not stretch its neighbour. One column on phones, two from 640px, 16px gaps. Cards carry no index numbers.
-- **Stack tile (Tech):** square, surface fill, 16px radius, logo (32px) over a callout label; logo goes from ink-secondary to ink on hover. Tools without a logo show a bare two-letter mono monogram at title-3.
-- **Shadow Strategy:** see Elevation & Depth.
+### Ruled Rows
+Lists are rows between hairlines, with a rule above the first and below each row. No surface fill, no radius.
+- **Project row (Portfolio):** the whole row links to the repository in a new tab: headline title in ink over a callout summary in ink-secondary, 16px vertical padding, an accent outbound arrow at the right. Hover turns the title accent and nudges the arrow 2px up and right.
+- **Project row (/projects):** 24px vertical padding; title-3 accent text link with a 20px outbound arrow, callout summary 8px below, the repository owner as a GitHub path in mono footnote 16px below, then "Read more" when the project has a description.
+- **Blog row:** 20px vertical padding; the title is an external text link capped at 54ch; the year and reading time (`2021 · 19 min read`) sit in the label style, ink-secondary, right-aligned on its baseline from 768px and 4px under the title below.
+- **Contact row:** at least 52px tall on a three-column grid (7rem, the rest, 44px): the brand mark at 18px and network name in callout ink-secondary (name hidden below 640px), the handle in headline ink turning accent on hover, an accent outbound arrow. Email stays in the same tab.
+- **Stack grid (Tech):** a ruled grid of cells, two columns (four from 640px), each at least 64px tall: a 22px logo in ink-secondary and the name in callout ink. Tools without a logo show a two-letter mono monogram.
+- **Skills (Tech):** two ruled lists side by side from 640px: a headline group title over a hairline, then callout items in ink-secondary, 10px top and bottom.
+- **Show all:** each Portfolio list ends in a "Show all projects" or "Show all posts" link 8px below it: headline, accent, 16px outbound arrow, 44px tall, underlined on hover and focus; it opens /projects or /blog in a new tab.
 
 ### Navigation
-- **Bar:** sticky, 56px tall (64px at md), thin material with blur; the full name as a headline wordmark on the left links home; four label-style links on the right with 44px hit areas. Inactive links are ink-secondary, hover ink, current page accent (Portfolio also stays accent on /projects and /blog, marked `aria-current="true"`).
-- **Mobile sheet:** below 768px a 44px menu toggle opens a full-width thick-material sheet that slides down from under the bar, over a scrim. Rows are headline links at 700, 48px tall, separated by hairlines. Focus is trapped between toggle and sheet; Escape and the scrim close it. The `.sheet` class owns the visibility timing: visible at once when opening so the first link can take focus, hidden only after the 300ms slide when closing.
-- **Page transitions:** 200ms ease-out cross-fade; the nav is excluded so it stays still.
+- **Rail section links (from 1024px):** five links (About me, Tech, Timeline, Portfolio, Contact) in the label style at 600, ink-secondary, each at least 44px tall, led by a 1px ink-tertiary tick 20px long with 14px after it. Hover turns the text ink. The current section (`aria-current`) turns the text accent and the tick grows to 48px in accent over 300ms ease-out. A scroll-spy marks the section crossing the middle of the screen; a link scrolls to its section (smoothly unless motion is reduced) and moves focus to it.
+- **Wordmark:** the full name in headline at the top of the rail, a 44px-tall link home.
+- **Menu button (below 1024px):** a 44px round toggle fixed to the top-right corner (12px in, below the safe-area inset), ink icon on thin material with a material-edge ring and the float shadow; it swaps between menu and close icons and presses to 0.97 in 100ms.
+- **Mobile sheet:** a full-width thick-material sheet that drops from the top of the screen over a scrim, with 24px bottom corners, a material-edge bottom edge and the sheet shadow; its top padding clears the menu button. It holds only the section links: headline at 700 in ink, 48px rows divided by hairlines, the current section in accent. Focus is trapped between the toggle and the sheet; Escape and the scrim close it and return focus to the toggle; a link, a navigation or widening past 1024px also closes it. Page scroll is locked while it is open. The `.sheet` class owns the visibility timing: visible at once when opening so the first link can take focus, hidden only after the 300ms slide when closing.
 
 ### Links
 - **Text link:** accent, headline weight, underline (1px, 0.2em offset) on hover and keyboard focus. External links add a 16px outbound arrow, open in a new tab and announce it to screen readers.
-- **Bulleted list (Tech skills):** disc markers in ink-tertiary, 8px between items.
-- **Blog rows:** posts as rows divided by hairlines, with a hairline above the first and below the last, 20px vertical padding. The title is an external text link capped at 54ch; the year and reading time (`2021 · 19 min read`) sit in the label style, ink-secondary, right-aligned on its baseline from 768px and 4px under the title below.
 
-### Hero Typewriter (signature)
-The `h1`: an ink-secondary subject ("Preston") followed by a phrase in ink with highlight-coloured bold emphasis, and a 2px highlight caret that blinks while holding or paused. Types at 45ms per character, holds 2.2s, deletes at 25ms, waits 300ms; stops when the hero is off-screen. Screen readers get one static sentence. The animation ignores `prefers-reduced-motion`; the pause control is the opt-out.
+### Identity Rail (signature)
+A sticky, full-height left column from 1024px, a hairline on its right; below 1024px the opening block of the one-page routes. Top to bottom: the wordmark; the greeting in callout ink-secondary above the typewriter (16px apart); the section links; the Resume and Email buttons above the social icons (16px apart). The globe sits behind it all on its own layer.
+
+### Rail Typewriter (signature)
+The page title (`h1` on the one-page routes, a paragraph on /projects and /blog): an ink-secondary subject ("Preston") followed by a phrase in ink with highlight-coloured bold emphasis (such as "Web3"), and a 2px highlight caret that blinks while holding or paused. Types at 45ms per character, holds 2.2s, deletes at 25ms, waits 300ms; stops when the rail is off-screen. Screen readers get one static sentence. A 44px pause button sits 12px below it and is the opt-out; the animation does not read `prefers-reduced-motion`.
 
 ### Scroll Globe (signature)
-An SVG wireframe globe at 50% opacity over a navy radial field. A registered `--spin` angle, driven by the hero's `view()` timeline, squashes each meridian by the cosine of its angle, so the sphere turns, rises 12%, grows to 108% and fades to 15% only as the hero scrolls away. No JavaScript. Without timeline support, or under reduced motion or reduced transparency, it stays still.
+An SVG wireframe globe over a navy radial field, behind the rail at 80% opacity. Below 1024px it is 35rem wide, low on the right of the opening block; from 1024px it is 47.5rem wide, bleeding off the rail's left edge and centred on its height. A registered `--spin` angle squashes each meridian by the cosine of its angle; `animation-timeline: scroll(root)` drives it from 30deg to 750deg across the whole page, so the sphere turns two full times only while the page scrolls. No JavaScript. Without scroll-timeline support, or under reduced motion, it stays still at 30deg.
 
-### Section Scroll (Home)
-Hero, About and Timeline are linked in order. A label-style scroll cue with a 16px chevron ends each section: Hero → About me, About → Timeline, Timeline → Top (back to Hero). A back arrow opens About and Timeline. Cues are plain fragment links, so they work without JavaScript and update the URL hash. The three sections carry `data-snap`: while one is on the page, the root scroller gets `scroll-snap-type: y proximity` (the footer snaps to the end so it stays reachable) and smooth scrolling. Sections taller than the screen scroll freely; under reduced motion cue jumps are instant. Other routes keep instant scrolling.
+### Section
+Each one-page section is a bare `h2` at title-1 with its content 32px below; About sets the 104px (132px at 768px) headshot beside the heading, bottom-aligned, 24px apart. No eyebrow label or section number above it; the owner removed them as redundant on 2026-12-02, so do not add them to new surfaces. Sub-headings ("Skills", "Projects", "Social links") are `h3` in headline ink-secondary.
 
-### Timeline (Home)
-Every entry is shown in full; nothing opens or closes. Items, newest first, are grouped by year under a year marker: a label-style year at 700 in ink on a surface pill with a material-edge ring. Each entry has a 10px node on a 1px separator spine (bg fill, 1.5px ink-tertiary ring, not accent: nothing on the spine is interactive), the month in the label style (ink-secondary, a `<time>` with the year and month), the title (headline, title-3 from 1024px), the description in ink-secondary at 54ch, an external "Learn more" text link (its accessible name adds the entry title), and the media carousel in a surface frame (12px padding, 16px radius, material-edge ring). An empty description, URL or media list hides that part. Entries are 40px apart (64px from 1024px), year groups 56px apart (80px), with 32px (56px) between a year marker and its first entry. The spine's ends fade over 40px.
+### Timeline
+Every entry is shown in full; nothing opens or closes. Items, newest first, are grouped by year: each year opens with a hairline and 24px of space, its number in title-3 ink-secondary. From 640px the year sits in a 4.5rem left column and stays in view (sticky, 32px from the top) while its entries scroll past; on phones it heads its entries. Each entry has the month in the label style (ink-secondary, a `<time>` with the year and month), the title (headline), the description in callout ink-secondary at 62ch, an external "Learn more" text link (its accessible name adds the entry title), and the media carousel in a surface frame (8px padding, 16px radius, material-edge ring, at most 28rem wide). An empty description, URL or media list hides that part. Entries are 32px apart; year groups 40px apart. Nothing on the timeline moves with scroll.
 
-Below 1024px the spine runs 8px from the left edge with entries 36px to its right and the year marker at the left edge over the spine. From 1024px the spine runs down the centre of a three-column grid (`1fr 4rem 1fr`); entries alternate sides by their position in the whole list (first on the left), the date, title and link aligned toward the spine (descriptions stay left-aligned, pushed against the spine), and an entry's media sits in the opposite column on the same row. Year markers are centred on the spine.
-
-**Scroll-drawn progress (the section's one motion):** where scroll timelines are supported and motion is welcome, an ink-tertiary line over the spine draws down to the middle of the screen as the section scrolls (`view-timeline: --timeline`, `animation-range: cover 50vh cover calc(100% - 50vh)`), and each node fills ink-secondary as it crosses the middle. Scrolling back reverses both. Without support, or under reduced motion, the spine and hollow nodes stay still.
-
-### Portfolio Previews
-Portfolio's Projects and Blog sections show at most four items each (two full rows of project cards). A list with more ends in a "Show all" internal text link (headline, accent, 16px chevron-right, 44px tall, 16px below the list) to `/projects` or `/blog`; its accessible name adds the list ("Show all projects", "Show all posts"). Those pages show every item in the same form, under a page header with the section's name.
-
-### Section Heading
-A bare title: title-1 for a page `h1`, title-2 for a section `h2`. No eyebrow label or section number above it; the owner removed them as redundant on 2026-12-02, so do not add them to new surfaces.
+### Resume Preview (Contact)
+The resume's first page at full width, 16px radius, on surface with a material-edge ring and the float shadow (the sheet shadow on hover); the whole block downloads the PDF and presses to 0.99 in 100ms. Below it, 16px down, the "Updated" date in footnote ink-secondary on the left and "Download PDF" (headline, accent, arrow-down, underlined on hover) on the right.
 
 ## Do's and Don'ts
 
@@ -287,12 +320,12 @@ A bare title: title-1 for a page `h1`, title-2 for a section `h2`. No eyebrow la
 - **Do** express elevation by tone first: bg, then surface, then surface-raised on hover.
 - **Do** give every interactive target at least 44 by 44px.
 - **Do** press interactive surfaces to 0.97 within 100ms.
-- **Do** divide menu rows with a 1px separator and separate sections with space (64px, 96px at md), never rules.
+- **Do** divide list rows with a 1px separator and separate sections with space (112px, 144px from 1024px).
 - **Do** provide a still, opaque and higher-contrast fallback for every motion, material and quiet border (`prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast: more`).
 - **Do** reserve space for anything that animates in place, as the typewriter does with its ghost lines.
 
 ### Don't:
-- **Don't** use accent for paragraph text, or highlight anywhere outside the hero typewriter.
+- **Don't** use accent for paragraph text, or highlight anywhere outside the rail typewriter.
 - **Don't** use navy for text or thin lines.
 - **Don't** put translucent material on content or stack one material on another.
 - **Don't** use ink-tertiary for body copy.

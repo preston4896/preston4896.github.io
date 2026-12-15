@@ -5,7 +5,7 @@ const year = new Date().getFullYear();
 
 export function Footer() {
   return (
-    <footer className="mx-auto max-w-[1080px] px-4 pt-12 pb-[max(3rem,env(safe-area-inset-bottom))] md:px-6">
+    <footer className="mt-28 max-w-[45rem] border-t border-separator pt-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] lg:mt-36">
       <p className="text-footnote text-ink-secondary">
         © <span suppressHydrationWarning>{year}</span> · {site.footer.credit}
       </p>

@@ -1,5 +1,5 @@
 import { PageContainer } from "~/components/PageContainer";
-import { ProjectGrid } from "~/components/ProjectGrid";
+import { ProjectList } from "~/components/ProjectList";
 import { SectionHeading } from "~/components/SectionHeading";
 import { site } from "~/content/site";
 import { pageMeta } from "~/lib/meta";
@@ -21,7 +21,7 @@ export default function Projects({ loaderData }: Route.ComponentProps) {
         title={site.portfolioPage.projects.heading}
         className="mb-8 md:mb-12"
       />
-      <ProjectGrid projects={loaderData.projects} headingLevel="h2" />
+      <ProjectList projects={loaderData.projects} headingLevel="h2" />
     </PageContainer>
   );
 }

@@ -1,9 +1,10 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from "react-router";
 import { Footer } from "~/components/Footer";
-import { NavBar } from "~/components/NavBar";
+import { MobileMenu } from "~/components/MobileMenu";
 import { NotFoundContent } from "~/components/NotFoundContent";
 import { PageContainer } from "~/components/PageContainer";
+import { Rail } from "~/components/Rail";
 import { site } from "~/content/site";
 import appCss from "~/app.css?url";
 // React Router's generated route types are only importable by relative path.
@@ -33,11 +34,16 @@ export function Layout({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
-        <NavBar />
-        <main id="main" tabIndex={-1}>
-          {children}
-        </main>
-        <Footer />
+        <MobileMenu />
+        <div className="lg:grid lg:grid-cols-[minmax(22.5rem,36vw)_minmax(0,1fr)]">
+          <Rail />
+          <div className="min-w-0 px-5 pt-16 md:px-10 lg:px-[clamp(2.5rem,6vw,7rem)] lg:pt-24">
+            <main id="main" tabIndex={-1} className="max-w-[45rem]">
+              {children}
+            </main>
+            <Footer />
+          </div>
+        </div>
         <ScrollRestoration />
         <Scripts />
       </body>

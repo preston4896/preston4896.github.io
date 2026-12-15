@@ -43,26 +43,13 @@ export const site = {
     },
   },
 
-  // children: the item's submenu; its link stays current on any child page
+  // The one-page site's sections, in page order: each link opens the page scrolled to `section`.
   nav: [
-    {
-      label: "Home",
-      href: "/",
-      children: [
-        { label: "About me", href: "/#about" },
-        { label: "Timeline", href: "/#timeline" },
-      ],
-    },
-    { label: "Tech", href: "/tech" },
-    {
-      label: "Portfolio",
-      href: "/portfolio",
-      children: [
-        { label: "Projects", href: "/projects" },
-        { label: "Blog", href: "/blog" },
-      ],
-    },
-    { label: "Contact", href: "/contact" },
+    { label: "About me", href: "/", section: "about" },
+    { label: "Tech", href: "/tech", section: "tech" },
+    { label: "Timeline", href: "/#timeline", section: "timeline" },
+    { label: "Portfolio", href: "/portfolio", section: "portfolio" },
+    { label: "Contact", href: "/contact", section: "contact" },
   ],
 
   hero: {

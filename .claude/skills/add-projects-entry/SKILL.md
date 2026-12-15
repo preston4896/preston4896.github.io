@@ -33,7 +33,7 @@ an answer (in the arguments or earlier in the chat), skip that question.
 
 `order` sets the position on both pages, lowest first; every project needs a unique integer.
 Default to one more than the highest `order` in `app/content/projects/`, which puts the project
-last. Portfolio shows only the first four projects, so when the new one falls past fourth, say so
+last. Portfolio shows only the first five projects, so when the new one falls past fifth, say so
 in the draft and ask whether it should go higher. To move it higher, give it that `order` and add
 1 to every project at or below it, and show those changes too.
 

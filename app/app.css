@@ -199,10 +199,6 @@
   animation-timing-function: ease-out;
 }
 
-::view-transition-group(site-nav) {
-  animation: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),
@@ -224,31 +220,7 @@ html:has(dialog[open]) {
   overflow: hidden;
 }
 
-/* ---------- Home sections: soft snap and smooth cue scrolling ---------- */
-
-/* Scoped to pages that mark sections with data-snap (the home page), so other
-   routes and React Router's scroll restoration keep instant scrolling. */
-html:has([data-snap]) {
-  scroll-snap-type: y proximity;
-}
-
-[data-snap] {
-  scroll-snap-align: start;
-}
-
-/* Without an end snap point the footer below the last section could be pulled
-   back up to that section's start. */
-html:has([data-snap]) body > footer {
-  scroll-snap-align: end;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html:has([data-snap]) {
-    scroll-behavior: smooth;
-  }
-}
-
-/* ---------- Hero globe: scroll-linked rotation, no JavaScript ---------- */
+/* ---------- Rail globe: turns with the page scroll, no JavaScript ---------- */
 
 @property --spin {
   syntax: "<angle>";
@@ -258,7 +230,6 @@ html:has([data-snap]) body > footer {
 
 .globe {
   --spin: 30deg;
-  opacity: 0.5;
 }
 
 .globe-meridian {
@@ -273,93 +244,41 @@ html:has([data-snap]) body > footer {
   vector-effect: non-scaling-stroke;
 }
 
-.hero-timeline {
-  view-timeline: --hero block;
+/* Below lg the globe sits low on the right of the opening block; from lg it bleeds off the
+   rail's left edge, centred on its height. */
+.rail-globe {
+  width: 35rem;
+  right: -45%;
+  bottom: -30%;
+  opacity: 0.8;
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (prefers-reduced-transparency: no-preference) {
+@media (width >= 64rem) {
+  .rail-globe {
+    width: 47.5rem;
+    right: auto;
+    bottom: auto;
+    left: -52%;
+    top: 50%;
+    translate: 0 -46%;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
     .globe {
       animation: globe-turn linear both;
-      animation-timeline: --hero;
-      animation-range: exit 0% exit 100%;
+      animation-timeline: scroll(root);
     }
   }
 }
 
 @keyframes globe-turn {
   from {
-    --spin: 0deg;
-    transform: translateY(0) scale(1);
-    opacity: 0.6;
+    --spin: 30deg;
   }
   to {
-    --spin: 180deg;
-    transform: translateY(-12%) scale(1.08);
-    opacity: 0.15;
-  }
-}
-
-/* ---------- Home timeline: spine, scroll-drawn progress, nodes ---------- */
-
-/* The spine sits under the node centres: 8px from the left edge below lg, centred from lg.
-   Its ends fade out over 40px. */
-.timeline-spine {
-  position: absolute;
-  inset-block: 0;
-  left: 7.5px;
-  width: 1px;
-  mask-image: linear-gradient(transparent, black 2.5rem, black calc(100% - 2.5rem), transparent);
-}
-
-@media (width >= 64rem) {
-  .timeline-spine {
-    left: calc(50% - 0.5px);
-  }
-}
-
-.timeline-progress {
-  display: none;
-}
-
-.timeline {
-  view-timeline: --timeline block;
-}
-
-/* Scroll draws a brighter line down the spine to the middle of the screen, and each node
-   fills as the line reaches it. Without support, or under reduced motion, the spine and
-   hollow nodes stay still. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .timeline-progress {
-      display: block;
-      transform-origin: top;
-      animation: timeline-draw linear both;
-      animation-timeline: --timeline;
-      animation-range: cover 50vh cover calc(100% - 50vh);
-    }
-
-    .timeline-node {
-      animation: timeline-node-lit linear both;
-      animation-timeline: view();
-      animation-range: cover calc(50vh - 1px) cover 50vh;
-    }
-  }
-}
-
-@keyframes timeline-draw {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-
-@keyframes timeline-node-lit {
-  to {
-    background-color: var(--color-ink-secondary);
-    border-color: var(--color-ink-secondary);
+    --spin: 750deg;
   }
 }
 
