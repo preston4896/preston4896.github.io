@@ -1,0 +1,1 @@
+import{w as t}from"./chunk-6KYCQHYJ-Cm1Pkm6I.js";import{p as o}from"./meta-CeVuFliG.js";import"./site-Dn_KRvat.js";const p=()=>o("contact"),e=t(function(){return null});export{e as default,p as meta};

@@ -1,0 +1,1 @@
+import{j as s}from"./jsx-runtime-u17CrQMm.js";import{c as i}from"./cx-2dOUpm6k.js";function c({children:e,className:t}){return s.jsx("div",{className:i("pb-8",t),children:e})}function x({title:e,as:t="h2",id:n,className:r}){return s.jsx(t,{id:n,className:i(t==="h1"?"text-title-1":"text-title-2",r),children:e})}export{c as P,x as S};
