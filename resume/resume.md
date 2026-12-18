@@ -15,6 +15,7 @@ Remote · Apr 2021 – Apr 2026
 - Primary contributor to Automata's onchain TEE attestation stack (Intel SGX/TDX, TPM, confidential VMs), live on 13 EVM mainnets including Ethereum, Base, Arbitrum and Optimism, plus 15 testnets.
 - Reduced DCAP quote verification gas cost from ~4–5M gas fully onchain to ~500k gas by shipping zkVM proof paths (RISC Zero, SP1, Pico) and integrating prover networks (Boundless, Succinct Prover Network, Brevis).
 - Shipped integrator tooling: Rust crates, Go SDK, CLI, WASM bindings and Foundry/npm packages, with READMEs, integration guides and release notes.
+- Spoke at Web3 conference events, i.e. ETHKL 2024, Threshold Summit @ Devcon 7 SEA and ETH Taipei 2025 on Intel DCAP Onchain Attestations
 
 ### TechHub Repair @ UC Davis Stores — Computer Repair Technician
 Davis, CA · May 2019 – Jun 2020
@@ -27,9 +28,9 @@ Davis, CA · May 2019 – Jun 2020
 
 - **[Automata DCAP Attestation](https://github.com/automata-network/automata-dcap-attestation)**: First-of-its-kind Solidity verifier for Intel DCAP quotes, with Rust and Go SDKs and a Solana proof of concept. Currently in production use by [Puffer Finance (UniFi)](https://unifi-docs.vercel.app/developers/concepts/tee-multi-prover#on-chain-proof-verification), [Jovay Network](https://ethbeat.org/layer2s/projects/jovay#contracts) and [Flashbots (Flashtestations)](https://github.com/flashbots/flashtestations/tree/main).
 - **[Automata On Chain PCCS](https://github.com/automata-network/automata-on-chain-pccs)**: Solidity implementation of Intel's Provisioning Certificate Caching Service, so users verify DCAP quotes without running their own PCCS infrastructure.
-- **[Automata SLSA Sigstore Verifier](https://github.com/automata-network/automata-slsa-sigstore-verifier)**: Rust verifier for Sigstore/SLSA build provenance (DSSE, Fulcio X.509, RFC 3161, Rekor), proven in RISC Zero, SP1 or Pico for on-chain use.
 - **[Automata TPM Attestation](https://github.com/automata-network/automata-tpm-attestation)**: Solidity verifiers for TPM quotes.
 - **[Proof of Machinehood](https://github.com/automata-network/proof-of-machinehood-contracts)**: Solidity implementation of WebAuthn device-attestation verification across platforms (Android, Windows TPM, YubiKey).
+- **[Automata Attestation Explorer](https://attestation.ata.network/)**: Streamed attestation contract events into Postgres via Shovel, decoded them with provided WASM bindings, and served the aggregated metrics shown on the explorer.
 
 ---
 
