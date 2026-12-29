@@ -195,7 +195,7 @@
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Emphasis at body size: wordmark, text links, ruled-row titles, sub-headings, timeline entry titles, mobile sheet links (700)."
+        "purpose": "Emphasis at body size: wordmark, text links, ruled-row titles, sub-headings, timeline entry titles, mobile sheet links."
       },
       "body": {
         "displayName": "Body",
@@ -203,15 +203,15 @@
       },
       "callout": {
         "displayName": "Callout",
-        "purpose": "Greeting, Resume and Email buttons (600), stack names, skill items, summaries, timeline descriptions, skip link."
+        "purpose": "Greeting, rail section links, Resume and Email buttons (500), stack names, skill items, summaries, timeline descriptions, skip link."
       },
       "footnote": {
         "displayName": "Footnote",
-        "purpose": "Footer, resume date; mono for the repository owner on /projects and for two-letter monograms."
+        "purpose": "Footer, resume date; mono for two-letter monograms."
       },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Uppercase mono: rail section links (600), timeline months, blog metadata, carousel counter."
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Mono: timeline months, blog metadata, repository owner, carousel counter."
       },
       "code": {
         "displayName": "Code",
@@ -220,41 +220,36 @@
     },
     "shadows": [
       {
-        "name": "sm",
-        "value": "0 1px 2px rgba(0, 0, 0, 0.4)",
-        "purpose": "Hairline lift: the expand badge over timeline photos."
-      },
-      {
         "name": "md",
         "value": "0 8px 24px rgba(0, 0, 0, 0.35)",
-        "purpose": "Float: the mobile menu button, the resume preview at rest, the video play badge."
+        "purpose": "Float: the mobile menu button."
       },
       {
         "name": "lg",
         "value": "0 24px 64px rgba(0, 0, 0, 0.5)",
-        "purpose": "Sheet: the mobile menu sheet; the resume preview on hover."
+        "purpose": "Sheet: the mobile menu sheet."
       }
     ],
     "motion": [
       {
         "name": "press",
-        "value": "scale(0.97); every press runs over 100ms, while hover colour changes stay at 200ms; the resume preview to 0.99 over 100ms",
+        "value": "scale(0.97); every press runs over 100ms, while hover colour changes run at 150ms; the resume preview to 0.99 over 100ms",
         "purpose": "Active state of every pressable control."
       },
       {
-        "name": "rail-tick",
-        "value": "300ms ease-out width 20px to 48px and background ink-tertiary to accent; text colour 200ms",
+        "name": "rail-marker",
+        "value": "150ms opacity of a 6px accent dot with a halo; text colour 150ms",
         "purpose": "The current rail section link."
       },
       {
         "name": "row-hover",
-        "value": "200ms colour to accent; Portfolio row arrow translates 2px up and right",
+        "value": "150ms colour to accent, title and arrow",
         "purpose": "Ruled row titles and handles on hover."
       },
       {
-        "name": "ease-sheet",
-        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
-        "purpose": "300ms mobile sheet drop and scrim fade (visibility flips at once on open, after 300ms on close); Read more panel and chevron."
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "The one curve, for every transition: 300ms mobile sheet drop and scrim fade (visibility flips at once on open, after 300ms on close); Read more panel and chevron."
       },
       {
         "name": "section-jump",
@@ -273,7 +268,7 @@
       },
       {
         "name": "typewriter",
-        "value": "type 45ms, hold 2200ms, delete 25ms, gap 300ms; caret blink 1s steps(1)",
+        "value": "type 45ms, hold 2150ms, delete 25ms, gap 300ms; caret blink 1s steps(1)",
         "purpose": "Rail typewriter cadence; stops when the rail is off-screen; the pause button is the opt-out."
       },
       {
@@ -310,33 +305,33 @@
       "name": "Resume Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Filled accent pill in the rail; downloads the resume PDF.",
+      "description": "Filled accent button in the rail; downloads the resume PDF.",
       "html": "<a class=\"ds-btn-primary\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M6 13l6 6 6-6\"/></svg>Resume</a>",
-      "css": ".ds-btn-primary { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 18px; border-radius: 9999px; background: var(--color-accent, #86b0f5); color: var(--color-on-accent, #070c17); font: 600 0.9375rem/1.5 -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; text-decoration: none; transition: filter 200ms, transform 200ms; } .ds-btn-primary:hover { filter: brightness(1.1); } .ds-btn-primary:active { transform: scale(0.97); transition-duration: 100ms; } .ds-btn-primary:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; }"
+      "css": ".ds-btn-primary { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 16px; border-radius: 10px; background: var(--color-accent, #86b0f5); color: var(--color-on-accent, #070c17); font: 500 0.9375rem/1.5 -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; text-decoration: none; transition: filter 150ms, transform 150ms; } .ds-btn-primary:hover { filter: brightness(1.1); } .ds-btn-primary:active { transform: scale(0.97); transition-duration: 100ms; } .ds-btn-primary:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; }"
     },
     {
       "name": "Email Button",
       "kind": "button",
       "refersTo": "button-quiet",
-      "description": "Quiet surface pill beside Resume; a mailto: link.",
-      "html": "<a class=\"ds-btn-quiet\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.3-8-5.3z\"/></svg>Email</a>",
-      "css": ".ds-btn-quiet { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 18px; border-radius: 9999px; background: #0f1726; color: #f2f5fa; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); font: 600 0.9375rem/1.5 -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; text-decoration: none; transition: background-color 200ms, transform 200ms; } .ds-btn-quiet:hover { background: #172133; } .ds-btn-quiet:active { transform: scale(0.97); transition-duration: 100ms; } .ds-btn-quiet:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; }"
+      "description": "Quiet surface button beside Resume; a mailto: link.",
+      "html": "<a class=\"ds-btn-quiet\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3.5 7.5L12 13l8.5-5.5\"/></svg>Email</a>",
+      "css": ".ds-btn-quiet { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 16px; border-radius: 10px; background: #0f1726; color: #f2f5fa; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); font: 500 0.9375rem/1.5 -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; text-decoration: none; transition: background-color 150ms, transform 150ms; } .ds-btn-quiet:hover { background: #172133; } .ds-btn-quiet:active { transform: scale(0.97); transition-duration: 100ms; } .ds-btn-quiet:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; }"
     },
     {
       "name": "Social Icon",
       "kind": "button",
       "refersTo": "icon-button",
-      "description": "44px round icon link with a 20px brand mark; quiet fill on hover; opens in a new tab.",
+      "description": "44px icon link with a 20px brand mark; quiet fill on hover; opens in a new tab.",
       "html": "<a class=\"ds-icon-btn\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/></svg><span class=\"ds-sr\">GitHub (opens in new tab)</span></a>",
-      "css": ".ds-icon-btn { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 9999px; color: #a6b2c6; transition: background-color 200ms, color 200ms, transform 200ms; } .ds-icon-btn:hover { background: rgba(130, 155, 200, 0.16); color: #f2f5fa; } .ds-icon-btn:active { transform: scale(0.97); transition-duration: 100ms; } .ds-icon-btn:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; } .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }"
+      "css": ".ds-icon-btn { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 10px; color: #a6b2c6; transition: background-color 150ms, color 150ms, transform 150ms; } .ds-icon-btn:hover { background: rgba(130, 155, 200, 0.16); color: #f2f5fa; } .ds-icon-btn:active { transform: scale(0.97); transition-duration: 100ms; } .ds-icon-btn:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; } .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }"
     },
     {
       "name": "Rail Section Links",
       "kind": "nav",
       "refersTo": "rail-link",
-      "description": "Uppercase mono section links with a leading tick that grows from 20px to 48px and turns accent on the current section.",
-      "html": "<nav class=\"ds-rail-nav\"><a class=\"ds-rail-link\" href=\"#\"><span class=\"ds-tick\"></span>About me</a><a class=\"ds-rail-link\" href=\"#\" aria-current=\"true\"><span class=\"ds-tick\"></span>Tech</a><a class=\"ds-rail-link\" href=\"#\"><span class=\"ds-tick\"></span>Timeline</a></nav>",
-      "css": ".ds-rail-nav { display: flex; flex-direction: column; } .ds-rail-link { display: flex; min-height: 44px; align-items: center; gap: 14px; color: #a6b2c6; text-decoration: none; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.75rem; line-height: 1.33; letter-spacing: 0.06em; font-weight: 600; text-transform: uppercase; transition: color 200ms; } .ds-rail-link:hover { color: #f2f5fa; } .ds-rail-link[aria-current] { color: #86b0f5; } .ds-tick { height: 1px; width: 20px; background: #77849a; transition: width 300ms ease-out, background-color 300ms ease-out; } .ds-rail-link[aria-current] .ds-tick { width: 48px; background: #86b0f5; } .ds-rail-link:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; }"
+      "description": "Callout section links; the current one turns accent with a haloed dot, the globe's ring particle, in the margin.",
+      "html": "<nav class=\"ds-rail-nav\"><a class=\"ds-rail-link\" href=\"#\"><span class=\"ds-dot\"></span>About me</a><a class=\"ds-rail-link\" href=\"#\" aria-current=\"true\"><span class=\"ds-dot\"></span>Tech</a><a class=\"ds-rail-link\" href=\"#\"><span class=\"ds-dot\"></span>Timeline</a></nav>",
+      "css": ".ds-rail-nav { padding-left: 24px; display: flex; flex-direction: column; } .ds-rail-link { display: flex; min-height: 44px; align-items: center; position: relative; color: #a6b2c6; text-decoration: none; font: 400 0.9375rem/1.5rem -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; transition: color 150ms; } .ds-rail-link:hover { color: #f2f5fa; } .ds-rail-link[aria-current] { color: #86b0f5; } .ds-dot { position: absolute; left: -20px; width: 6px; height: 6px; border-radius: 9999px; background: #86b0f5; outline: 1px solid rgba(134, 176, 245, 0.3); outline-offset: 2px; opacity: 0; transition: opacity 150ms; } .ds-rail-link[aria-current] .ds-dot { opacity: 1; } .ds-rail-link:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; }"
     },
     {
       "name": "Mobile Menu",
@@ -344,15 +339,15 @@
       "refersTo": "mobile-sheet",
       "description": "44px round toggle on thin material, opening a thick-material sheet from the top that holds only the section links.",
       "html": "<div class=\"ds-menu\"><button class=\"ds-menu-btn\" type=\"button\" aria-expanded=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M4 8h16M4 16h16\"/></svg><span class=\"ds-sr\">Close menu</span></button><nav class=\"ds-sheet\"><a class=\"ds-sheet-link\" href=\"#\">About me</a><a class=\"ds-sheet-link\" href=\"#\" aria-current=\"true\">Tech</a><a class=\"ds-sheet-link\" href=\"#\">Contact</a></nav></div>",
-      "css": ".ds-menu { position: relative; width: 340px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; } .ds-menu-btn { position: absolute; top: 12px; right: 12px; z-index: 1; display: grid; width: 44px; height: 44px; place-items: center; border: 0; border-radius: 9999px; background: rgba(7, 12, 23, 0.68); color: #f2f5fa; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.35); backdrop-filter: blur(20px) saturate(1.8); cursor: pointer; transition: transform 100ms; } .ds-menu-btn:active { transform: scale(0.97); } .ds-menu-btn:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; } .ds-sheet { display: flex; flex-direction: column; padding: 68px 20px 24px; border-radius: 0 0 24px 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(15, 23, 38, 0.86); backdrop-filter: blur(40px); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5); } .ds-sheet-link { display: flex; min-height: 48px; align-items: center; padding: 12px 0; color: #f2f5fa; font-size: 1.0625rem; line-height: 1.4; font-weight: 700; text-decoration: none; } .ds-sheet-link + .ds-sheet-link { border-top: 1px solid rgba(160, 180, 215, 0.16); } .ds-sheet-link[aria-current] { color: #86b0f5; } .ds-sheet-link:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; } .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }"
+      "css": ".ds-menu { position: relative; width: 340px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; } .ds-menu-btn { position: absolute; top: 12px; right: 12px; z-index: 1; display: grid; width: 44px; height: 44px; place-items: center; border: 0; border-radius: 9999px; background: rgba(7, 12, 23, 0.68); color: #f2f5fa; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.35); backdrop-filter: blur(20px) saturate(1.8); cursor: pointer; transition: transform 100ms; } .ds-menu-btn:active { transform: scale(0.97); } .ds-menu-btn:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; } .ds-sheet { display: flex; flex-direction: column; padding: 68px 20px 24px; border-radius: 0 0 24px 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(15, 23, 38, 0.86); backdrop-filter: blur(40px); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5); } .ds-sheet-link { display: flex; min-height: 48px; align-items: center; padding: 12px 0; color: #f2f5fa; font-size: 1.0625rem; line-height: 1.5rem; font-weight: 500; text-decoration: none; } .ds-sheet-link + .ds-sheet-link { border-top: 1px solid rgba(160, 180, 215, 0.16); } .ds-sheet-link[aria-current] { color: #86b0f5; } .ds-sheet-link:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; } .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }"
     },
     {
       "name": "Project Row",
       "kind": "custom",
       "refersTo": "row-link",
-      "description": "Hairline-ruled row linking to a repository: headline title and callout summary, accent outbound arrow; the title turns accent on hover.",
+      "description": "Hairline-ruled row linking to a repository: headline title and callout summary, ink-tertiary outbound arrow; title and arrow turn accent on hover.",
       "html": "<ul class=\"ds-rows\"><li><a class=\"ds-row\" href=\"#\"><span><span class=\"ds-row-title\">Smart contract audit tool</span><span class=\"ds-row-sub\">Static checks for common Solidity pitfalls.</span></span><span class=\"ds-row-arrow\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17L17 7M9 7h8v8\"/></svg></span></a></li></ul>",
-      "css": ".ds-rows { width: 480px; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(160, 180, 215, 0.16); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; } .ds-row { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(160, 180, 215, 0.16); color: #f2f5fa; text-decoration: none; } .ds-row-title { display: block; font-size: 1.0625rem; line-height: 1.4; font-weight: 600; transition: color 200ms; } .ds-row-sub { display: block; margin-top: 2px; color: #a6b2c6; font-size: 0.9375rem; line-height: 1.5; } .ds-row-arrow { justify-self: end; color: #86b0f5; transition: transform 200ms; } .ds-row:hover .ds-row-title { color: #86b0f5; } .ds-row:hover .ds-row-arrow { transform: translate(2px, -2px); } .ds-row:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; }"
+      "css": ".ds-rows { width: 480px; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(160, 180, 215, 0.16); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; } .ds-row { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(160, 180, 215, 0.16); color: #f2f5fa; text-decoration: none; } .ds-row-title { display: block; font-size: 1.0625rem; line-height: 1.5rem; font-weight: 500; transition: color 150ms; } .ds-row-sub { display: block; margin-top: 4px; color: #a6b2c6; font-size: 0.9375rem; line-height: 1.5; } .ds-row-arrow { justify-self: end; color: #77849a; transition: color 150ms; } .ds-row:hover .ds-row-title { color: #86b0f5; } .ds-row:hover .ds-row-arrow { color: #86b0f5; } .ds-row:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; }"
     },
     {
       "name": "Stack Grid",
@@ -360,7 +355,7 @@
       "refersTo": "stack-cell",
       "description": "Hairline-ruled grid of logo and name; tools without a logo show a two-letter mono monogram.",
       "html": "<ul class=\"ds-stack\"><li><span class=\"ds-stack-logo\">So</span>Solidity</li><li><span class=\"ds-stack-logo\">Ru</span>Rust</li><li><span class=\"ds-stack-logo\">Fo</span>Foundry</li><li><span class=\"ds-stack-logo\">Gi</span>Git</li></ul>",
-      "css": ".ds-stack { display: grid; width: 480px; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(160, 180, 215, 0.16); color: #f2f5fa; font: 400 0.9375rem/1.5 -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; } .ds-stack li { display: flex; min-height: 64px; align-items: center; gap: 12px; padding-right: 8px; border-bottom: 1px solid rgba(160, 180, 215, 0.16); } .ds-stack-logo { display: grid; width: 22px; height: 22px; place-items: center; color: #a6b2c6; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.8125rem; line-height: 1; font-weight: 600; }"
+      "css": ".ds-stack { display: grid; width: 480px; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(160, 180, 215, 0.16); color: #f2f5fa; font: 400 0.9375rem/1.5 -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; } .ds-stack li { display: flex; min-height: 64px; align-items: center; gap: 12px; padding-right: 8px; border-bottom: 1px solid rgba(160, 180, 215, 0.16); } .ds-stack-logo { display: grid; width: 22px; height: 22px; place-items: center; color: #a6b2c6; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.8125rem; line-height: 1; font-weight: 500; }"
     },
     {
       "name": "Text Link",
@@ -368,31 +363,31 @@
       "refersTo": "text-link",
       "description": "Inline external link: accent headline with a 16px outbound arrow, underlined on hover and focus; opens in a new tab.",
       "html": "<p class=\"ds-p\"><a class=\"ds-link\" href=\"#\">Learn more<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17L17 7M9 7h8v8\"/></svg></a></p>",
-      "css": ".ds-p { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; } .ds-link { color: #86b0f5; font-size: 1.0625rem; line-height: 1.4; font-weight: 600; text-decoration: none; text-underline-offset: 0.2em; text-decoration-thickness: 1px; } .ds-link svg { margin-left: 4px; vertical-align: -0.15em; } .ds-link:hover, .ds-link:focus-visible { text-decoration: underline; } .ds-link:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; }"
+      "css": ".ds-p { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; } .ds-link { color: #86b0f5; font-size: 1.0625rem; line-height: 1.5rem; font-weight: 500; text-decoration: none; text-underline-offset: 0.2em; text-decoration-thickness: 1px; } .ds-link svg { margin-left: 4px; vertical-align: -0.15em; } .ds-link:hover, .ds-link:focus-visible { text-decoration: underline; } .ds-link:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; }"
     },
     {
       "name": "Rail Typewriter",
       "kind": "custom",
       "refersTo": "title-1",
-      "description": "Signature title in the rail: ink-secondary subject, ink phrase with bold highlight emphasis, 2px blinking highlight caret.",
+      "description": "Signature title in the rail: ink-secondary subject, ink phrase with highlight emphasis, 2px blinking highlight caret.",
       "html": "<h1 class=\"ds-type\"><span class=\"ds-type-subject\">Preston</span> #BUIDLs on <b class=\"ds-type-hl\">Web3</b><span class=\"ds-caret\"></span></h1>",
-      "css": ".ds-type { margin: 0; max-width: 16ch; color: #f2f5fa; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; font-size: 2.5rem; line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; text-wrap: balance; } .ds-type-subject { color: #a6b2c6; } .ds-type-hl { color: #c9dafb; font-weight: 700; } .ds-caret { display: inline-block; width: 2px; height: 1em; margin-inline-start: 0.06em; vertical-align: -0.12em; background: #c9dafb; animation: ds-blink 1s steps(1, end) infinite; } @keyframes ds-blink { 50% { opacity: 0; } } @media (prefers-reduced-motion: reduce) { .ds-caret { animation: none; } }"
+      "css": ".ds-type { margin: 0; max-width: 16ch; color: #f2f5fa; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; font-size: 2.5rem; line-height: 1.1; letter-spacing: -0.02em; font-weight: 500; text-wrap: balance; } .ds-type-subject { color: #a6b2c6; } .ds-type-hl { color: #c9dafb; font-weight: 500; } .ds-caret { display: inline-block; width: 2px; height: 1em; margin-inline-start: 0.06em; vertical-align: -0.12em; background: #c9dafb; animation: ds-blink 1s steps(1, end) infinite; } @keyframes ds-blink { 50% { opacity: 0; } } @media (prefers-reduced-motion: reduce) { .ds-caret { animation: none; } }"
     },
     {
       "name": "Blog Row",
       "kind": "custom",
       "refersTo": "text-link",
-      "description": "Post as a hairline-divided row: accent title link, year and reading time in the label style.",
+      "description": "Post as a hairline-ruled row: ink title that turns accent on hover, over its year and reading time in the meta style.",
       "html": "<div class=\"ds-blog-row\"><a class=\"ds-blog-title\" href=\"#\">Why wallets should explain themselves</a><span class=\"ds-blog-meta\">2021 · 19 min read</span></div>",
-      "css": ".ds-blog-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 20px 0; border-top: 1px solid rgba(160, 180, 215, 0.16); border-bottom: 1px solid rgba(160, 180, 215, 0.16); width: 480px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; } .ds-blog-title { max-width: 54ch; color: #86b0f5; font-size: 1.0625rem; line-height: 1.4; font-weight: 600; text-decoration: none; } .ds-blog-title:hover, .ds-blog-title:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; } .ds-blog-title:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; } .ds-blog-meta { color: #a6b2c6; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.75rem; line-height: 1.33; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }"
+      "css": ".ds-blog-row { display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1px solid rgba(160, 180, 215, 0.16); border-bottom: 1px solid rgba(160, 180, 215, 0.16); width: 480px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; } .ds-blog-title { max-width: 54ch; color: #f2f5fa; font-size: 1.0625rem; line-height: 1.5rem; font-weight: 500; text-decoration: none; } .ds-blog-title:hover { color: #86b0f5; } .ds-blog-title:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; } .ds-blog-meta { color: #a6b2c6; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.8125rem; line-height: 1.25rem; font-weight: 400; white-space: nowrap; }"
     },
     {
       "name": "Timeline Entry",
       "kind": "custom",
       "refersTo": "",
-      "description": "Year opening on a hairline with its number in title-3; entry with the month in the label style, headline title, callout description and a Learn more link; always open.",
+      "description": "Year opening on a hairline with its number in title-3; entry with the month in the meta style, headline title, callout description and a Learn more link; always open.",
       "html": "<div class=\"ds-tl\"><h3 class=\"ds-tl-year\">2024</h3><div><time class=\"ds-tl-month\">March</time><h4 class=\"ds-tl-title\">Spoke at a security meetup</h4><p class=\"ds-tl-desc\">Walked through a reentrancy post-mortem.</p><a class=\"ds-tl-link\" href=\"#\">Learn more</a></div></div>",
-      "css": ".ds-tl { display: grid; width: 480px; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 24px; padding-top: 24px; border-top: 1px solid rgba(160, 180, 215, 0.16); color: #f2f5fa; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; } .ds-tl-year { margin: 0; color: #a6b2c6; font-size: 1.3125rem; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; } .ds-tl-month { display: block; color: #a6b2c6; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.75rem; line-height: 1.33; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; } .ds-tl-title { margin: 6px 0 0; font-size: 1.0625rem; line-height: 1.4; font-weight: 600; } .ds-tl-desc { margin: 6px 0 0; max-width: 62ch; color: #a6b2c6; font-size: 0.9375rem; line-height: 1.5; } .ds-tl-link { display: inline-block; margin-top: 8px; color: #86b0f5; font-weight: 600; text-decoration: none; } .ds-tl-link:hover, .ds-tl-link:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; } .ds-tl-link:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; }"
+      "css": ".ds-tl { display: grid; width: 480px; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 24px; padding-top: 24px; border-top: 1px solid rgba(160, 180, 215, 0.16); color: #f2f5fa; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; } .ds-tl-year { margin: 0; color: #a6b2c6; font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; font-variant-numeric: tabular-nums; } .ds-tl-month { display: block; color: #a6b2c6; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.8125rem; line-height: 1.25rem; font-weight: 400; } .ds-tl-title { margin: 4px 0 0; font-size: 1.0625rem; line-height: 1.5rem; font-weight: 500; } .ds-tl-desc { margin: 4px 0 0; max-width: 62ch; color: #a6b2c6; font-size: 0.9375rem; line-height: 1.5; } .ds-tl-link { display: inline-block; margin-top: 8px; color: #86b0f5; font-weight: 500; text-decoration: none; } .ds-tl-link:hover, .ds-tl-link:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; } .ds-tl-link:focus-visible { outline: 2px solid #86b0f5; outline-offset: 2px; }"
     }
   ],
   "narrative": {
@@ -403,14 +398,14 @@
       "Three tonal layers (bg, surface, surface-raised); lighter is higher.",
       "One interactive colour (accent); one non-interactive emphasis colour (highlight), rail typewriter only.",
       "An identity rail beside one page of sections; lists are hairline-ruled rows, not cards.",
-      "System sans for everything people read; uppercase mono for small labels and the rail's section links; mono for code.",
+      "System sans for everything people read; a small sentence-case mono for figures and meta; mono for code.",
       "Hairline geodesic globe with two particle-carrying rings, drawn on a canvas; it turns with page scroll from 1024px and holds still on phones and under reduced motion.",
-      "Motion is short and physical: press to 0.97, a 300ms tick on the current section link, a 300ms sheet on a decelerating curve."
+      "Motion is short and physical: press to 0.97, 150ms colour changes, a 300ms sheet, all on one decelerating curve."
     ],
     "rules": [
       {
         "name": "The One Signal Rule",
-        "body": "If it is periwinkle, it is interactive. If it is interactive, it is periwinkle, carries a periwinkle mark (an outbound arrow, the current tick) and turns periwinkle on hover, or sits on a fill that becomes lighter on hover.",
+        "body": "If it is periwinkle, it is interactive. If it is interactive, it is periwinkle, turns periwinkle on hover (ruled rows, whose arrow rests in ink-tertiary), or sits on a fill that becomes lighter on hover.",
         "section": "colors"
       },
       {
@@ -424,8 +419,8 @@
         "section": "colors"
       },
       {
-        "name": "The Material Weight Rule",
-        "body": "Text sitting on translucent material is raised one weight step: the sheet's headline links go from 600 to 700.",
+        "name": "The Two Weights Rule",
+        "body": "400 for reading and 500 for titles, links and buttons. No 600 or 700.",
         "section": "typography"
       },
       {
@@ -435,7 +430,7 @@
       },
       {
         "name": "The Real Casing Rule",
-        "body": "Sentence case for headings and buttons; uppercase appears only in the label style; technology names keep their own casing.",
+        "body": "Sentence case everywhere, no uppercase labels; technology names keep their own casing.",
         "section": "typography"
       },
       {
@@ -449,7 +444,7 @@
       "**Do** express elevation by tone first: bg, then surface, then surface-raised on hover.",
       "**Do** give every interactive target at least 44 by 44px.",
       "**Do** press interactive surfaces to 0.97 within 100ms.",
-      "**Do** divide list rows with a 1px separator and separate sections with space (112px, 144px from 1024px).",
+      "**Do** divide list rows with a 1px separator and separate sections with space (96px, 128px from 1024px).",
       "**Do** provide a still, opaque and higher-contrast fallback for every motion, material and quiet border (`prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast: more`).",
       "**Do** reserve space for anything that animates in place, as the typewriter does with its ghost lines."
     ],

@@ -65,14 +65,14 @@ function TimelineEntry({ item }: { item: TimelineItem }) {
     <li>
       <time
         dateTime={`${item.year}-${MONTH_NUMBERS[item.month] ?? "01"}`}
-        className="type-label text-ink-secondary"
+        className="type-meta text-ink-secondary"
       >
         {item.month}
       </time>
-      <h4 className="mt-1.5 text-headline">{item.title}</h4>
+      <h4 className="mt-1 text-headline">{item.title}</h4>
       {item.html && (
         <div
-          className="markdown mt-1.5 max-w-[62ch] text-callout text-ink-secondary"
+          className="markdown mt-1 max-w-[62ch] text-callout text-ink-secondary"
           dangerouslySetInnerHTML={{ __html: item.html }}
         />
       )}

@@ -23,51 +23,51 @@ typography:
   title-1:
     fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, system-ui, Segoe UI, Roboto, sans-serif"
     fontSize: "2.5rem"
-    fontWeight: 700
-    lineHeight: 1.1
+    fontWeight: 500
+    lineHeight: "2.75rem"
     letterSpacing: "-0.02em"
   title-2:
     fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, system-ui, Segoe UI, Roboto, sans-serif"
     fontSize: "1.75rem"
-    fontWeight: 600
-    lineHeight: 1.18
-    letterSpacing: "-0.015em"
+    fontWeight: 500
+    lineHeight: "2rem"
+    letterSpacing: "-0.01em"
   title-3:
     fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, system-ui, Segoe UI, Roboto, sans-serif"
-    fontSize: "1.3125rem"
-    fontWeight: 600
-    lineHeight: 1.3
-    letterSpacing: "-0.01em"
+    fontSize: "1.25rem"
+    fontWeight: 500
+    lineHeight: "1.75rem"
+    letterSpacing: "0em"
   headline:
     fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, system-ui, Segoe UI, Roboto, sans-serif"
     fontSize: "1.0625rem"
-    fontWeight: 600
-    lineHeight: 1.4
-    letterSpacing: "-0.005em"
+    fontWeight: 500
+    lineHeight: "1.5rem"
+    letterSpacing: "0em"
   body:
     fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, system-ui, Segoe UI, Roboto, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: "1.75rem"
     letterSpacing: "0em"
   callout:
     fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, system-ui, Segoe UI, Roboto, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: "1.5rem"
     letterSpacing: "0em"
   footnote:
     fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, system-ui, Segoe UI, Roboto, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 400
-    lineHeight: 1.4
+    lineHeight: "1.25rem"
     letterSpacing: "0.005em"
-  label:
+  meta:
     fontFamily: "ui-monospace, SF Mono, SFMono-Regular, Menlo, Consolas, monospace"
-    fontSize: "0.75rem"
-    fontWeight: 500
-    lineHeight: 1.33
-    letterSpacing: "0.06em"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: "1.25rem"
+    letterSpacing: "0em"
   code:
     fontFamily: "ui-monospace, SF Mono, SFMono-Regular, Menlo, Consolas, monospace"
     fontSize: "0.875rem"
@@ -75,7 +75,7 @@ typography:
     lineHeight: 1.55
     letterSpacing: "0em"
 rounded:
-  xs: "6px"
+  xs: "8px"
   sm: "10px"
   md: "16px"
   lg: "24px"
@@ -90,35 +90,34 @@ spacing:
   "12": "48px"
   "16": "64px"
   "24": "96px"
-  "28": "112px"
-  "36": "144px"
+  "32": "128px"
 components:
   button-primary:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.on-accent}"
     typography: "{typography.callout}"
-    rounded: "{rounded.full}"
-    padding: "0 18px"
+    rounded: "{rounded.sm}"
+    padding: "0 16px"
     height: "44px"
   button-quiet:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     typography: "{typography.callout}"
-    rounded: "{rounded.full}"
-    padding: "0 18px"
+    rounded: "{rounded.sm}"
+    padding: "0 16px"
     height: "44px"
   button-quiet-hover:
     backgroundColor: "{colors.surface-raised}"
   icon-button:
     textColor: "{colors.ink-secondary}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.sm}"
     size: "44px"
   icon-button-hover:
     backgroundColor: "{colors.fill}"
     textColor: "{colors.ink}"
   rail-link:
     textColor: "{colors.ink-secondary}"
-    typography: "{typography.label}"
+    typography: "{typography.callout}"
     height: "44px"
   rail-link-hover:
     textColor: "{colors.ink}"
@@ -159,20 +158,19 @@ components:
 <!-- impeccable:design-map -->
 Name: Preston Ong
 Colors: primary: accent #86b0f5; secondary: navy #1c3768; neutral: bg #070c17; primary: on-accent #070c17; secondary: highlight #c9dafb; neutral: surface #0f1726 (+11 more in the sidecar)
-Fonts: -apple-system (title-1, title-2, title-3, headline, body, callout, footnote); ui-monospace (label, code)
-Spacing: 2 8px, 3 12px, 4 16px, 6 24px, 8 32px, 10 40px, 12 48px, 16 64px, 24 96px, 28 112px, 36 144px
-Radius: xs 6px, sm 10px, md 16px, lg 24px, full 9999px
+Fonts: -apple-system (title-1, title-2, title-3, headline, body, callout, footnote); ui-monospace (meta, code)
+Spacing: 2 8px, 3 12px, 4 16px, 6 24px, 8 32px, 10 40px, 12 48px, 16 64px, 24 96px, 32 128px
+Radius: xs 8px, sm 10px, md 16px, lg 24px, full 9999px
 North Star: "The Calm Orbit"
 Rules:
-- The One Signal Rule. If it is periwinkle, it is interactive.
+- The One Signal Rule. If it is periwinkle, it is interactive. Ruled rows rest in ink and turn periwinkle on hover.
 - The Lighter Is Higher Rule. Elevation is expressed by moving one step up the bg, surface, surface-raised ladder before any shadow is added.
 - The Calm Field Rule. Navy is a field, never a line or a letter: no navy text and no thin navy strokes on the dark page.
-- The Material Weight Rule. Text sitting on translucent material is raised one weight step: the sheet's headline links go from 600 to 700.
+- The Clear Globe Rule. Nothing sits on the globe and the globe sits behind nothing.
 - The Balanced Heading Rule. Headings use `text-wrap: balance`; paragraphs and list items use `text-wrap: pretty`.
-- The Real Casing Rule. Sentence case for headings and buttons; uppercase appears only in the label style; technology names keep their own casing.
+- The Real Casing Rule. Sentence case everywhere, no uppercase labels; technology names keep their own casing.
 - The Chrome-Only Material Rule. Translucent blurred material belongs to the mobile menu button and its sheet.
 Elevation:
-- Hairline lift: 0 1px 2px rgba(0, 0, 0, 0.4)
 - Float: 0 8px 24px rgba(0, 0, 0, 0.35)
 - Sheet: 0 24px 64px rgba(0, 0, 0, 0.5)
 Don't:

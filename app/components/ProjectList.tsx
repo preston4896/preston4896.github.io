@@ -46,22 +46,25 @@ function ProjectRow({ project, headingLevel: Heading }: ProjectRowProps) {
           href={project.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-accent hover:underline focus-visible:underline"
+          className="group transition-colors hover:text-accent"
         >
           {project.title}
-          <ArrowUpRightIcon size={20} className="ml-1 inline-block align-[-0.15em]" />
+          <ArrowUpRightIcon
+            size={16}
+            className="ml-2 inline-block align-[-0.1em] text-ink-tertiary transition-colors group-hover:text-accent"
+          />
           <span className="sr-only"> (opens in new tab)</span>
         </a>
       </Heading>
       <p className="mt-2 text-callout text-ink-secondary">{project.summary}</p>
 
-      <p className="mt-4 font-mono text-footnote text-ink-secondary">{repoOwner(project.url)}</p>
+      <p className="mt-2 type-meta text-ink-secondary">{repoOwner(project.url)}</p>
       {hasDescription && <ReadMore title={project.title} html={project.html} />}
     </li>
   );
 }
 
-/** The "Read more" toggle and the description panel it opens, animating its height. */
+/** The "Read more" toggle and the description panel it opens, which fades in as it rises. */
 function ReadMore({ title, html }: { title: string; html: string }) {
   const [open, setOpen] = useState(false);
   const panelId = `${useId()}-panel`;
@@ -73,31 +76,19 @@ function ReadMore({ title, html }: { title: string; html: string }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((current) => !current)}
-        className="mt-2 -ml-3 flex min-h-11 items-center gap-1.5 self-start rounded-sm px-3 text-callout font-semibold text-accent transition-[background-color,transform] duration-200 hover:bg-fill active:scale-[0.97] active:duration-100"
+        className="mt-2 -ml-3 flex min-h-11 items-center gap-2 self-start rounded-sm px-3 text-callout font-medium text-accent transition-[background-color,transform] hover:bg-fill active:scale-[0.97] active:duration-100"
       >
         {open ? "Show less" : "Read more"}
         <span className="sr-only"> about {title}</span>
-        <ChevronDownIcon
-          size={16}
-          className={cx("transition-transform duration-300 ease-sheet", open && "rotate-180")}
-        />
+        <ChevronDownIcon size={16} className={cx("transition-transform", open && "rotate-180")} />
       </button>
 
       <div
         id={panelId}
-        inert={!open}
-        className={cx(
-          "grid transition-[grid-template-rows,opacity] duration-300 ease-sheet",
-          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
-        )}
-      >
-        <div className="overflow-hidden">
-          <div
-            className="markdown mt-3 border-t border-separator pt-5 text-ink-secondary"
-            dangerouslySetInnerHTML={{ __html: html }}
-          />
-        </div>
-      </div>
+        hidden={!open}
+        className="markdown mt-3 border-t border-separator pt-5 text-ink-secondary transition-[opacity,translate] duration-300 starting:-translate-y-2 starting:opacity-0"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
     </>
   );
 }

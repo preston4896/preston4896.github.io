@@ -94,7 +94,7 @@ export default function OnePage({ loaderData }: Route.ComponentProps) {
   };
 
   return (
-    <div className="flex flex-col gap-28 lg:gap-36">
+    <div className="flex flex-col gap-24 lg:gap-32">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd }} />
       {site.nav.map((link) => (
         <Fragment key={link.section}>{sections[link.section]}</Fragment>

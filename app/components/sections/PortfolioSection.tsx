@@ -39,11 +39,9 @@ function ProjectRows({ projects }: { projects: readonly Project[] }) {
               <span className="block text-headline transition-colors group-hover:text-accent">
                 {project.title}
               </span>
-              <span className="mt-0.5 block text-callout text-ink-secondary">
-                {project.summary}
-              </span>
+              <span className="mt-1 block text-callout text-ink-secondary">{project.summary}</span>
             </span>
-            <span className="justify-self-end text-accent transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+            <span className="justify-self-end text-ink-tertiary transition-colors group-hover:text-accent">
               <ArrowUpRightIcon />
             </span>
             <span className="sr-only"> (opens in new tab)</span>

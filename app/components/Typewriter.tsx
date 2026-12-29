@@ -3,9 +3,9 @@ import { site } from "~/content/site";
 import { phraseLength, useTypewriter, type Segment } from "~/hooks/useTypewriter";
 import { PauseIcon, PlayIcon } from "~/icons/ui";
 
-const { subject, phrases, srText } = site.hero;
+const { greeting, subject, phrases, srText } = site.hero;
 
-const LINE = "col-start-1 row-start-1 font-semibold";
+const LINE = "col-start-1 row-start-1";
 
 function SegmentSpans({ phrase, typed }: { phrase: readonly Segment[]; typed: number }) {
   let remaining = typed;
@@ -16,7 +16,7 @@ function SegmentSpans({ phrase, typed }: { phrase: readonly Segment[]; typed: nu
       return null;
     }
     return (
-      <span key={i} className={segment.hl ? "font-bold text-highlight" : "text-ink"}>
+      <span key={i} className={segment.hl ? "text-highlight" : "text-ink"}>
         {shown}
       </span>
     );
@@ -48,8 +48,8 @@ type TypewriterProps = {
 };
 
 /**
- * The rail's title (`<h1>` on the one-page routes): a static sentence for assistive
- * tech plus the animated "Preston …" line (aria-hidden). Every phrase is also rendered
+ * The greeting with the pause button beside it, then the rail's title (`<h1>` on the
+ * one-page routes): a static sentence for assistive tech plus the animated "Preston …" line (aria-hidden). Every phrase is also rendered
  * invisibly in the same grid cell, so the line reserves the height of the longest
  * phrase at any width and nothing below it moves while it types.
  */
@@ -58,8 +58,19 @@ export function Typewriter({ target, as: Tag }: TypewriterProps) {
   const phrase = phrases[index] ?? phrases[0];
 
   return (
-    <div className="flex flex-col items-start gap-3">
-      <Tag className="max-w-[16ch] text-title-2 font-semibold sm:text-title-1 lg:text-title-2 xl:text-title-1 xl:[@media(max-height:780px)]:text-title-2">
+    <div className="flex flex-col items-start gap-1">
+      <div className="flex min-h-11 items-center">
+        <p className="text-callout text-ink-secondary">{greeting}</p>
+        <button
+          type="button"
+          onClick={togglePause}
+          className="grid size-11 place-items-center rounded-sm text-ink-secondary transition-colors hover:bg-fill hover:text-ink contrast-more:border contrast-more:border-ink-tertiary"
+        >
+          {userPaused ? <PlayIcon size={16} /> : <PauseIcon size={16} />}
+          <span className="sr-only">{userPaused ? "Play animation" : "Pause animation"}</span>
+        </button>
+      </div>
+      <Tag className="max-w-[16ch] text-title-2 sm:text-title-1 lg:text-title-2 xl:text-title-1 xl:[@media(max-height:780px)]:text-title-2">
         <span className="sr-only">{srText}</span>
         <span aria-hidden="true" className="grid">
           {phrases.map((p, i) => (
@@ -71,14 +82,6 @@ export function Typewriter({ target, as: Tag }: TypewriterProps) {
           </span>
         </span>
       </Tag>
-      <button
-        type="button"
-        onClick={togglePause}
-        className="-ml-3 grid size-11 place-items-center rounded-full text-ink-secondary transition-colors hover:bg-fill hover:text-ink contrast-more:border contrast-more:border-ink-tertiary"
-      >
-        {userPaused ? <PlayIcon /> : <PauseIcon />}
-        <span className="sr-only">{userPaused ? "Play animation" : "Pause animation"}</span>
-      </button>
     </div>
   );
 }

@@ -98,7 +98,7 @@ Focus moves to `<main>` after each client-side navigation (`useFocusMainOnNaviga
 
 ### Theme tokens
 
-`app/app.css` resets Tailwind's colours, radii, shadows, blurs, type scale and font families, then defines only the system's values in `@theme`: layered surfaces (`bg` → `surface` → `surface-raised`), ink tiers, one interactive `accent`, the typewriter-only `highlight`, `navy` for large fields, translucent materials, and a type scale from `title-1` to `label` where each size carries its own line height, tracking and weight. `type-label` and `type-code` are the two mono utilities. Media variants cover `prefers-reduced-motion`, `prefers-reduced-transparency` (custom variant: materials become solid) and `prefers-contrast: more` (tiles and controls gain a border).
+`app/app.css` resets Tailwind's colours, radii, shadows, blurs, type scale and font families, then defines only the system's values in `@theme`: layered surfaces (`bg` → `surface` → `surface-raised`), ink tiers, one interactive `accent`, the typewriter-only `highlight`, `navy` for large fields, translucent materials, and a type scale from `title-1` to `code` where each size carries its own line height, tracking and weight. `type-meta` and `type-code` are the two mono utilities. Media variants cover `prefers-reduced-motion`, `prefers-reduced-transparency` (custom variant: materials become solid) and `prefers-contrast: more` (tiles and controls gain a border).
 
 ### Typewriter (`app/hooks/useTypewriter.ts`, `app/components/Typewriter.tsx`)
 
@@ -112,10 +112,10 @@ Focus moves to `<main>` after each client-side navigation (`useFocusMainOnNaviga
 ### Scroll-driven globe (`app/components/Globe.tsx`, `app/app.css`)
 
 - A canvas draws a geodesic sphere (an icosahedron subdivided twice: 162 vertices, 480 edges) over a navy radial field, between the back and front halves of two tilted hairline rings. Each ring carries ink particles that travel along it as the globe turns.
-- Everything is depth-graded: the back is faint `globe-hairline`, the front fades towards ink, capped at 0.32 alpha on the sphere so the rail's links stay legible. No accent or typewriter highlight colour.
+- Everything is depth-graded: the back is faint `globe-hairline`, the front fades towards ink, capped at 0.32 alpha on the sphere. No accent or typewriter highlight colour.
 - From 1024px with no reduced-motion preference, page scroll sets a target angle (2.4π from top to bottom of the page). A `requestAnimationFrame` loop eases 11% of the gap per frame and stops once it arrives, so nothing redraws while the page is still; the turn settles faster on high-refresh screens.
 - Below 1024px, or under reduced motion, it is drawn once at rest and ignores scroll. A `ResizeObserver` redraws it at the canvas's size, with the device pixel ratio capped at 2.
-- `.rail-globe` centres it in the rail at every width, as wide as the rail up to 35rem, rings included, at 80% opacity.
+- It has its own space in the rail, with no text over it. From 1024px it sits right of the section links and `.rail-globe` sizes it from the window's height (220px to 23rem, rings included); below, it is centred between the typewriter and the buttons, up to 18rem wide.
 - The canvas is empty in the prerendered HTML and is drawn after hydration.
 
 ### Rail and one page (`app/components/Rail.tsx`, `app/routes/one-page.tsx`)

@@ -29,7 +29,7 @@ function LinkRows() {
               <span className="text-headline [overflow-wrap:anywhere] transition-colors group-hover:text-accent">
                 {link.label}
               </span>
-              <span className="justify-self-end text-accent">
+              <span className="justify-self-end text-ink-tertiary transition-colors group-hover:text-accent">
                 <ArrowUpRightIcon />
               </span>
               {external && <span className="sr-only"> (opens in new tab)</span>}
@@ -56,7 +56,7 @@ function ResumePreview() {
         height={resume.preview.height}
         loading="lazy"
         decoding="async"
-        className="h-auto w-full rounded-md bg-surface shadow-md ring-1 ring-material-edge transition-[box-shadow] duration-200 group-hover:shadow-lg"
+        className="h-auto w-full rounded-md bg-surface ring-1 ring-material-edge"
       />
       <span className="mt-4 flex items-center justify-between gap-4">
         <span className="text-footnote text-ink-secondary">Updated {resume.updated}</span>

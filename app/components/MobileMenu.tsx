@@ -133,7 +133,7 @@ export function MobileMenu() {
         aria-hidden="true"
         onClick={() => close("dismiss")}
         className={cx(
-          "fixed inset-0 z-30 bg-scrim transition-opacity duration-300 ease-sheet",
+          "fixed inset-0 z-30 bg-scrim transition-opacity duration-300 ease-out",
           open ? "opacity-100" : "pointer-events-none opacity-0",
         )}
       />
@@ -157,7 +157,7 @@ export function MobileMenu() {
                   preventScrollReset={isOnePagePath(pathname)}
                   aria-current={current === link.section ? "true" : undefined}
                   onClick={() => close("navigate")}
-                  className="flex min-h-12 items-center py-3 text-headline font-bold text-ink aria-[current]:text-accent"
+                  className="flex min-h-12 items-center py-3 text-headline text-ink aria-[current]:text-accent"
                 >
                   {link.label}
                 </Link>

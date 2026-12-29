@@ -12,7 +12,7 @@ function StackLogo({ item }: { item: StackItem }) {
   return (
     <span
       aria-hidden="true"
-      className="grid size-[22px] place-items-center font-mono text-footnote leading-none font-semibold"
+      className="grid size-[22px] place-items-center font-mono text-footnote leading-none font-medium"
     >
       {item.label.slice(0, 2)}
     </span>
@@ -47,7 +47,7 @@ export function TechSection() {
               {group.items.map((item) => (
                 <li
                   key={item}
-                  className="border-b border-separator py-2.5 text-callout text-ink-secondary"
+                  className="border-b border-separator py-2 text-callout text-ink-secondary"
                 >
                   {item}
                 </li>
