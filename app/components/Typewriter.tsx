@@ -43,13 +43,13 @@ function Line({
 type TypewriterProps = {
   /** Element whose visibility gates the animation. */
   target: RefObject<Element | null>;
-  /** `h1` on the one-page routes, where it is the page title; `p` on other pages. */
+  /** `h1` on the one-page site, where it is the page title; `p` on other pages. */
   as: "h1" | "p";
 };
 
 /**
  * The greeting with the pause button beside it, then the rail's title (`<h1>` on the
- * one-page routes): a static sentence for assistive tech plus the animated "Preston …" line (aria-hidden). Every phrase is also rendered
+ * one-page site): a static sentence for assistive tech plus the animated "Preston …" line (aria-hidden). Every phrase is also rendered
  * invisibly in the same grid cell, so the line reserves the height of the longest
  * phrase at any width and nothing below it moves while it types.
  */

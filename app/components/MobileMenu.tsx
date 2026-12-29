@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from "react"
 import { Link, useLocation } from "react-router";
 import { site } from "~/content/site";
 import { useCurrentSection } from "~/hooks/currentSection";
-import { isOnePagePath } from "~/lib/sections";
 import { CloseIcon, MenuIcon } from "~/icons/ui";
 import { cx } from "~/lib/cx";
 
@@ -154,7 +153,7 @@ export function MobileMenu() {
               <li key={link.section}>
                 <Link
                   to={link.href}
-                  preventScrollReset={isOnePagePath(pathname)}
+                  preventScrollReset={pathname === "/"}
                   aria-current={current === link.section ? "true" : undefined}
                   onClick={() => close("navigate")}
                   className="flex min-h-12 items-center py-3 text-headline text-ink aria-[current]:text-accent"

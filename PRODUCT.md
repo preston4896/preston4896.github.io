@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Pinned by the original build brief: React + TypeScript + Vite + Tailwind CSS v4 (`@tailwindcss/vite`, CSS-first `@theme`), React Router v7 framework mode with `ssr: false` and prerendered routes `/`, `/tech`, `/portfolio`, `/projects`, `/blog`, `/contact`. Runtime dependencies limited to `react`, `react-dom` and the React Router framework packages. System font stacks only. CSS-only animation plus one typewriter hook. Package manager: npm with exact-pinned versions; dev checks: oxlint, oxfmt, `tsc --noEmit`. Deploy: Vercel, must also work as static files on GitHub Pages (custom domain `prestonong.com` via `CNAME`).
+Pinned by the original build brief: React + TypeScript + Vite + Tailwind CSS v4 (`@tailwindcss/vite`, CSS-first `@theme`), React Router v7 framework mode with `ssr: false` and prerendered routes `/`, `/projects`, `/blog`. Runtime dependencies limited to `react`, `react-dom` and the React Router framework packages. System font stacks only. CSS-only animation plus one typewriter hook. Package manager: npm with exact-pinned versions; dev checks: oxlint, oxfmt, `tsc --noEmit`. Deploy: Vercel, must also work as static files on GitHub Pages (custom domain `prestonong.com` via `CNAME`).
 
 ## Users
 
@@ -31,7 +31,7 @@ Five years (2021–2026) as the primary contributor to Automata Network's onchai
 
 ## Capabilities and Constraints
 
-- One page beside a fixed identity rail (name, typewriter, section links, Resume, Email): About, Tech (stack, skills), Timeline, Portfolio (first five projects and posts) and Contact (links, then the resume preview). `/`, `/tech`, `/portfolio` and `/contact` each open it at their section with their own meta; full Projects and Blog lists open in a new tab; plus a Not found page.
+- One page beside a fixed identity rail (name, typewriter, section links, Resume, Email): About, Tech (stack, skills), Timeline, Portfolio (first five projects and posts) and Contact (links, then the resume preview). `/#<section>` opens it at that section; full Projects and Blog lists open in a new tab; plus a Not found page.
 - All user-facing copy lives in `app/content/`: the typed data file `site.ts` plus markdown files for the About text, timeline items and projects. Its content is final and must not be embellished.
 - Blog posts come from a swappable `PostSource` (static now, Medium RSS later) behind a one-line switch.
 - No contact form, analytics, cookie banner, theme toggle, UI kit, icon library or animation library.

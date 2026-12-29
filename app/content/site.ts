@@ -15,17 +15,6 @@ export const site = {
       description:
         "Preston Ong's personal website, portfolio and blog. Web3 developer based in Kuala Lumpur.",
     },
-    tech: {
-      path: "/tech",
-      title: "Tech — Preston Ong",
-      description:
-        "The languages, tools and security work behind Preston Ong's smart contract development.",
-    },
-    portfolio: {
-      path: "/portfolio",
-      title: "Portfolio — Preston Ong",
-      description: "Projects and blog posts by Preston Ong.",
-    },
     projects: {
       path: "/projects",
       title: "Projects — Preston Ong",
@@ -36,20 +25,15 @@ export const site = {
       title: "Blog — Preston Ong",
       description: "Every blog post by Preston Ong.",
     },
-    contact: {
-      path: "/contact",
-      title: "Contact — Preston Ong",
-      description: "Preston Ong's resume and contact information.",
-    },
   },
 
   // The one-page site's sections, in page order: each link opens the page scrolled to `section`.
   nav: [
-    { label: "About me", href: "/", section: "about" },
-    { label: "Tech", href: "/tech", section: "tech" },
+    { label: "About me", href: "/#about", section: "about" },
+    { label: "Tech", href: "/#tech", section: "tech" },
     { label: "Timeline", href: "/#timeline", section: "timeline" },
-    { label: "Portfolio", href: "/portfolio", section: "portfolio" },
-    { label: "Contact", href: "/contact", section: "contact" },
+    { label: "Portfolio", href: "/#portfolio", section: "portfolio" },
+    { label: "Contact", href: "/#contact", section: "contact" },
   ],
 
   hero: {

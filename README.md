@@ -21,8 +21,8 @@ The deployable site is the folder `build/client`: plain static files.
 
 | File | Purpose |
 |---|---|
-| `index.html`, `tech/index.html`, `portfolio/index.html`, `projects/index.html`, `blog/index.html`, `contact/index.html` | Prerendered pages with content, titles and Open Graph tags in the HTML |
-| `_root.data`, `tech.data`, `portfolio.data`, `contact.data`, `projects.data`, `blog.data` | Each route's loader data (the one-page site's About, timeline and first five projects and posts; every item on Projects and Blog), fetched on client-side navigation |
+| `index.html`, `projects/index.html`, `blog/index.html` | Prerendered pages with content, titles and Open Graph tags in the HTML |
+| `_root.data`, `projects.data`, `blog.data` | Each route's loader data (the one-page site's About, timeline and first five projects and posts; every item on Projects and Blog), fetched on client-side navigation |
 | `404.html` | Copy of React Router's SPA fallback; its HTML already says "Page not found" |
 | `CNAME` | `prestonong.com`, for GitHub Pages |
 
@@ -72,10 +72,10 @@ Copy lives in `app/content/`. `site.ts` holds page titles and descriptions, hero
 export const postSource: PostSource = staticPostSource;
 ```
 
-`routes/one-page.tsx` and `routes/blog.tsx` call `postSource.getPosts()` in their `loader`s. Because their pages are prerendered, that runs during `npm run build` and the posts land in the HTML. The comment at the top of `posts.ts` describes the two planned sources:
+`routes/home.tsx` and `routes/blog.tsx` call `postSource.getPosts()` in their `loader`s. Because their pages are prerendered, that runs during `npm run build` and the posts land in the HTML. The comment at the top of `posts.ts` describes the two planned sources:
 
 - **Build time:** a source that fetches and parses `https://prestonong.medium.com/feed` inside the loader; rebuild on a deploy hook to pick up new posts.
-- **Runtime:** a `clientLoader` in `one-page.tsx` and `blog.tsx` that calls `httpPostSource("/api/posts").getPosts()` (already implemented, with timeout and response-shape validation).
+- **Runtime:** a `clientLoader` in `home.tsx` and `blog.tsx` that calls `httpPostSource("/api/posts").getPosts()` (already implemented, with timeout and response-shape validation).
 
 ## Assets
 
@@ -92,7 +92,7 @@ export const postSource: PostSource = staticPostSource;
 
 ### Prerendering plus client-side navigation
 
-`react-router.config.ts` sets `ssr: false` and lists the six routes in `prerender`. At build time React Router renders each route on Node and writes a full HTML file, so link previews (Telegram, X, LinkedIn) and visitors without JavaScript get real content and per-page meta. In the browser the same app hydrates, and from then on `<Link>`/`<NavLink>` navigate without reloads, fetching only route code and the route's `.data` file. A plain SPA would ship an empty shell to crawlers and previews; separate hand-written HTML files would duplicate the layout and lose instant navigation. Route code is split per route.
+`react-router.config.ts` sets `ssr: false` and lists the three routes in `prerender`. At build time React Router renders each route on Node and writes a full HTML file, so link previews (Telegram, X, LinkedIn) and visitors without JavaScript get real content and per-page meta. In the browser the same app hydrates, and from then on `<Link>`/`<NavLink>` navigate without reloads, fetching only route code and the route's `.data` file. A plain SPA would ship an empty shell to crawlers and previews; separate hand-written HTML files would duplicate the layout and lose instant navigation. Route code is split per route.
 
 Focus moves to `<main>` after each client-side navigation (`useFocusMainOnNavigate` in `root.tsx`). The 404 page's home link uses `viewTransition`, so the page cross-fades for 200 ms. Browsers without the View Transitions API navigate normally.
 
@@ -118,10 +118,10 @@ Focus moves to `<main>` after each client-side navigation (`useFocusMainOnNaviga
 - It has its own space in the rail, with no text over it. From 1024px it sits right of the section links and `.rail-globe` sizes it from the window's height (220px to 23rem, rings included); below, it is centred between the typewriter and the buttons, up to 18rem wide.
 - The canvas is empty in the prerendered HTML and is drawn after hydration.
 
-### Rail and one page (`app/components/Rail.tsx`, `app/routes/one-page.tsx`)
+### Rail and one page (`app/components/Rail.tsx`, `app/routes/home.tsx`)
 
-- `/`, `/tech`, `/portfolio` and `/contact` are child routes of one layout route that renders every section (About, Tech, Timeline, Portfolio, Contact, in `site.nav` order). The child routes only export their `meta`, so each URL keeps its own title and Open Graph tags.
-- Loading one of those URLs jumps to its section (`/` stays at the top; `/#timeline` uses the fragment). Choosing a rail or menu link moves focus to the section and scrolls there smoothly (instantly under reduced motion).
+- `/` renders every section (About, Tech, Timeline, Portfolio, Contact, in `site.nav` order).
+- Loading `/#<section>` jumps to that section (a plain `/` stays at the top). Rail and menu links point at `/#<section>`; choosing one moves focus to the section and scrolls there smoothly (instantly under reduced motion). The smoothness is a CSS `scroll-behavior` rule, which also covers the router's own jump to a fragment.
 - From 1024px the rail is a sticky full-height column beside the page; its section links mark the section crossing the middle of the viewport (`app/hooks/currentSection.ts`). Below 1024px the rail is the page's opening block and the menu button carries the links.
 - Resume buttons and the resume preview at the end of Contact download the PDF (`download` attribute).
 

@@ -226,6 +226,12 @@
   }
 }
 
+/* Set in CSS, not per call, because <ScrollRestoration /> jumps to a URL's fragment with a
+   bare scrollIntoView(). The reduced-motion rule above overrides it. */
+html:has([data-section]) {
+  scroll-behavior: smooth;
+}
+
 /* A full-screen photo (modal dialog) keeps the page behind it from scrolling. */
 html:has(dialog[open]) {
   overflow: hidden;

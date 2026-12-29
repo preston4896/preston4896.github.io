@@ -2,12 +2,12 @@
 version: 1
 slug: "app-routes-home-tsx"
 primary_target: "app/routes/home.tsx"
-related_targets: ["app/routes/tech.tsx","app/routes/portfolio.tsx","app/routes/contact.tsx"]
+related_targets: []
 ---
 
 # Surface brief: prestonong.com (all routes; Home leads)
 
-Mode: Persuade (one-page site; every main route opens it at its section), Read (/projects, /blog full lists). Audience, purpose and constraints live in PRODUCT.md; tokens and component specs live in DESIGN.md; page content lives in `app/content/site.ts`.
+Mode: Persuade (one-page site; `/#<section>` opens it at that section), Read (/projects, /blog full lists). Audience, purpose and constraints live in PRODUCT.md; tokens and component specs live in DESIGN.md; page content lives in `app/content/site.ts`.
 
 ## Direction contract
 
@@ -15,7 +15,7 @@ THESIS: An identity rail. Who Preston is and how to reach him never leave the sc
 
 OWN-WORLD: Unchanged tokens. Dark only: bg #070c17 → surface #0f1726 → surface-raised #172133. Accent #86b0f5 only on interactive things; highlight #c9dafb only in the typewriter; navy only as the globe field behind the rail. Hairline-ruled rows (1px separator) instead of cards for timeline years, stack, skills, projects, posts and contact links. System sans, uppercase mono labels for rail links and months.
 
-STORY: A recruiter lands on any route and sees name, typewriter, Resume and Email at once; /tech, /portfolio and /contact open the same page scrolled to their section. They scan About, a year-ruled timeline, a ruled stack grid, five projects and the posts; the full project and post lists open in a new tab. Contact ends on the social links and a full-width resume preview that downloads the PDF.
+STORY: A recruiter lands on any route and sees name, typewriter, Resume and Email at once; `/#<section>` links open the page scrolled to that section. They scan About, a year-ruled timeline, a ruled stack grid, five projects and the posts; the full project and post lists open in a new tab. Contact ends on the social links and a full-width resume preview that downloads the PDF.
 
 FIRST VIEWPORT: Desktop (≥1024px): rail min(36vw)/≥360px, full height, right hairline; wordmark top; greeting label, title-1 typewriter (left aligned), pause; five mono rail links with a leading tick that lengthens and turns accent on the current section; Resume (filled) + Email (quiet) + three social icons at the bottom; wireframe globe bleeding off the rail’s left edge, turning with page scroll. Right column starts with About (headshot + title-1). Phone: the rail becomes the top block (no nav list), with a floating hamburger pinned top-right opening the menu sheet.
 

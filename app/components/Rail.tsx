@@ -6,7 +6,6 @@ import { Typewriter } from "~/components/Typewriter";
 import { site } from "~/content/site";
 import { useCurrentSection } from "~/hooks/currentSection";
 import { cx } from "~/lib/cx";
-import { isOnePagePath } from "~/lib/sections";
 
 /**
  * Section links. The current one turns accent and is marked in the margin by a dot with a
@@ -49,7 +48,7 @@ function RailNav({ onePage }: { onePage: boolean }) {
 export function Rail() {
   const railRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
-  const onePage = isOnePagePath(pathname);
+  const onePage = pathname === "/";
 
   return (
     <header

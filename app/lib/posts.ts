@@ -1,7 +1,7 @@
 /**
  * Blog posts data layer.
  *
- * Components never import post data directly: `routes/one-page.tsx` and
+ * Components never import post data directly: `routes/home.tsx` and
  * `routes/blog.tsx` call `postSource.getPosts()` in their loaders. Swapping the source
  * is a one-line change to `postSource` at the bottom of this file.
  *
@@ -9,13 +9,13 @@
  *
  * (a) Build time. Write a `mediumFeedSource` whose `getPosts()` fetches
  *     https://prestonong.medium.com/feed, parses the RSS <item>s (title, link,
- *     pubDate) into `Post`s and returns them. Because /portfolio and /blog are
+ *     pubDate) into `Post`s and returns them. Because / and /blog are
  *     prerendered, their loaders run during `npm run build`, so the posts are baked
  *     into the HTML. A Vercel deploy hook (or a scheduled GitHub Action) rebuilds
  *     the site to pick up new posts.
  *
  * (b) Runtime. Expose an API (for example a Vercel function at /api/posts) that
- *     returns `Post[]` as JSON, then in one-page.tsx and blog.tsx add a `clientLoader` that
+ *     returns `Post[]` as JSON, then in home.tsx and blog.tsx add a `clientLoader` that
  *     calls `httpPostSource("/api/posts").getPosts()`. The prerendered HTML keeps
  *     the build-time list; the browser refreshes it after load.
  */
